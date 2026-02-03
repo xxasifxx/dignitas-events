@@ -1,12 +1,31 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { WelcomeHero } from "@/components/consultation/WelcomeHero";
+import { GateSelection } from "@/components/consultation/GateSelection";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Optional: Minimal header/logo could go here */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <h1 className="font-serif text-2xl font-medium text-foreground">
+            Dignitas
+          </h1>
+        </div>
+      </header>
+
+      <main className="pt-20">
+        <WelcomeHero />
+        <GateSelection />
+      </main>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-border">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Dignitas Events. The guaranteed absence of friction.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
