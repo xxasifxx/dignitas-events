@@ -7,38 +7,24 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-
-// Import expertise icons
-import iconPhotography from "@/assets/icons/icon-photography.png";
-import iconVideography from "@/assets/icons/icon-videography.png";
-import iconFloral from "@/assets/icons/icon-floral.png";
-import iconCatering from "@/assets/icons/icon-catering.png";
-import iconEntertainment from "@/assets/icons/icon-entertainment.png";
-import iconDecor from "@/assets/icons/icon-decor.png";
-import iconRentals from "@/assets/icons/icon-rentals.png";
-import iconLighting from "@/assets/icons/icon-lighting.png";
-import iconStationery from "@/assets/icons/icon-stationery.png";
-import iconFashion from "@/assets/icons/icon-fashion.png";
-import iconMakeup from "@/assets/icons/icon-makeup.png";
-import iconVenue from "@/assets/icons/icon-venue.png";
-import iconOtherCreative from "@/assets/icons/icon-other-creative.png";
+import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
 const stepLabels = ["Expertise", "Collaboration", "Send"];
 
-const expertiseOptions = [
-  { value: "photography", label: "Photography", icon: iconPhotography },
-  { value: "videography", label: "Videography", icon: iconVideography },
-  { value: "floral", label: "Floral Design", icon: iconFloral },
-  { value: "catering", label: "Catering & Culinary", icon: iconCatering },
-  { value: "entertainment", label: "Entertainment & Music", icon: iconEntertainment },
-  { value: "decor", label: "Event Styling & Decor", icon: iconDecor },
-  { value: "rentals", label: "Furniture & Rentals", icon: iconRentals },
-  { value: "lighting", label: "Lighting & AV", icon: iconLighting },
-  { value: "stationery", label: "Stationery & Print", icon: iconStationery },
-  { value: "fashion", label: "Fashion & Styling", icon: iconFashion },
-  { value: "makeup", label: "Hair & Makeup", icon: iconMakeup },
-  { value: "venue", label: "Venue Partnership", icon: iconVenue },
-  { value: "other", label: "Other Creative Service", icon: iconOtherCreative },
+const expertiseOptions: { value: string; label: string; iconName: IconName }[] = [
+  { value: "photography", label: "Photography", iconName: "photography" },
+  { value: "videography", label: "Videography", iconName: "videography" },
+  { value: "floral", label: "Floral Design", iconName: "floral" },
+  { value: "catering", label: "Catering & Culinary", iconName: "catering" },
+  { value: "entertainment", label: "Entertainment & Music", iconName: "entertainment" },
+  { value: "decor", label: "Event Styling & Decor", iconName: "decor" },
+  { value: "rentals", label: "Furniture & Rentals", iconName: "rentals" },
+  { value: "lighting", label: "Lighting & AV", iconName: "lighting" },
+  { value: "stationery", label: "Stationery & Print", iconName: "stationery" },
+  { value: "fashion", label: "Fashion & Styling", iconName: "fashion" },
+  { value: "makeup", label: "Hair & Makeup", iconName: "makeup" },
+  { value: "venue", label: "Venue Partnership", iconName: "venue" },
+  { value: "other", label: "Other Creative Service", iconName: "other-creative" },
 ];
 
 const collaborationTypes = [
@@ -51,6 +37,7 @@ const collaborationTypes = [
 // Step 1: Expertise
 function StepExpertise() {
   const { data, updateData, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid((data.expertise?.length || 0) > 0);
@@ -85,7 +72,7 @@ function StepExpertise() {
                 )}
               >
                 <img 
-                  src={option.icon} 
+                  src={icons[option.iconName]} 
                   alt="" 
                   className="w-10 h-10 mx-auto mb-3 object-contain"
                 />

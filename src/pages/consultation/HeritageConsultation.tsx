@@ -11,25 +11,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
-// Import significance icons
-import iconSparkle from "@/assets/icons/icon-sparkle.png";
-import iconTradition from "@/assets/icons/icon-tradition.png";
-import iconMilestone from "@/assets/icons/icon-milestone.png";
-import iconReunion from "@/assets/icons/icon-reunion.png";
-import iconGift from "@/assets/icons/icon-gift.png";
-import iconTribute from "@/assets/icons/icon-tribute.png";
-import iconChapter from "@/assets/icons/icon-chapter.png";
-
-// Import event type icons
-import iconWedding from "@/assets/icons/icon-wedding.png";
-import iconEngagement from "@/assets/icons/icon-engagement.png";
-import iconAnniversary from "@/assets/icons/icon-anniversary.png";
-import iconBirthday from "@/assets/icons/icon-birthday.png";
-import iconFamily from "@/assets/icons/icon-family.png";
-import iconCultural from "@/assets/icons/icon-cultural.png";
-import iconMemorial from "@/assets/icons/icon-memorial.png";
-import iconOtherEvent from "@/assets/icons/icon-other-event.png";
 // Step Labels for Heritage Gate
 const stepLabels = [
   "Your Story",
@@ -39,26 +22,26 @@ const stepLabels = [
 ];
 
 // Event type options for Heritage Gate
-const eventTypes = [
-  { value: "wedding", label: "Wedding", description: "A celebration of love and union", icon: iconWedding },
-  { value: "engagement", label: "Engagement", description: "The beautiful beginning of forever", icon: iconEngagement },
-  { value: "anniversary", label: "Anniversary", description: "Honoring years of togetherness", icon: iconAnniversary },
-  { value: "milestone-birthday", label: "Milestone Birthday", description: "50th, 60th, 70th and beyond", icon: iconBirthday },
-  { value: "family-reunion", label: "Family Reunion", description: "Gathering generations together", icon: iconFamily },
-  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that define us", icon: iconCultural },
-  { value: "memorial", label: "Memorial Celebration", description: "Honoring a cherished life", icon: iconMemorial },
-  { value: "other", label: "Something Else", description: "Tell us about your vision", icon: iconOtherEvent },
+const eventTypes: { value: string; label: string; description: string; iconName: IconName }[] = [
+  { value: "wedding", label: "Wedding", description: "A celebration of love and union", iconName: "wedding" },
+  { value: "engagement", label: "Engagement", description: "The beautiful beginning of forever", iconName: "engagement" },
+  { value: "anniversary", label: "Anniversary", description: "Honoring years of togetherness", iconName: "anniversary" },
+  { value: "milestone-birthday", label: "Milestone Birthday", description: "50th, 60th, 70th and beyond", iconName: "birthday" },
+  { value: "family-reunion", label: "Family Reunion", description: "Gathering generations together", iconName: "family" },
+  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that define us", iconName: "cultural" },
+  { value: "memorial", label: "Memorial Celebration", description: "Honoring a cherished life", iconName: "memorial" },
+  { value: "other", label: "Something Else", description: "Tell us about your vision", iconName: "other-event" },
 ];
 
 // Significance options for quick selection
-const significanceOptions = [
-  { value: "first-time", label: "A first in our family", icon: iconSparkle },
-  { value: "tradition", label: "Continuing a cherished tradition", icon: iconTradition },
-  { value: "milestone", label: "A major milestone", icon: iconMilestone },
-  { value: "reunion", label: "Bringing loved ones together", icon: iconReunion },
-  { value: "surprise", label: "A surprise for someone special", icon: iconGift },
-  { value: "tribute", label: "Honoring someone we love", icon: iconTribute },
-  { value: "new-chapter", label: "Celebrating a new chapter", icon: iconChapter },
+const significanceOptions: { value: string; label: string; iconName: IconName }[] = [
+  { value: "first-time", label: "A first in our family", iconName: "sparkle" },
+  { value: "tradition", label: "Continuing a cherished tradition", iconName: "tradition" },
+  { value: "milestone", label: "A major milestone", iconName: "milestone" },
+  { value: "reunion", label: "Bringing loved ones together", iconName: "reunion" },
+  { value: "surprise", label: "A surprise for someone special", iconName: "gift" },
+  { value: "tribute", label: "Honoring someone we love", iconName: "tribute" },
+  { value: "new-chapter", label: "Celebrating a new chapter", iconName: "chapter" },
 ];
 
 // Budget range options
@@ -82,6 +65,7 @@ const guestRanges = [
 // Step 1: Your Story
 function StepYourStory() {
   const { data, updateData, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid(!!data.eventType);
@@ -109,7 +93,7 @@ function StepYourStory() {
                 )}
               >
                 <img 
-                  src={type.icon} 
+                  src={icons[type.iconName]} 
                   alt="" 
                   className="w-12 h-12 mb-4 object-contain"
                 />
@@ -146,7 +130,7 @@ function StepYourStory() {
                   )}
                 >
                   <img 
-                    src={option.icon} 
+                    src={icons[option.iconName]} 
                     alt="" 
                     className={cn(
                       "w-5 h-5 object-contain",
@@ -371,12 +355,14 @@ function StepYourVision() {
 // Step 4: Send via WhatsApp
 function StepSend() {
   const { data, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid(true);
   }, [setIsStepValid]);
 
-  const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
+  const eventTypeData = eventTypes.find((t) => t.value === data.eventType);
+  const eventTypeLabel = eventTypeData?.label || data.eventType;
   const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
   const guestLabel = guestRanges.find((g) => g.value === data.guestCount)?.label || data.guestCount;
   const budgetLabel = budgetRanges.find((b) => b.value === data.budgetRange)?.label || "To discuss";

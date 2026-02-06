@@ -1,5 +1,6 @@
 import { WelcomeHero } from "@/components/consultation/WelcomeHero";
 import { GateSelection } from "@/components/consultation/GateSelection";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Index = () => {
   return (
@@ -10,6 +11,7 @@ const Index = () => {
           <h1 className="font-serif text-2xl font-medium text-foreground">
             Dignitas
           </h1>
+          <ThemeToggle />
         </div>
       </header>
 

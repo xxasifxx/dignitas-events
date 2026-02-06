@@ -8,28 +8,19 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-
-// Import event type icons
-import iconConference from "@/assets/icons/icon-conference.png";
-import iconLaunch from "@/assets/icons/icon-launch.png";
-import iconGala from "@/assets/icons/icon-gala.png";
-import iconSeminar from "@/assets/icons/icon-seminar.png";
-import iconTeam from "@/assets/icons/icon-team.png";
-import iconClient from "@/assets/icons/icon-client.png";
-import iconExecutive from "@/assets/icons/icon-executive.png";
-import iconCorporate from "@/assets/icons/icon-corporate.png";
+import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
 const stepLabels = ["Event", "Details", "Send"];
 
-const eventTypes = [
-  { value: "conference", label: "Conference", description: "Multi-day industry gatherings", icon: iconConference },
-  { value: "product-launch", label: "Product Launch", description: "New product or service reveals", icon: iconLaunch },
-  { value: "corporate-gala", label: "Corporate Gala", description: "Annual celebrations and awards", icon: iconGala },
-  { value: "seminar", label: "Seminar/Workshop", description: "Educational or training sessions", icon: iconSeminar },
-  { value: "team-building", label: "Team Building", description: "Employee engagement activities", icon: iconTeam },
-  { value: "client-event", label: "Client Appreciation", description: "Relationship-building events", icon: iconClient },
-  { value: "board-meeting", label: "Executive Meeting", description: "High-level strategic gatherings", icon: iconExecutive },
-  { value: "other", label: "Other", description: "Custom corporate event", icon: iconCorporate },
+const eventTypes: { value: string; label: string; description: string; iconName: IconName }[] = [
+  { value: "conference", label: "Conference", description: "Multi-day industry gatherings", iconName: "conference" },
+  { value: "product-launch", label: "Product Launch", description: "New product or service reveals", iconName: "launch" },
+  { value: "corporate-gala", label: "Corporate Gala", description: "Annual celebrations and awards", iconName: "gala" },
+  { value: "seminar", label: "Seminar/Workshop", description: "Educational or training sessions", iconName: "seminar" },
+  { value: "team-building", label: "Team Building", description: "Employee engagement activities", iconName: "team" },
+  { value: "client-event", label: "Client Appreciation", description: "Relationship-building events", iconName: "client" },
+  { value: "board-meeting", label: "Executive Meeting", description: "High-level strategic gatherings", iconName: "executive" },
+  { value: "other", label: "Other", description: "Custom corporate event", iconName: "corporate" },
 ];
 
 const industries = [
@@ -55,6 +46,7 @@ const budgetRanges = [
 // Step 1: Event Type
 function StepEventType() {
   const { data, updateData, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid(!!data.eventType);
@@ -80,7 +72,7 @@ function StepEventType() {
                 )}
               >
                 <img 
-                  src={type.icon} 
+                  src={icons[type.iconName]} 
                   alt="" 
                   className="w-12 h-12 mb-4 object-contain"
                 />
