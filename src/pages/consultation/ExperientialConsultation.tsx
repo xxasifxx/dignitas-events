@@ -6,24 +6,17 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-
-// Import experience type icons
-import iconCulinary from "@/assets/icons/icon-culinary.png";
-import iconCultural from "@/assets/icons/icon-cultural.png";
-import iconAdventure from "@/assets/icons/icon-adventure.png";
-import iconWellness from "@/assets/icons/icon-wellness.png";
-import iconCelebration from "@/assets/icons/icon-celebration.png";
-import iconGift from "@/assets/icons/icon-gift.png";
+import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
 const stepLabels = ["Experience", "Details", "Send"];
 
-const experienceTypes = [
-  { value: "culinary", label: "Culinary Journey", icon: iconCulinary },
-  { value: "cultural", label: "Cultural Immersion", icon: iconCultural },
-  { value: "adventure", label: "Adventure & Nature", icon: iconAdventure },
-  { value: "wellness", label: "Wellness Retreat", icon: iconWellness },
-  { value: "celebration", label: "Intimate Celebration", icon: iconCelebration },
-  { value: "surprise", label: "Surprise Experience", icon: iconGift },
+const experienceTypes: { value: string; label: string; iconName: IconName }[] = [
+  { value: "culinary", label: "Culinary Journey", iconName: "culinary" },
+  { value: "cultural", label: "Cultural Immersion", iconName: "cultural" },
+  { value: "adventure", label: "Adventure & Nature", iconName: "adventure" },
+  { value: "wellness", label: "Wellness Retreat", iconName: "wellness" },
+  { value: "celebration", label: "Intimate Celebration", iconName: "celebration" },
+  { value: "surprise", label: "Surprise Experience", iconName: "gift" },
 ];
 
 const groupSizes = [
@@ -52,6 +45,7 @@ const budgetRanges = [
 // Step 1: Experience Type
 function StepExperience() {
   const { data, updateData, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid(!!data.experienceType);
@@ -77,7 +71,7 @@ function StepExperience() {
                 )}
               >
                 <img 
-                  src={type.icon} 
+                  src={icons[type.iconName]} 
                   alt="" 
                   className="w-16 h-16 mx-auto mb-4 object-contain"
                 />
@@ -170,6 +164,7 @@ function StepDetails() {
 // Step 3: Send
 function StepSend() {
   const { data, setIsStepValid } = useConsultation();
+  const { icons } = useThemedIcons();
 
   useEffect(() => {
     setIsStepValid(true);
@@ -177,14 +172,13 @@ function StepSend() {
 
   const experienceData = experienceTypes.find(t => t.value === data.experienceType);
   const experienceLabel = experienceData?.label || data.experienceType;
-  const experienceIcon = experienceData?.icon;
 
   return (
     <div className="space-y-8">
       <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
         <div className="flex items-center gap-3">
-          {experienceIcon && (
-            <img src={experienceIcon} alt="" className="w-10 h-10 object-contain" />
+          {experienceData && (
+            <img src={icons[experienceData.iconName]} alt="" className="w-10 h-10 object-contain" />
           )}
           <h3 className="font-serif text-xl font-medium text-foreground">{experienceLabel}</h3>
         </div>
