@@ -10,6 +10,7 @@ interface GateCardProps {
   delay?: number;
   onClick: () => void;
   className?: string;
+  backgroundImage?: string;
 }
 
 export function GateCard({
@@ -20,6 +21,7 @@ export function GateCard({
   delay = 0,
   onClick,
   className,
+  backgroundImage,
 }: GateCardProps) {
   return (
     <motion.button
@@ -30,46 +32,95 @@ export function GateCard({
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={cn(
-        "group relative w-full text-left",
-        "rounded-xl border border-border bg-card p-8 md:p-10",
+        "group relative w-full text-left overflow-hidden",
+        "rounded-xl border border-border",
         "shadow-soft hover:shadow-elevated",
         "transition-all duration-500 ease-out",
         "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
+        backgroundImage ? "min-h-[320px] md:min-h-[380px]" : "bg-card p-8 md:p-10",
         className
       )}
     >
-      {/* Subtle gold accent line at top */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      {/* Background image layer */}
+      {backgroundImage && (
+        <div className="absolute inset-0 z-0">
+          <img
+            src={backgroundImage}
+            alt=""
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          {/* Dark gradient overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30 group-hover:from-black/80 group-hover:via-black/45 group-hover:to-black/25 transition-all duration-500" />
+        </div>
+      )}
 
-      {/* Icon with gold accent */}
-      <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors duration-300">
-        <Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
-      </div>
+      {/* Content layer */}
+      <div className={cn(
+        "relative z-10",
+        backgroundImage ? "p-8 md:p-10 h-full flex flex-col justify-end" : ""
+      )}>
+        {/* Subtle gold accent line at top - only for non-image cards */}
+        {!backgroundImage && (
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        )}
 
-      {/* Subtitle/Category */}
-      <p className="text-caption mb-2 text-primary/80">{subtitle}</p>
+        {/* Icon with gold accent */}
+        <div className={cn(
+          "mb-6 inline-flex items-center justify-center w-14 h-14 rounded-full transition-colors duration-300",
+          backgroundImage 
+            ? "bg-white/10 backdrop-blur-sm group-hover:bg-white/20" 
+            : "bg-secondary group-hover:bg-primary/10"
+        )}>
+          <Icon 
+            className={cn(
+              "w-7 h-7",
+              backgroundImage ? "text-gold-light" : "text-primary"
+            )} 
+            strokeWidth={1.5} 
+          />
+        </div>
 
-      {/* Title */}
-      <h3 className="font-serif text-2xl md:text-3xl font-medium text-foreground mb-4 group-hover:text-primary transition-colors duration-300">
-        {title}
-      </h3>
+        {/* Subtitle/Category */}
+        <p className={cn(
+          "text-caption mb-2",
+          backgroundImage ? "text-gold-light" : "text-primary/80"
+        )}>
+          {subtitle}
+        </p>
 
-      {/* Description */}
-      <p className="text-body-elegant text-muted-foreground leading-relaxed">
-        {description}
-      </p>
+        {/* Title */}
+        <h3 className={cn(
+          "font-serif text-2xl md:text-3xl font-medium mb-4 transition-colors duration-300",
+          backgroundImage 
+            ? "text-cream group-hover:text-gold-light" 
+            : "text-foreground group-hover:text-primary"
+        )}>
+          {title}
+        </h3>
 
-      {/* Arrow indicator */}
-      <div className="mt-6 flex items-center text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span className="text-sm font-medium tracking-wide">Begin Journey</span>
-        <svg
-          className="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
+        {/* Description */}
+        <p className={cn(
+          "text-body-elegant leading-relaxed",
+          backgroundImage ? "text-cream/80" : "text-muted-foreground"
+        )}>
+          {description}
+        </p>
+
+        {/* Arrow indicator */}
+        <div className={cn(
+          "mt-6 flex items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300",
+          backgroundImage ? "text-gold-light" : "text-primary"
+        )}>
+          <span className="text-sm font-medium tracking-wide">Begin Journey</span>
+          <svg
+            className="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
       </div>
     </motion.button>
   );
