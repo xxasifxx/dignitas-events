@@ -3,6 +3,12 @@ import { Heart, Briefcase, Palette, Compass } from "lucide-react";
 import { GateCard } from "./GateCard";
 import { openWhatsApp } from "@/lib/whatsapp";
 
+// Import gate background images
+import heritageImage from "@/assets/gate-heritage.jpg";
+import professionalImage from "@/assets/gate-professional.jpg";
+import creativeImage from "@/assets/gate-creative.jpg";
+import experientialImage from "@/assets/gate-experiential.jpg";
+
 const gates = [
   {
     id: "heritage",
@@ -12,6 +18,7 @@ const gates = [
       "For life's most treasured moments—weddings, anniversaries, and celebrations that honor your family's legacy.",
     icon: Heart,
     path: "/consultation/heritage",
+    backgroundImage: heritageImage,
   },
   {
     id: "professional",
@@ -21,6 +28,7 @@ const gates = [
       "For corporate events, product launches, and business gatherings that demand precision and impact.",
     icon: Briefcase,
     path: "/consultation/professional",
+    backgroundImage: professionalImage,
   },
   {
     id: "creative",
@@ -30,6 +38,7 @@ const gates = [
       "For artists, vendors, and collaborators seeking to join our network. Let's create together.",
     icon: Palette,
     path: "/consultation/creative",
+    backgroundImage: creativeImage,
   },
   {
     id: "experiential",
@@ -39,6 +48,7 @@ const gates = [
       "For curated experiences—dining, adventures, or surprise moments. Quick decisions, memorable outcomes.",
     icon: Compass,
     path: "/consultation/experiential",
+    backgroundImage: experientialImage,
   },
 ];
 
@@ -66,6 +76,7 @@ export function GateSelection() {
               icon={gate.icon}
               delay={0.1 + index * 0.1}
               onClick={() => navigate(gate.path)}
+              backgroundImage={gate.backgroundImage}
             />
           ))}
         </div>
