@@ -1,67 +1,104 @@
 
-# Refining the Welcome Message
+# Adding Background Images to Gate Cards
 
-## The Problem
-The current overline "Welcome to Dignitas" frames your brand as a *place* clients are entering, when in reality Dignitas represents a *quality*—the inherent worthiness of your clients and the respect they deserve during their most significant moments.
+## Overview
+Each of the four gates represents a distinct pathway—we'll enhance them with atmospheric background images that reinforce their unique character while maintaining the premium, elegant aesthetic.
 
-## Brand Understanding
-- **Dignitas** = deserving of high social status and honor
-- **Your mission** = simplify event logistics so celebrations can proceed with proper respect for guests' social health and dignity
-- **The promise** = "the guaranteed absence of friction"
+## Visual Concept
 
-## Current Copy (Line 26)
-```
-Welcome to Dignitas
-```
+| Gate | Theme | Image Mood |
+|------|-------|------------|
+| **The Sanctuary** (Heritage) | Weddings, family legacy | Soft florals, candlelight, intimate warmth |
+| **The Arsenal** (Professional) | Corporate, precision | Clean architecture, modern lines, subtle luxury |
+| **The Canvas** (Creative) | Artistry, collaboration | Artistic textures, creative tools, expressive |
+| **The Guided Moment** (Experiential) | Curated experiences | Atmospheric dining, adventure, discovery |
 
-## Proposed Alternatives
+## Design Approach
 
-Here are several directions, ranging from subtle refinement to stronger reframing:
+### Option A: Subtle Background with Overlay (Recommended)
+- Background image with a dark gradient overlay
+- Text remains highly readable (white/cream on dark)
+- Image reveals more on hover
+- Maintains the premium "less is more" aesthetic
 
-### Option A: Honor-Focused (Recommended)
-**Overline:** `Events Worthy of You`
+### Option B: Split Design
+- Image on one side, text on the other
+- More prominent imagery but requires larger cards
+- Better for desktop, may need stacking on mobile
 
-This flips the perspective—instead of welcoming them somewhere, it acknowledges their inherent worth. It positions your service as rising to meet *their* standard.
-
-### Option B: The Promise
-**Overline:** `The Guaranteed Absence of Friction`
-
-Lead with your core brand promise. Bold, distinctive, and immediately communicates what makes you different.
-
-### Option C: Service Declaration  
-**Overline:** `Where Celebration Meets Dignity`
-
-Bridges the event management function with the deeper purpose—honoring guests.
-
-### Option D: Aspirational Quality
-**Overline:** `Celebrations That Honor Your Legacy`
-
-Speaks to heritage events and the weight of family/social standing.
-
-### Option E: Minimal Elegance
-**Overline:** `Dignitas Events`
-
-Simple brand attribution without the "welcome to" framing. Lets the main headline do the work.
+### Option C: Accent Strip
+- Small image strip at top or side of card
+- Minimal disruption to current layout
+- Subtle visual cue
 
 ---
 
 ## Technical Implementation
 
-A single-line change in `src/components/consultation/WelcomeHero.tsx`:
+### 1. Update GateCard Props
+Add an optional `backgroundImage` prop to accept image URLs.
+
+### 2. Modify GateCard Component
+- Add background image layer with CSS `background-image`
+- Apply gradient overlay for text readability: `bg-gradient-to-t from-black/80 via-black/50 to-black/30`
+- Adjust text colors to light (cream/white) for contrast on dark backgrounds
+- Add subtle image zoom effect on hover for polish
+
+### 3. Update GateSelection Data
+Add `backgroundImage` URLs to each gate object. Options:
+- **Placeholder approach**: Use placeholder images initially (Unsplash URLs or local placeholders)
+- **Upload later**: You can upload your own curated images
+
+### 4. Accessibility
+- Ensure sufficient contrast ratios
+- Keep the icon and text prominent
+- Maintain focus states
+
+---
+
+## Files to Modify
+
+1. **`src/components/consultation/GateCard.tsx`**
+   - Add `backgroundImage?: string` to props interface
+   - Add background image container with overlay
+   - Adjust text styling for light-on-dark
+   - Add hover effects for image reveal
+
+2. **`src/components/consultation/GateSelection.tsx`**
+   - Add `backgroundImage` URLs to each gate in the data array
+
+---
+
+## Sample Code Structure
 
 ```text
-File: src/components/consultation/WelcomeHero.tsx
-Line 26: Change the overline text from "Welcome to Dignitas" to the chosen alternative
+GateCard structure:
+├── Container (motion.button)
+│   ├── Background Image Layer (absolute, covers card)
+│   ├── Gradient Overlay (dark, for text readability)
+│   ├── Content Layer (z-10, positioned above overlay)
+│   │   ├── Icon
+│   │   ├── Subtitle
+│   │   ├── Title
+│   │   ├── Description
+│   │   └── Arrow CTA
 ```
 
 ---
 
-## Recommendation
+## Image Strategy
 
-**Option A: "Events Worthy of You"** feels most aligned with the Dignitas philosophy because:
-1. It centers the client's inherent worth
-2. It implies your service elevates to meet their standard
-3. It's warm yet confident
-4. It works across all four gates (heritage, professional, creative, experiential)
+For initial implementation, I recommend using high-quality placeholder images from Unsplash that match each gate's mood. You can later replace these with your own curated photography.
 
-Would you like to proceed with Option A, or would you prefer one of the other directions?
+**Suggested placeholders:**
+- Heritage: Elegant wedding/celebration imagery
+- Professional: Modern architecture/boardroom
+- Creative: Artistic studio/creative tools
+- Experiential: Fine dining/adventure landscapes
+
+---
+
+## Next Steps After Implementation
+1. Review the placeholder images
+2. Upload your own brand photography if desired
+3. Fine-tune overlay opacity for perfect balance
