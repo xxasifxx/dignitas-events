@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle, ArrowLeft, Calendar } from "lucide-react";
+import { CheckCircle, ArrowLeft, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ThankYou() {
@@ -27,8 +27,8 @@ export default function ThankYou() {
             transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
             className="mb-8"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10">
-              <CheckCircle className="w-10 h-10 text-primary" strokeWidth={1.5} />
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#25D366]/10">
+              <MessageCircle className="w-10 h-10 text-[#25D366]" strokeWidth={1.5} />
             </div>
           </motion.div>
 
@@ -39,7 +39,7 @@ export default function ThankYou() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-display mb-6"
           >
-            Thank You
+            We're on WhatsApp
           </motion.h1>
 
           {/* Message */}
@@ -49,9 +49,8 @@ export default function ThankYou() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-xl text-muted-foreground font-light leading-relaxed mb-8"
           >
-            Your consultation request has been received. Our team will review your 
-            vision and reach out within 24-48 hours to begin crafting your 
-            extraordinary experience.
+            Your consultation request has been sent. Check your WhatsApp—we'll 
+            continue the conversation there and get back to you shortly.
           </motion.p>
 
           {/* Divider */}
@@ -62,7 +61,7 @@ export default function ThankYou() {
             className="divider-gold max-w-xs mx-auto mb-10"
           />
 
-          {/* Next Steps */}
+          {/* What to expect */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -74,20 +73,20 @@ export default function ThankYou() {
             </h2>
             <ul className="text-left space-y-4 text-muted-foreground">
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-xs font-medium text-primary">1</span>
+                <div className="w-6 h-6 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-medium text-[#25D366]">1</span>
                 </div>
-                <span>A dedicated Relationship Manager will be assigned to your project</span>
+                <span>We'll review your request and respond on WhatsApp</span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-xs font-medium text-primary">2</span>
+                <div className="w-6 h-6 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-medium text-[#25D366]">2</span>
                 </div>
-                <span>They'll reach out to schedule a detailed discovery conversation</span>
+                <span>We'll ask any follow-up questions we need</span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-xs font-medium text-primary">3</span>
+                <div className="w-6 h-6 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-xs font-medium text-[#25D366]">3</span>
                 </div>
                 <span>Together, we'll begin shaping your vision into reality</span>
               </li>
@@ -110,11 +109,11 @@ export default function ThankYou() {
               Return Home
             </Button>
             <Button
-              onClick={() => window.open("https://calendly.com", "_blank")}
-              className="gap-2"
+              onClick={() => window.open("https://wa.me/923091617191", "_blank")}
+              className="gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white"
             >
-              <Calendar className="w-4 h-4" />
-              Schedule a Call
+              <MessageCircle className="w-4 h-4" />
+              Open WhatsApp
             </Button>
           </motion.div>
         </div>
@@ -124,7 +123,7 @@ export default function ThankYou() {
       <footer className="py-8 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-sm text-muted-foreground">
-            Questions? Contact us at{" "}
+            Prefer email? Reach us at{" "}
             <a href="mailto:hello@dignitas.ph" className="text-primary hover:underline">
               hello@dignitas.ph
             </a>
