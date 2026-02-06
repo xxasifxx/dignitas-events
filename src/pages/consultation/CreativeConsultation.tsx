@@ -6,6 +6,7 @@ import { FormStepLayout } from "@/components/consultation/FormStepLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { sendToWhatsApp } from "@/lib/whatsapp";
 
 const stepLabels = ["Expertise", "Collaboration", "Send"];
 
@@ -211,19 +212,17 @@ function CreativeConsultationContent() {
     ).join(", ");
     const collaborationLabel = collaborationTypes.find(c => c.value === data.collaborationType)?.label || data.collaborationType;
     
-    const message = encodeURIComponent(
+    const message = 
       `*Creative Partner Application*\n\n` +
       `*Expertise:* ${expertiseLabels}\n` +
       `*Collaboration:* ${collaborationLabel}\n` +
       `*Portfolio:* ${data.portfolioUrl || "Will share"}\n\n` +
-      `I'd like to explore partnering with Dignitas.`
-    );
+      `I'd like to explore partnering with Dignitas.`;
     
-    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
-    
-    setTimeout(() => {
-      navigate("/consultation/thank-you");
-    }, 500);
+    await sendToWhatsApp({
+      message,
+      onSuccess: () => navigate("/consultation/thank-you"),
+    });
   };
 
   const renderStep = () => {

@@ -6,6 +6,7 @@ import { FormStepLayout } from "@/components/consultation/FormStepLayout";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { sendToWhatsApp } from "@/lib/whatsapp";
 
 const stepLabels = ["Event", "Details", "Send"];
 
@@ -257,21 +258,19 @@ function ProfessionalConsultationContent() {
     const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
     const budgetLabel = budgetRanges.find(b => b.value === data.budgetRange)?.label || "To discuss";
     
-    const message = encodeURIComponent(
+    const message = 
       `*Corporate Event Request*\n\n` +
       `*Event:* ${eventTypeLabel}\n` +
       `*Industry:* ${data.industryType || "Not specified"}\n` +
       `*Date:* ${data.eventDate || "Flexible"}\n` +
       `*Attendees:* ${data.guestCount}\n` +
       `*Budget:* ${budgetLabel}\n\n` +
-      `I'd like to discuss this corporate event with Dignitas.`
-    );
+      `I'd like to discuss this corporate event with Dignitas.`;
     
-    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
-    
-    setTimeout(() => {
-      navigate("/consultation/thank-you");
-    }, 500);
+    await sendToWhatsApp({
+      message,
+      onSuccess: () => navigate("/consultation/thank-you"),
+    });
   };
 
   const renderStep = () => {

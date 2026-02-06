@@ -5,6 +5,7 @@ import { ConsultationProvider, useConsultation } from "@/contexts/ConsultationCo
 import { FormStepLayout } from "@/components/consultation/FormStepLayout";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { sendToWhatsApp } from "@/lib/whatsapp";
 
 const stepLabels = ["Experience", "Details", "Send"];
 
@@ -236,20 +237,18 @@ function ExperientialConsultationContent() {
     const timeLabel = timeframes.find(t => t.value === data.timeframe)?.label || data.timeframe;
     const budgetLabel = budgetRanges.find(b => b.value === data.budgetRange)?.label || "Flexible";
     
-    const message = encodeURIComponent(
+    const message = 
       `*Experience Request*\n\n` +
       `*Experience:* ${experienceLabel}\n` +
       `*Group:* ${groupLabel}\n` +
       `*When:* ${timeLabel}\n` +
       `*Budget:* ${budgetLabel}\n\n` +
-      `I'd like to book this experience with Dignitas.`
-    );
+      `I'd like to book this experience with Dignitas.`;
     
-    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
-    
-    setTimeout(() => {
-      navigate("/consultation/thank-you");
-    }, 500);
+    await sendToWhatsApp({
+      message,
+      onSuccess: () => navigate("/consultation/thank-you"),
+    });
   };
 
   const renderStep = () => {
