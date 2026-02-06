@@ -3,11 +3,11 @@ import { Heart, Briefcase, Palette, Compass } from "lucide-react";
 import { GateCard } from "./GateCard";
 import { openWhatsApp } from "@/lib/whatsapp";
 
-// Import gate background images
-import heritageImage from "@/assets/gate-heritage.jpg";
-import professionalImage from "@/assets/gate-professional.jpg";
-import creativeImage from "@/assets/gate-creative.jpg";
-import experientialImage from "@/assets/gate-experiential.jpg";
+// Import gate background images (WebP for better compression)
+import heritageImage from "@/assets/gate-heritage.webp";
+import professionalImage from "@/assets/gate-professional.webp";
+import creativeImage from "@/assets/gate-creative.webp";
+import experientialImage from "@/assets/gate-experiential.webp";
 
 const gates = [
   {
