@@ -58,20 +58,19 @@ function StepExpertise() {
           {expertiseOptions.map((option) => {
             const selected = data.expertise?.includes(option.value);
             return (
-              <motion.button
+              <button
                 key={option.value}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => toggleExpertise(option.value)}
                 className={cn(
                   "p-4 rounded-lg border text-center transition-all duration-300",
+                  "hover:border-primary/50 hover:bg-secondary/30",
                   selected
                     ? "border-primary bg-primary/5"
-                    : "border-border hover:border-primary/50"
+                    : "border-border"
                 )}
               >
                 <p className="font-medium text-foreground text-sm">{option.label}</p>
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -108,20 +107,20 @@ function StepCollaboration() {
         <Label className="text-base font-medium">What type of collaboration? *</Label>
         <div className="space-y-3">
           {collaborationTypes.map((type) => (
-            <motion.button
+            <button
               key={type.value}
-              whileHover={{ x: 4 }}
               onClick={() => updateData({ collaborationType: type.value })}
               className={cn(
                 "w-full p-5 rounded-lg border text-left transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30 hover:translate-x-1",
                 data.collaborationType === type.value
                   ? "border-primary bg-primary/5"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               <p className="font-medium text-foreground">{type.label}</p>
               <p className="text-sm text-muted-foreground">{type.description}</p>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>

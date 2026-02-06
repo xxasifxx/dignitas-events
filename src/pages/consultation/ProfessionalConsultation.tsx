@@ -8,17 +8,27 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 
+// Import event type icons
+import iconConference from "@/assets/icons/icon-conference.png";
+import iconLaunch from "@/assets/icons/icon-launch.png";
+import iconGala from "@/assets/icons/icon-gala.png";
+import iconSeminar from "@/assets/icons/icon-seminar.png";
+import iconTeam from "@/assets/icons/icon-team.png";
+import iconClient from "@/assets/icons/icon-client.png";
+import iconExecutive from "@/assets/icons/icon-executive.png";
+import iconCorporate from "@/assets/icons/icon-corporate.png";
+
 const stepLabels = ["Event", "Details", "Send"];
 
 const eventTypes = [
-  { value: "conference", label: "Conference", description: "Multi-day industry gatherings" },
-  { value: "product-launch", label: "Product Launch", description: "New product or service reveals" },
-  { value: "corporate-gala", label: "Corporate Gala", description: "Annual celebrations and awards" },
-  { value: "seminar", label: "Seminar/Workshop", description: "Educational or training sessions" },
-  { value: "team-building", label: "Team Building", description: "Employee engagement activities" },
-  { value: "client-event", label: "Client Appreciation", description: "Relationship-building events" },
-  { value: "board-meeting", label: "Executive Meeting", description: "High-level strategic gatherings" },
-  { value: "other", label: "Other", description: "Custom corporate event" },
+  { value: "conference", label: "Conference", description: "Multi-day industry gatherings", icon: iconConference },
+  { value: "product-launch", label: "Product Launch", description: "New product or service reveals", icon: iconLaunch },
+  { value: "corporate-gala", label: "Corporate Gala", description: "Annual celebrations and awards", icon: iconGala },
+  { value: "seminar", label: "Seminar/Workshop", description: "Educational or training sessions", icon: iconSeminar },
+  { value: "team-building", label: "Team Building", description: "Employee engagement activities", icon: iconTeam },
+  { value: "client-event", label: "Client Appreciation", description: "Relationship-building events", icon: iconClient },
+  { value: "board-meeting", label: "Executive Meeting", description: "High-level strategic gatherings", icon: iconExecutive },
+  { value: "other", label: "Other", description: "Custom corporate event", icon: iconCorporate },
 ];
 
 const industries = [
@@ -54,23 +64,30 @@ function StepEventType() {
       <div className="space-y-4">
         <Label className="text-base font-medium">What type of event? *</Label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {eventTypes.map((type) => (
-            <motion.button
-              key={type.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => updateData({ eventType: type.value })}
-              className={cn(
-                "p-5 rounded-lg border text-left transition-all duration-300",
-                data.eventType === type.value
-                  ? "border-primary bg-primary/5 shadow-soft"
-                  : "border-border hover:border-primary/50 hover:bg-secondary/50"
-              )}
-            >
-              <p className="font-medium text-foreground mb-1">{type.label}</p>
-              <p className="text-sm text-muted-foreground">{type.description}</p>
-            </motion.button>
-          ))}
+          {eventTypes.map((type) => {
+            const selected = data.eventType === type.value;
+            return (
+              <button
+                key={type.value}
+                onClick={() => updateData({ eventType: type.value })}
+                className={cn(
+                  "p-6 rounded-xl border text-left transition-all duration-300 ease-out",
+                  "hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/50",
+                  selected
+                    ? "border-primary bg-primary/5 shadow-md ring-1 ring-primary/20"
+                    : "border-border bg-card"
+                )}
+              >
+                <img 
+                  src={type.icon} 
+                  alt="" 
+                  className="w-12 h-12 mb-4 object-contain"
+                />
+                <p className="font-medium text-foreground mb-1">{type.label}</p>
+                <p className="text-sm text-muted-foreground">{type.description}</p>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -83,20 +100,19 @@ function StepEventType() {
           <Label className="text-base font-medium">Industry</Label>
           <div className="flex flex-wrap gap-2">
             {industries.map((industry) => (
-              <motion.button
+              <button
                 key={industry}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
                 onClick={() => updateData({ industryType: industry })}
                 className={cn(
                   "px-4 py-2 rounded-full border text-sm transition-all duration-300",
+                  "hover:border-primary/50 hover:bg-secondary/30",
                   data.industryType === industry
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:border-primary/50"
+                    : "border-border"
                 )}
               >
                 {industry}
-              </motion.button>
+              </button>
             ))}
           </div>
         </motion.div>
@@ -132,20 +148,19 @@ function StepDetails() {
         <Label className="text-base font-medium">Expected Attendees *</Label>
         <div className="flex flex-wrap gap-3">
           {guestRanges.map((range) => (
-            <motion.button
+            <button
               key={range.value}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ guestCount: range.value })}
               className={cn(
                 "px-5 py-3 rounded-full border transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.guestCount === range.value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               {range.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -154,20 +169,19 @@ function StepDetails() {
         <Label className="text-base font-medium">Budget Range</Label>
         <div className="flex flex-wrap gap-3">
           {budgetRanges.map((range) => (
-            <motion.button
+            <button
               key={range.value}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ budgetRange: range.value })}
               className={cn(
                 "px-5 py-3 rounded-full border transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.budgetRange === range.value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               {range.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
