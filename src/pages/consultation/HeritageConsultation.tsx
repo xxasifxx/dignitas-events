@@ -11,6 +11,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 
+// Import significance icons
+import iconSparkle from "@/assets/icons/icon-sparkle.png";
+import iconTradition from "@/assets/icons/icon-tradition.png";
+import iconMilestone from "@/assets/icons/icon-milestone.png";
+import iconReunion from "@/assets/icons/icon-reunion.png";
+import iconGift from "@/assets/icons/icon-gift.png";
+import iconTribute from "@/assets/icons/icon-tribute.png";
+import iconChapter from "@/assets/icons/icon-chapter.png";
+
 // Step Labels for Heritage Gate
 const stepLabels = [
   "Your Story",
@@ -33,13 +42,13 @@ const eventTypes = [
 
 // Significance options for quick selection
 const significanceOptions = [
-  { value: "first-time", label: "A first in our family", icon: "✨" },
-  { value: "tradition", label: "Continuing a cherished tradition", icon: "🌿" },
-  { value: "milestone", label: "A major milestone", icon: "🎯" },
-  { value: "reunion", label: "Bringing loved ones together", icon: "💫" },
-  { value: "surprise", label: "A surprise for someone special", icon: "🎁" },
-  { value: "tribute", label: "Honoring someone we love", icon: "🕊️" },
-  { value: "new-chapter", label: "Celebrating a new chapter", icon: "📖" },
+  { value: "first-time", label: "A first in our family", icon: iconSparkle },
+  { value: "tradition", label: "Continuing a cherished tradition", icon: iconTradition },
+  { value: "milestone", label: "A major milestone", icon: iconMilestone },
+  { value: "reunion", label: "Bringing loved ones together", icon: iconReunion },
+  { value: "surprise", label: "A surprise for someone special", icon: iconGift },
+  { value: "tribute", label: "Honoring someone we love", icon: iconTribute },
+  { value: "new-chapter", label: "Celebrating a new chapter", icon: iconChapter },
 ];
 
 // Budget range options
@@ -120,7 +129,14 @@ function StepYourStory() {
                       : "border-border hover:border-primary/50"
                   )}
                 >
-                  <span>{option.icon}</span>
+                  <img 
+                    src={option.icon} 
+                    alt="" 
+                    className={cn(
+                      "w-5 h-5 object-contain",
+                      selected ? "brightness-0 invert" : ""
+                    )} 
+                  />
                   <span>{option.label}</span>
                 </motion.button>
               );
@@ -416,31 +432,38 @@ function HeritageConsultationContent() {
     setTotalSteps(4);
   }, [setTotalSteps]);
 
-  const steps = [
-    { title: "Your Story", subtitle: "Help us understand the heart of your celebration" },
-    { title: "Event Details", subtitle: "The practical details that bring your vision to life" },
-    { title: "Your Vision", subtitle: "Share your dreams and preferences with us" },
-    { title: "Send via WhatsApp", subtitle: "Review and continue the conversation" },
+  const stepTitles = [
+    "Tell us about your celebration",
+    "Let's get specific",
+    "Paint us a picture",
+    "Send via WhatsApp",
+  ];
+
+  const stepSubtitles = [
+    "Every celebration tells a story. What's yours?",
+    "Dates, guests, and practical details",
+    "Share your vision and what matters most",
+    "Review and continue the conversation",
   ];
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
     
     const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
-    const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
+    const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || "";
     const guestLabel = guestRanges.find((g) => g.value === data.guestCount)?.label || data.guestCount;
     const budgetLabel = budgetRanges.find((b) => b.value === data.budgetRange)?.label || "To discuss";
     
     const message = 
       `*Heritage Consultation Request*\n\n` +
       `*Event:* ${eventTypeLabel}\n` +
-      `*What makes it special:* ${significanceLabel || "N/A"}\n` +
       `*Date:* ${data.eventDate || "Flexible"} ${data.eventDateFlexible ? "(Flexible)" : ""}\n` +
-      `*Guests:* ${guestLabel || "TBD"}\n` +
-      `*Venue:* ${data.venueStatus?.replace("-", " ") || "Exploring"}\n` +
-      `*Emotional Tone:* ${data.emotionalTone?.split(",").join(", ") || "N/A"}\n` +
-      `*Budget:* ${budgetLabel}\n\n` +
-      `I'd like to discuss my event with Dignitas.`;
+      `*Guests:* ${guestLabel}\n` +
+      `*Investment:* ${budgetLabel}\n` +
+      (significanceLabel ? `*Special because:* ${significanceLabel}\n` : "") +
+      (data.emotionalTone ? `*Desired tone:* ${data.emotionalTone}\n` : "") +
+      (data.familyTraditions ? `*Traditions:* ${data.familyTraditions}\n` : "") +
+      `\nI'd like to discuss this celebration with Dignitas.`;
     
     await sendToWhatsApp({
       message,
@@ -448,20 +471,13 @@ function HeritageConsultationContent() {
     });
   };
 
-  const currentStepData = steps[currentStep];
-
   const renderStep = () => {
     switch (currentStep) {
-      case 0:
-        return <StepYourStory />;
-      case 1:
-        return <StepEventDetails />;
-      case 2:
-        return <StepYourVision />;
-      case 3:
-        return <StepSend />;
-      default:
-        return null;
+      case 0: return <StepYourStory />;
+      case 1: return <StepEventDetails />;
+      case 2: return <StepYourVision />;
+      case 3: return <StepSend />;
+      default: return null;
     }
   };
 
@@ -470,8 +486,8 @@ function HeritageConsultationContent() {
       currentStep={currentStep}
       totalSteps={totalSteps}
       stepLabels={stepLabels}
-      title={currentStepData.title}
-      subtitle={currentStepData.subtitle}
+      title={stepTitles[currentStep]}
+      subtitle={stepSubtitles[currentStep]}
       onNext={nextStep}
       onPrev={prevStep}
       onSubmit={handleSubmit}
