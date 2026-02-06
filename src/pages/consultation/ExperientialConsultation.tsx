@@ -62,27 +62,29 @@ function StepExperience() {
       <div className="space-y-4">
         <Label className="text-base font-medium">What experience calls to you? *</Label>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {experienceTypes.map((type) => (
-            <motion.button
-              key={type.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => updateData({ experienceType: type.value })}
-              className={cn(
-                "p-6 rounded-lg border text-center transition-all duration-300",
-                data.experienceType === type.value
-                  ? "border-primary bg-primary/5 shadow-soft"
-                  : "border-border hover:border-primary/50 hover:bg-secondary/50"
-              )}
-            >
-              <img 
-                src={type.icon} 
-                alt="" 
-                className="w-12 h-12 mx-auto mb-3 object-contain"
-              />
-              <p className="font-medium text-foreground text-sm">{type.label}</p>
-            </motion.button>
-          ))}
+          {experienceTypes.map((type) => {
+            const selected = data.experienceType === type.value;
+            return (
+              <button
+                key={type.value}
+                onClick={() => updateData({ experienceType: type.value })}
+                className={cn(
+                  "p-6 rounded-xl border text-center transition-all duration-300 ease-out",
+                  "hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/50",
+                  selected
+                    ? "border-primary bg-primary/5 shadow-md ring-1 ring-primary/20"
+                    : "border-border bg-card hover:bg-secondary/50"
+                )}
+              >
+                <img 
+                  src={type.icon} 
+                  alt="" 
+                  className="w-16 h-16 mx-auto mb-4 object-contain"
+                />
+                <p className="font-medium text-foreground text-sm">{type.label}</p>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -103,20 +105,19 @@ function StepDetails() {
         <Label className="text-base font-medium">How many people? *</Label>
         <div className="flex flex-wrap gap-3">
           {groupSizes.map((size) => (
-            <motion.button
+            <button
               key={size.value}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ groupSize: size.value })}
               className={cn(
                 "px-5 py-3 rounded-full border transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.groupSize === size.value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               {size.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -125,20 +126,19 @@ function StepDetails() {
         <Label className="text-base font-medium">When? *</Label>
         <div className="flex flex-wrap gap-3">
           {timeframes.map((time) => (
-            <motion.button
+            <button
               key={time.value}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ timeframe: time.value })}
               className={cn(
                 "px-5 py-3 rounded-full border transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.timeframe === time.value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               {time.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -147,20 +147,19 @@ function StepDetails() {
         <Label className="text-base font-medium">Budget per person</Label>
         <div className="flex flex-wrap gap-3">
           {budgetRanges.map((range) => (
-            <motion.button
+            <button
               key={range.value}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ budgetRange: range.value })}
               className={cn(
                 "px-5 py-3 rounded-full border transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.budgetRange === range.value
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               {range.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>

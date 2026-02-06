@@ -20,6 +20,15 @@ import iconGift from "@/assets/icons/icon-gift.png";
 import iconTribute from "@/assets/icons/icon-tribute.png";
 import iconChapter from "@/assets/icons/icon-chapter.png";
 
+// Import event type icons
+import iconWedding from "@/assets/icons/icon-wedding.png";
+import iconEngagement from "@/assets/icons/icon-engagement.png";
+import iconAnniversary from "@/assets/icons/icon-anniversary.png";
+import iconBirthday from "@/assets/icons/icon-birthday.png";
+import iconFamily from "@/assets/icons/icon-family.png";
+import iconCultural from "@/assets/icons/icon-cultural.png";
+import iconMemorial from "@/assets/icons/icon-memorial.png";
+import iconOtherEvent from "@/assets/icons/icon-other-event.png";
 // Step Labels for Heritage Gate
 const stepLabels = [
   "Your Story",
@@ -30,14 +39,14 @@ const stepLabels = [
 
 // Event type options for Heritage Gate
 const eventTypes = [
-  { value: "wedding", label: "Wedding", description: "A celebration of love and union" },
-  { value: "engagement", label: "Engagement", description: "The beautiful beginning of forever" },
-  { value: "anniversary", label: "Anniversary", description: "Honoring years of togetherness" },
-  { value: "milestone-birthday", label: "Milestone Birthday", description: "50th, 60th, 70th and beyond" },
-  { value: "family-reunion", label: "Family Reunion", description: "Gathering generations together" },
-  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that define us" },
-  { value: "memorial", label: "Memorial Celebration", description: "Honoring a cherished life" },
-  { value: "other", label: "Something Else", description: "Tell us about your vision" },
+  { value: "wedding", label: "Wedding", description: "A celebration of love and union", icon: iconWedding },
+  { value: "engagement", label: "Engagement", description: "The beautiful beginning of forever", icon: iconEngagement },
+  { value: "anniversary", label: "Anniversary", description: "Honoring years of togetherness", icon: iconAnniversary },
+  { value: "milestone-birthday", label: "Milestone Birthday", description: "50th, 60th, 70th and beyond", icon: iconBirthday },
+  { value: "family-reunion", label: "Family Reunion", description: "Gathering generations together", icon: iconFamily },
+  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that define us", icon: iconCultural },
+  { value: "memorial", label: "Memorial Celebration", description: "Honoring a cherished life", icon: iconMemorial },
+  { value: "other", label: "Something Else", description: "Tell us about your vision", icon: iconOtherEvent },
 ];
 
 // Significance options for quick selection
@@ -84,23 +93,30 @@ function StepYourStory() {
           What occasion are we celebrating?
         </Label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {eventTypes.map((type) => (
-            <motion.button
-              key={type.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => updateData({ eventType: type.value })}
-              className={cn(
-                "p-5 rounded-lg border text-left transition-all duration-300",
-                data.eventType === type.value
-                  ? "border-primary bg-primary/5 shadow-soft"
-                  : "border-border hover:border-primary/50 hover:bg-secondary/50"
-              )}
-            >
-              <p className="font-medium text-foreground mb-1">{type.label}</p>
-              <p className="text-sm text-muted-foreground">{type.description}</p>
-            </motion.button>
-          ))}
+          {eventTypes.map((type) => {
+            const selected = data.eventType === type.value;
+            return (
+              <button
+                key={type.value}
+                onClick={() => updateData({ eventType: type.value })}
+                className={cn(
+                  "p-6 rounded-xl border text-left transition-all duration-300 ease-out",
+                  "hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/50",
+                  selected
+                    ? "border-primary bg-primary/5 shadow-md ring-1 ring-primary/20"
+                    : "border-border bg-card"
+                )}
+              >
+                <img 
+                  src={type.icon} 
+                  alt="" 
+                  className="w-12 h-12 mb-4 object-contain"
+                />
+                <p className="font-medium text-foreground mb-1">{type.label}</p>
+                <p className="text-sm text-muted-foreground">{type.description}</p>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -117,16 +133,15 @@ function StepYourStory() {
             {significanceOptions.map((option) => {
               const selected = data.eventSignificance === option.value;
               return (
-                <motion.button
+                <button
                   key={option.value}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                   onClick={() => updateData({ eventSignificance: selected ? "" : option.value })}
                   className={cn(
                     "px-4 py-3 rounded-full border text-sm transition-all duration-300 flex items-center gap-2",
+                    "hover:border-primary/50 hover:bg-secondary/30",
                     selected
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border hover:border-primary/50"
+                      : "border-border"
                   )}
                 >
                   <img 
@@ -138,7 +153,7 @@ function StepYourStory() {
                     )} 
                   />
                   <span>{option.label}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -195,21 +210,20 @@ function StepEventDetails() {
         </Label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {guestRanges.map((range) => (
-            <motion.button
+            <button
               key={range.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
               onClick={() => updateData({ guestCount: range.value })}
               className={cn(
                 "p-4 rounded-lg border text-center transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30",
                 data.guestCount === range.value
                   ? "border-primary bg-primary/5"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               <p className="font-medium text-foreground">{range.label}</p>
               <p className="text-sm text-muted-foreground">{range.description}</p>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -283,10 +297,8 @@ function StepYourVision() {
           {tones.map((tone) => {
             const selected = data.emotionalTone?.includes(tone.value);
             return (
-              <motion.button
+              <button
                 key={tone.value}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
                 onClick={() => {
                   const current = data.emotionalTone || "";
                   const tones = current.split(",").filter(Boolean);
@@ -297,13 +309,14 @@ function StepYourVision() {
                 }}
                 className={cn(
                   "px-5 py-2.5 rounded-full border text-sm transition-all duration-300",
+                  "hover:border-primary/50 hover:bg-secondary/30",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:border-primary/50"
+                    : "border-border"
                 )}
               >
                 {tone.label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -333,20 +346,20 @@ function StepYourVision() {
         </p>
         <div className="space-y-3">
           {budgetRanges.map((range) => (
-            <motion.button
+            <button
               key={range.value}
-              whileHover={{ x: 4 }}
               onClick={() => updateData({ budgetRange: range.value })}
               className={cn(
                 "w-full p-4 rounded-lg border text-left transition-all duration-300",
+                "hover:border-primary/50 hover:bg-secondary/30 hover:translate-x-1",
                 data.budgetRange === range.value
                   ? "border-primary bg-primary/5"
-                  : "border-border hover:border-primary/50"
+                  : "border-border"
               )}
             >
               <p className="font-medium text-foreground">{range.label}</p>
               <p className="text-sm text-muted-foreground">{range.description}</p>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
