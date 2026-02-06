@@ -15,8 +15,7 @@ const stepLabels = [
   "Your Story",
   "Event Details",
   "Your Vision",
-  "Contact Info",
-  "Review",
+  "Send",
 ];
 
 // Event type options for Heritage Gate
@@ -334,128 +333,8 @@ function StepYourVision() {
   );
 }
 
-// Step 4: Contact Info
-function StepContactInfo() {
-  const { data, updateData, setIsStepValid } = useConsultation();
-
-  useEffect(() => {
-    const isValid = 
-      !!data.firstName.trim() && 
-      !!data.lastName.trim() && 
-      !!data.email.trim() &&
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-    setIsStepValid(isValid);
-  }, [data.firstName, data.lastName, data.email, setIsStepValid]);
-
-  return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <Label htmlFor="firstName" className="text-base font-medium">
-            First Name *
-          </Label>
-          <Input
-            id="firstName"
-            value={data.firstName}
-            onChange={(e) => updateData({ firstName: e.target.value })}
-            placeholder="Your first name"
-            className="h-12"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="lastName" className="text-base font-medium">
-            Last Name *
-          </Label>
-          <Input
-            id="lastName"
-            value={data.lastName}
-            onChange={(e) => updateData({ lastName: e.target.value })}
-            placeholder="Your last name"
-            className="h-12"
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="email" className="text-base font-medium">
-          Email Address *
-        </Label>
-        <Input
-          id="email"
-          type="email"
-          value={data.email}
-          onChange={(e) => updateData({ email: e.target.value })}
-          placeholder="your.email@example.com"
-          className="h-12"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="phone" className="text-base font-medium">
-          Phone Number
-        </Label>
-        <Input
-          id="phone"
-          type="tel"
-          value={data.phone}
-          onChange={(e) => updateData({ phone: e.target.value })}
-          placeholder="+63 917 123 4567"
-          className="h-12"
-        />
-      </div>
-
-      <div className="space-y-4">
-        <Label className="text-base font-medium">
-          Preferred method of contact
-        </Label>
-        <RadioGroup
-          value={data.preferredContact}
-          onValueChange={(value) => updateData({ preferredContact: value as typeof data.preferredContact })}
-          className="flex flex-wrap gap-4"
-        >
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="email" id="contact-email" />
-            <Label htmlFor="contact-email" className="cursor-pointer">Email</Label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="phone" id="contact-phone" />
-            <Label htmlFor="contact-phone" className="cursor-pointer">Phone Call</Label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="whatsapp" id="contact-whatsapp" />
-            <Label htmlFor="contact-whatsapp" className="cursor-pointer">WhatsApp</Label>
-          </div>
-        </RadioGroup>
-      </div>
-
-      <div className="space-y-4 pt-4 border-t border-border">
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id="whatsappOptIn"
-            checked={data.whatsappOptIn}
-            onCheckedChange={(checked) => updateData({ whatsappOptIn: checked as boolean })}
-          />
-          <Label htmlFor="whatsappOptIn" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
-            Send me updates via WhatsApp about my consultation and exclusive event insights
-          </Label>
-        </div>
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id="marketingOptIn"
-            checked={data.marketingOptIn}
-            onCheckedChange={(checked) => updateData({ marketingOptIn: checked as boolean })}
-          />
-          <Label htmlFor="marketingOptIn" className="text-sm text-muted-foreground cursor-pointer leading-relaxed">
-            I'd like to receive occasional inspiration and updates from Dignitas
-          </Label>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Step 5: Review
-function StepReview() {
+// Step 4: Send via WhatsApp
+function StepSend() {
   const { data, setIsStepValid } = useConsultation();
 
   useEffect(() => {
@@ -463,100 +342,58 @@ function StepReview() {
   }, [setIsStepValid]);
 
   const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
+  const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
 
   return (
     <div className="space-y-8">
-      <div className="text-center mb-10">
-        <p className="text-lg text-muted-foreground">
-          Please review your consultation details before submitting
+      {/* Summary */}
+      <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
+        <h3 className="font-serif text-xl font-medium text-foreground">Your Consultation Summary</h3>
+        <div className="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="text-muted-foreground">Event</p>
+            <p className="font-medium text-foreground">{eventTypeLabel}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Date</p>
+            <p className="font-medium text-foreground">
+              {data.eventDate || "Flexible"} {data.eventDateFlexible && "(Flexible)"}
+            </p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Guests</p>
+            <p className="font-medium text-foreground capitalize">{data.guestCount?.replace("-", " ") || "TBD"}</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground">Investment</p>
+            <p className="font-medium text-foreground capitalize">{data.budgetRange?.replace("-", " ") || "To discuss"}</p>
+          </div>
+        </div>
+        {significanceLabel && (
+          <div className="pt-4 border-t border-border">
+            <p className="text-muted-foreground text-sm">What makes it special</p>
+            <p className="font-medium text-foreground">{significanceLabel}</p>
+          </div>
+        )}
+      </div>
+
+      {/* WhatsApp CTA */}
+      <div className="p-8 rounded-xl bg-primary/5 border border-primary/20 text-center space-y-4">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#25D366] flex items-center justify-center">
+          <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <h3 className="font-serif text-2xl font-medium text-foreground">
+          Continue on WhatsApp
+        </h3>
+        <p className="text-muted-foreground max-w-md mx-auto">
+          Tap below to send your consultation details. We'll continue the conversation there and collect any additional information we need.
         </p>
       </div>
 
-      {/* Summary Cards */}
-      <div className="space-y-6">
-        <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-          <h3 className="font-serif text-xl font-medium text-foreground">Event Overview</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div>
-              <p className="text-muted-foreground">Event Type</p>
-              <p className="font-medium text-foreground">{eventTypeLabel}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Date</p>
-              <p className="font-medium text-foreground">
-                {data.eventDate || "Flexible"} {data.eventDateFlexible && "(Flexible)"}
-              </p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Guest Count</p>
-              <p className="font-medium text-foreground capitalize">{data.guestCount?.replace("-", " ") || "Not specified"}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Venue Status</p>
-              <p className="font-medium text-foreground capitalize">{data.venueStatus.replace("-", " ")}</p>
-            </div>
-          </div>
-          {data.eventSignificance && (
-            <div className="pt-4 border-t border-border">
-              <p className="text-muted-foreground text-sm mb-1">Significance</p>
-              <p className="text-foreground">{data.eventSignificance}</p>
-            </div>
-          )}
-        </div>
-
-        <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-          <h3 className="font-serif text-xl font-medium text-foreground">Your Vision</h3>
-          <div className="space-y-4 text-sm">
-            {data.emotionalTone && (
-              <div>
-                <p className="text-muted-foreground">Emotional Tone</p>
-                <p className="font-medium text-foreground">
-                  {data.emotionalTone.split(",").map((t) => t.replace("-", " ")).join(", ")}
-                </p>
-              </div>
-            )}
-            {data.familyTraditions && (
-              <div>
-                <p className="text-muted-foreground">Traditions & Customs</p>
-                <p className="font-medium text-foreground">{data.familyTraditions}</p>
-              </div>
-            )}
-            {data.budgetRange && (
-              <div>
-                <p className="text-muted-foreground">Investment Level</p>
-                <p className="font-medium text-foreground capitalize">{data.budgetRange.replace("-", " ")}</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-          <h3 className="font-serif text-xl font-medium text-foreground">Contact Information</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div>
-              <p className="text-muted-foreground">Name</p>
-              <p className="font-medium text-foreground">{data.firstName} {data.lastName}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Email</p>
-              <p className="font-medium text-foreground">{data.email}</p>
-            </div>
-            {data.phone && (
-              <div>
-                <p className="text-muted-foreground">Phone</p>
-                <p className="font-medium text-foreground">{data.phone}</p>
-              </div>
-            )}
-            <div>
-              <p className="text-muted-foreground">Preferred Contact</p>
-              <p className="font-medium text-foreground capitalize">{data.preferredContact}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <p className="text-sm text-center text-muted-foreground">
-        By submitting, you agree to our terms of service and privacy policy.
+        Your consultation summary will be sent as a WhatsApp message
       </p>
     </div>
   );
@@ -565,39 +402,39 @@ function StepReview() {
 // Main Heritage Consultation Component
 function HeritageConsultationContent() {
   const navigate = useNavigate();
-  const { currentStep, totalSteps, nextStep, prevStep, isStepValid, data } = useConsultation();
+  const { currentStep, totalSteps, nextStep, prevStep, isStepValid, setTotalSteps, data } = useConsultation();
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    setTotalSteps(4);
+  }, [setTotalSteps]);
 
   const steps = [
     { title: "Your Story", subtitle: "Help us understand the heart of your celebration" },
     { title: "Event Details", subtitle: "The practical details that bring your vision to life" },
     { title: "Your Vision", subtitle: "Share your dreams and preferences with us" },
-    { title: "Contact Information", subtitle: "How can we reach you to continue this conversation?" },
-    { title: "Review & Submit", subtitle: "Let's make sure we captured everything perfectly" },
+    { title: "Send via WhatsApp", subtitle: "Review and continue the conversation" },
   ];
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
     
     const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
+    const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
     
     const message = encodeURIComponent(
-      `*New Heritage Consultation Request*\n\n` +
-      `*Event Type:* ${eventTypeLabel}\n` +
+      `*Heritage Consultation Request*\n\n` +
+      `*Event:* ${eventTypeLabel}\n` +
+      `*What makes it special:* ${significanceLabel || "N/A"}\n` +
       `*Date:* ${data.eventDate || "Flexible"} ${data.eventDateFlexible ? "(Flexible)" : ""}\n` +
-      `*Guest Count:* ${data.guestCount || "Not specified"}\n` +
+      `*Guests:* ${data.guestCount || "TBD"}\n` +
       `*Venue:* ${data.venueStatus?.replace("-", " ") || "Exploring"}\n` +
+      `*Emotional Tone:* ${data.emotionalTone?.split(",").join(", ") || "N/A"}\n` +
       `*Budget:* ${data.budgetRange?.replace("-", " ") || "To discuss"}\n\n` +
-      `*Contact:* ${data.firstName} ${data.lastName}\n` +
-      `*Email:* ${data.email}\n` +
-      `*Phone:* ${data.phone || "Not provided"}\n` +
-      `*Preferred Contact:* ${data.preferredContact}\n\n` +
-      `*Significance:* ${data.eventSignificance || "N/A"}\n` +
-      `*Emotional Tone:* ${data.emotionalTone || "N/A"}\n` +
-      `*Traditions:* ${data.familyTraditions || "N/A"}`
+      `I'd like to discuss my event with Dignitas.`
     );
     
-    window.open(`https://wa.me/639171234567?text=${message}`, "_blank");
+    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
     
     setTimeout(() => {
       navigate("/consultation/thank-you");
@@ -615,9 +452,7 @@ function HeritageConsultationContent() {
       case 2:
         return <StepYourVision />;
       case 3:
-        return <StepContactInfo />;
-      case 4:
-        return <StepReview />;
+        return <StepSend />;
       default:
         return null;
     }
@@ -635,6 +470,7 @@ function HeritageConsultationContent() {
       onSubmit={handleSubmit}
       isNextDisabled={!isStepValid}
       isSubmitting={isSubmitting}
+      submitLabel="Open WhatsApp"
     >
       {renderStep()}
     </FormStepLayout>

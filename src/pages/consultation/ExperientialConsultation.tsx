@@ -3,42 +3,41 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ConsultationProvider, useConsultation } from "@/contexts/ConsultationContext";
 import { FormStepLayout } from "@/components/consultation/FormStepLayout";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 
-const stepLabels = [
-  "Experience",
-  "Details",
-  "Contact",
-];
+const stepLabels = ["Experience", "Details", "Send"];
 
 const experienceTypes = [
-  { value: "culinary", label: "Culinary Journey", description: "Private dining, chef's table, food tours" },
-  { value: "cultural", label: "Cultural Immersion", description: "Art, history, local traditions" },
-  { value: "adventure", label: "Adventure & Nature", description: "Outdoor activities, eco-experiences" },
-  { value: "wellness", label: "Wellness Retreat", description: "Spa, meditation, rejuvenation" },
-  { value: "celebration", label: "Intimate Celebration", description: "Birthday, proposal, anniversary" },
-  { value: "surprise", label: "Surprise Experience", description: "Let us curate something special" },
-  { value: "custom", label: "Custom Request", description: "Tell us your vision" },
+  { value: "culinary", label: "Culinary Journey", icon: "🍽️" },
+  { value: "cultural", label: "Cultural Immersion", icon: "🎭" },
+  { value: "adventure", label: "Adventure & Nature", icon: "🌿" },
+  { value: "wellness", label: "Wellness Retreat", icon: "🧘" },
+  { value: "celebration", label: "Intimate Celebration", icon: "🎉" },
+  { value: "surprise", label: "Surprise Experience", icon: "🎁" },
 ];
 
 const groupSizes = [
   { value: "solo", label: "Just Me" },
-  { value: "couple", label: "Couple (2)" },
-  { value: "small", label: "Small Group (3-6)" },
-  { value: "medium", label: "Medium Group (7-12)" },
-  { value: "large", label: "Large Group (12+)" },
+  { value: "couple", label: "Couple" },
+  { value: "small", label: "3-6 people" },
+  { value: "medium", label: "7-12 people" },
+  { value: "large", label: "12+ people" },
 ];
 
 const timeframes = [
-  { value: "today", label: "Today / Tomorrow" },
+  { value: "today", label: "Today/Tomorrow" },
   { value: "this-week", label: "This Week" },
   { value: "this-month", label: "This Month" },
   { value: "planning", label: "Still Planning" },
+];
+
+const budgetRanges = [
+  { value: "budget", label: "Under ₱10K" },
+  { value: "moderate", label: "₱10K - ₱30K" },
+  { value: "premium", label: "₱30K - ₱75K" },
+  { value: "luxury", label: "₱75K+" },
+  { value: "flexible", label: "Flexible" },
 ];
 
 // Step 1: Experience Type
@@ -52,8 +51,8 @@ function StepExperience() {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <Label className="text-base font-medium">What kind of experience are you seeking? *</Label>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Label className="text-base font-medium">What experience calls to you? *</Label>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {experienceTypes.map((type) => (
             <motion.button
               key={type.value}
@@ -61,37 +60,18 @@ function StepExperience() {
               whileTap={{ scale: 0.98 }}
               onClick={() => updateData({ experienceType: type.value })}
               className={cn(
-                "p-5 rounded-lg border text-left transition-all duration-300",
+                "p-6 rounded-lg border text-center transition-all duration-300",
                 data.experienceType === type.value
                   ? "border-primary bg-primary/5 shadow-soft"
                   : "border-border hover:border-primary/50 hover:bg-secondary/50"
               )}
             >
-              <p className="font-medium text-foreground mb-1">{type.label}</p>
-              <p className="text-sm text-muted-foreground">{type.description}</p>
+              <span className="text-3xl mb-2 block">{type.icon}</span>
+              <p className="font-medium text-foreground text-sm">{type.label}</p>
             </motion.button>
           ))}
         </div>
       </div>
-
-      {data.experienceType === "custom" && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="space-y-2"
-        >
-          <Label htmlFor="eventSignificance" className="text-base font-medium">
-            Describe your ideal experience
-          </Label>
-          <Textarea
-            id="eventSignificance"
-            value={data.eventSignificance || ""}
-            onChange={(e) => updateData({ eventSignificance: e.target.value })}
-            placeholder="Tell us what you're dreaming of..."
-            className="min-h-[100px] resize-none"
-          />
-        </motion.div>
-      )}
     </div>
   );
 }
@@ -103,14 +83,6 @@ function StepDetails() {
   useEffect(() => {
     setIsStepValid(!!data.groupSize && !!data.timeframe);
   }, [data.groupSize, data.timeframe, setIsStepValid]);
-
-  const budgetRanges = [
-    { value: "budget", label: "Budget-Friendly", description: "Under ₱10K" },
-    { value: "moderate", label: "Moderate", description: "₱10K - ₱30K" },
-    { value: "premium", label: "Premium", description: "₱30K - ₱75K" },
-    { value: "luxury", label: "Luxury", description: "₱75K+" },
-    { value: "flexible", label: "Flexible", description: "Depends on experience" },
-  ];
 
   return (
     <div className="space-y-10">
@@ -137,7 +109,7 @@ function StepDetails() {
       </div>
 
       <div className="space-y-4">
-        <Label className="text-base font-medium">When are you looking to experience this? *</Label>
+        <Label className="text-base font-medium">When? *</Label>
         <div className="flex flex-wrap gap-3">
           {timeframes.map((time) => (
             <motion.button
@@ -160,118 +132,74 @@ function StepDetails() {
 
       <div className="space-y-4">
         <Label className="text-base font-medium">Budget per person</Label>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="flex flex-wrap gap-3">
           {budgetRanges.map((range) => (
             <motion.button
               key={range.value}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => updateData({ budgetRange: range.value })}
               className={cn(
-                "p-4 rounded-lg border text-center transition-all duration-300",
+                "px-5 py-3 rounded-full border transition-all duration-300",
                 data.budgetRange === range.value
-                  ? "border-primary bg-primary/5"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "border-border hover:border-primary/50"
               )}
             >
-              <p className="font-medium text-foreground">{range.label}</p>
-              <p className="text-sm text-muted-foreground">{range.description}</p>
+              {range.label}
             </motion.button>
           ))}
         </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="specialRequirements" className="text-base font-medium">
-          Any special requests or preferences?
-        </Label>
-        <Textarea
-          id="specialRequirements"
-          value={data.specialRequirements || ""}
-          onChange={(e) => updateData({ specialRequirements: e.target.value })}
-          placeholder="Dietary restrictions, accessibility needs, specific interests..."
-          className="min-h-[100px] resize-none"
-        />
       </div>
     </div>
   );
 }
 
-// Step 3: Contact
-function StepContact() {
-  const { data, updateData, setIsStepValid } = useConsultation();
+// Step 3: Send
+function StepSend() {
+  const { data, setIsStepValid } = useConsultation();
 
   useEffect(() => {
-    const isValid = 
-      !!data.firstName.trim() && 
-      (!!data.email.trim() || !!data.phone.trim());
-    setIsStepValid(isValid);
-  }, [data.firstName, data.email, data.phone, setIsStepValid]);
+    setIsStepValid(true);
+  }, [setIsStepValid]);
+
+  const experienceLabel = experienceTypes.find(t => t.value === data.experienceType)?.label || data.experienceType;
+  const experienceIcon = experienceTypes.find(t => t.value === data.experienceType)?.icon || "✨";
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <Label htmlFor="firstName" className="text-base font-medium">Your Name *</Label>
-        <Input
-          id="firstName"
-          value={data.firstName}
-          onChange={(e) => updateData({ firstName: e.target.value })}
-          placeholder="What should we call you?"
-          className="h-12"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="phone" className="text-base font-medium">WhatsApp / Phone *</Label>
-        <Input
-          id="phone"
-          type="tel"
-          value={data.phone}
-          onChange={(e) => updateData({ phone: e.target.value })}
-          placeholder="+63 917 123 4567"
-          className="h-12"
-        />
-        <p className="text-sm text-muted-foreground">We'll reach out quickly via WhatsApp</p>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="email" className="text-base font-medium">Email (optional)</Label>
-        <Input
-          id="email"
-          type="email"
-          value={data.email}
-          onChange={(e) => updateData({ email: e.target.value })}
-          placeholder="your.email@example.com"
-          className="h-12"
-        />
-      </div>
-
-      <div className="space-y-4">
-        <Label className="text-base font-medium">Best way to reach you</Label>
-        <RadioGroup
-          value={data.preferredContact}
-          onValueChange={(value) => updateData({ preferredContact: value as typeof data.preferredContact })}
-          className="flex flex-wrap gap-4"
-        >
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="whatsapp" id="contact-whatsapp" />
-            <Label htmlFor="contact-whatsapp" className="cursor-pointer">WhatsApp</Label>
+      <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="text-3xl">{experienceIcon}</span>
+          <h3 className="font-serif text-xl font-medium text-foreground">{experienceLabel}</h3>
+        </div>
+        <div className="grid grid-cols-3 gap-4 text-sm">
+          <div>
+            <p className="text-muted-foreground">Group</p>
+            <p className="font-medium text-foreground">{groupSizes.find(g => g.value === data.groupSize)?.label}</p>
           </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="phone" id="contact-phone" />
-            <Label htmlFor="contact-phone" className="cursor-pointer">Phone Call</Label>
+          <div>
+            <p className="text-muted-foreground">When</p>
+            <p className="font-medium text-foreground">{timeframes.find(t => t.value === data.timeframe)?.label}</p>
           </div>
-          <div className="flex items-center space-x-2">
-            <RadioGroupItem value="email" id="contact-email" />
-            <Label htmlFor="contact-email" className="cursor-pointer">Email</Label>
+          <div>
+            <p className="text-muted-foreground">Budget</p>
+            <p className="font-medium text-foreground">{budgetRanges.find(b => b.value === data.budgetRange)?.label || "Flexible"}</p>
           </div>
-        </RadioGroup>
+        </div>
       </div>
 
-      <div className="p-6 rounded-lg bg-primary/5 border border-primary/20 space-y-4">
-        <h3 className="font-serif text-lg font-medium text-foreground">Quick Response Guaranteed</h3>
-        <p className="text-sm text-muted-foreground">
-          Our concierge team will get back to you within 2 hours during business hours, or first thing tomorrow for late-night requests.
+      <div className="p-8 rounded-xl bg-primary/5 border border-primary/20 text-center space-y-4">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#25D366] flex items-center justify-center">
+          <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <h3 className="font-serif text-2xl font-medium text-foreground">
+          Continue on WhatsApp
+        </h3>
+        <p className="text-muted-foreground max-w-md mx-auto">
+          We'll get back to you within 2 hours to curate the perfect experience.
         </p>
       </div>
     </div>
@@ -291,7 +219,7 @@ function ExperientialConsultationContent() {
   const stepTitles = [
     "What adventure awaits?",
     "Tell us more",
-    "How can we reach you?",
+    "Send via WhatsApp",
   ];
 
   const stepSubtitles = [
@@ -304,22 +232,20 @@ function ExperientialConsultationContent() {
     setIsSubmitting(true);
     
     const experienceLabel = experienceTypes.find(t => t.value === data.experienceType)?.label || data.experienceType;
+    const groupLabel = groupSizes.find(g => g.value === data.groupSize)?.label || data.groupSize;
+    const timeLabel = timeframes.find(t => t.value === data.timeframe)?.label || data.timeframe;
+    const budgetLabel = budgetRanges.find(b => b.value === data.budgetRange)?.label || "Flexible";
     
     const message = encodeURIComponent(
-      `*New Experience Request*\n\n` +
+      `*Experience Request*\n\n` +
       `*Experience:* ${experienceLabel}\n` +
-      `*Group Size:* ${data.groupSize}\n` +
-      `*When:* ${data.timeframe}\n` +
-      `*Budget:* ${data.budgetRange || "Flexible"}\n\n` +
-      `*Name:* ${data.firstName}\n` +
-      `*Phone:* ${data.phone || "Not provided"}\n` +
-      `*Email:* ${data.email || "Not provided"}\n` +
-      `*Preferred Contact:* ${data.preferredContact}\n\n` +
-      `*Custom Request:* ${data.eventSignificance || "N/A"}\n` +
-      `*Special Needs:* ${data.specialRequirements || "None"}`
+      `*Group:* ${groupLabel}\n` +
+      `*When:* ${timeLabel}\n` +
+      `*Budget:* ${budgetLabel}\n\n` +
+      `I'd like to book this experience with Dignitas.`
     );
     
-    window.open(`https://wa.me/639171234567?text=${message}`, "_blank");
+    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
     
     setTimeout(() => {
       navigate("/consultation/thank-you");
@@ -330,7 +256,7 @@ function ExperientialConsultationContent() {
     switch (currentStep) {
       case 0: return <StepExperience />;
       case 1: return <StepDetails />;
-      case 2: return <StepContact />;
+      case 2: return <StepSend />;
       default: return null;
     }
   };
@@ -347,6 +273,7 @@ function ExperientialConsultationContent() {
       onSubmit={handleSubmit}
       isNextDisabled={!isStepValid}
       isSubmitting={isSubmitting}
+      submitLabel="Open WhatsApp"
     >
       {renderStep()}
     </FormStepLayout>
