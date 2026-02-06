@@ -2,11 +2,6 @@ import { toast } from "@/hooks/use-toast";
 
 const WHATSAPP_NUMBER = "923091617191";
 
-interface SendWhatsAppOptions {
-  message: string;
-  onSuccess?: () => void;
-}
-
 /**
  * Detects if the user is on a mobile device
  */
@@ -17,11 +12,16 @@ function isMobile(): boolean {
 }
 
 /**
- * Copies text to clipboard
+ * Copies text to clipboard and shows a toast
  */
-async function copyToClipboard(text: string): Promise<boolean> {
+export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
+    toast({
+      title: "Message copied!",
+      description: "Paste it in the WhatsApp chat (Ctrl+V / Cmd+V)",
+      duration: 5000,
+    });
     return true;
   } catch {
     // Fallback for older browsers
@@ -34,97 +34,74 @@ async function copyToClipboard(text: string): Promise<boolean> {
     try {
       document.execCommand("copy");
       document.body.removeChild(textArea);
+      toast({
+        title: "Message copied!",
+        description: "Paste it in the WhatsApp chat (Ctrl+V / Cmd+V)",
+        duration: 5000,
+      });
       return true;
     } catch {
       document.body.removeChild(textArea);
+      toast({
+        title: "Couldn't copy automatically",
+        description: "Please copy the message manually",
+        variant: "destructive",
+        duration: 5000,
+      });
       return false;
     }
   }
 }
 
 /**
- * Opens WhatsApp Web with the chat ready
+ * Opens WhatsApp using wa.me (lets WhatsApp handle app vs web detection)
+ * On mobile: opens app directly
+ * On desktop: WhatsApp servers redirect to web if no app installed
  */
-function openWhatsAppWeb(): void {
-  window.open(`https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`, "_blank");
-}
-
-/**
- * Attempts to open WhatsApp desktop app using protocol handler
- */
-function tryOpenWhatsAppDesktop(message: string): void {
+export function openWhatsAppWithMessage(message: string): void {
   const encodedMessage = encodeURIComponent(message);
-  
-  // Create a hidden iframe to try the protocol
-  const iframe = document.createElement("iframe");
-  iframe.style.display = "none";
-  document.body.appendChild(iframe);
-  
-  // Try the whatsapp:// protocol (works if desktop app is installed)
-  iframe.src = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
-  
-  // Clean up iframe after attempt
-  setTimeout(() => {
-    document.body.removeChild(iframe);
-  }, 1000);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, "_blank");
 }
 
 /**
- * Smart WhatsApp sender that handles mobile, desktop app, and web fallback
+ * Opens WhatsApp Web directly (for users who know they want web)
  */
-export async function sendToWhatsApp({ message, onSuccess }: SendWhatsAppOptions): Promise<void> {
-  const encodedMessage = encodeURIComponent(message);
-  
-  if (isMobile()) {
-    // Mobile: wa.me links work directly
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, "_blank");
-    onSuccess?.();
-    return;
-  }
-  
-  // Desktop: Try to open WhatsApp desktop app first
-  // We'll attempt the protocol and also prepare the fallback
-  
-  // First, copy message to clipboard as backup
-  const copied = await copyToClipboard(message);
-  
-  // Try to open desktop app
-  tryOpenWhatsAppDesktop(message);
-  
-  // Show toast with instructions
-  toast({
-    title: "Opening WhatsApp...",
-    description: copied 
-      ? "If WhatsApp doesn't open, your message has been copied. We'll open WhatsApp Web for you."
-      : "If WhatsApp doesn't open, we'll redirect you to WhatsApp Web.",
-    duration: 4000,
-  });
-  
-  // After a delay, open WhatsApp Web as fallback
-  // The user can close it if the desktop app opened successfully
-  setTimeout(() => {
-    openWhatsAppWeb();
-    
-    if (copied) {
-      toast({
-        title: "Message copied!",
-        description: "Paste your message in the WhatsApp chat (Ctrl+V / Cmd+V)",
-        duration: 6000,
-      });
-    }
-    
-    onSuccess?.();
-  }, 1500);
+export function openWhatsAppWeb(message?: string): void {
+  const url = message 
+    ? `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`
+    : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`;
+  window.open(url, "_blank");
 }
 
 /**
- * Opens WhatsApp directly (for "Open WhatsApp" buttons without a message)
+ * Opens WhatsApp without a message (just opens the chat)
  */
 export function openWhatsApp(): void {
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}`, "_blank");
+}
+
+/**
+ * Smart send: On mobile opens directly, on desktop copies message + opens WhatsApp
+ * This ensures desktop users always have their message ready to paste
+ */
+export async function sendToWhatsApp({ 
+  message, 
+  onSuccess 
+}: { 
+  message: string; 
+  onSuccess?: () => void;
+}): Promise<void> {
   if (isMobile()) {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}`, "_blank");
+    // Mobile: wa.me works perfectly, opens app with message
+    openWhatsAppWithMessage(message);
+    onSuccess?.();
   } else {
-    // On desktop, go straight to WhatsApp Web
-    openWhatsAppWeb();
+    // Desktop: Copy message first, then open WhatsApp
+    // User can paste whether they end up in app or web
+    await copyToClipboard(message);
+    openWhatsAppWithMessage(message);
+    onSuccess?.();
   }
 }
+
+export { isMobile };
