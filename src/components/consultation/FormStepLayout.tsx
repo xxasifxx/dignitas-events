@@ -17,6 +17,7 @@ interface FormStepLayoutProps {
   onSubmit?: () => void;
   isNextDisabled?: boolean;
   isSubmitting?: boolean;
+  submitLabel?: string;
   className?: string;
 }
 
@@ -47,6 +48,7 @@ export function FormStepLayout({
   onSubmit,
   isNextDisabled = false,
   isSubmitting = false,
+  submitLabel = "Submit",
   className,
 }: FormStepLayoutProps) {
   const isFirstStep = currentStep === 0;
@@ -121,7 +123,7 @@ export function FormStepLayout({
               disabled={isNextDisabled || isSubmitting}
               className="gap-2 min-w-[140px]"
             >
-              {isSubmitting ? "Submitting..." : "Submit"}
+              {isSubmitting ? "Opening..." : submitLabel}
             </Button>
           ) : (
             <Button
