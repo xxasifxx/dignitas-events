@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Heart, Briefcase, Palette, Compass } from "lucide-react";
 import { GateCard } from "./GateCard";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 const gates = [
   {
@@ -73,7 +74,10 @@ export function GateSelection() {
         <div className="text-center mt-16">
           <p className="text-sm text-muted-foreground">
             Not sure which path is right for you?{" "}
-            <button className="text-primary hover:underline underline-offset-4">
+            <button 
+              onClick={() => openWhatsApp()}
+              className="text-primary hover:underline underline-offset-4"
+            >
               Let's talk first
             </button>
           </p>

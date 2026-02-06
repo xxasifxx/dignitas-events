@@ -204,7 +204,7 @@ function StepSend() {
           </div>
           <div>
             <p className="text-muted-foreground">Attendees</p>
-            <p className="font-medium text-foreground">{data.guestCount}</p>
+            <p className="font-medium text-foreground">{guestRanges.find(g => g.value === data.guestCount)?.label || data.guestCount}</p>
           </div>
           <div className="col-span-2">
             <p className="text-muted-foreground">Budget</p>
