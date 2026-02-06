@@ -49,8 +49,8 @@ export function GateCard({
             alt=""
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          {/* Dark gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30 group-hover:from-black/80 group-hover:via-black/45 group-hover:to-black/25 transition-all duration-500" />
+          {/* Warm gold-tinted gradient overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[hsl(30,20%,8%,0.88)] via-[hsl(35,25%,15%,0.55)] to-[hsl(38,30%,20%,0.35)] group-hover:from-[hsl(30,20%,8%,0.82)] group-hover:via-[hsl(35,25%,15%,0.48)] group-hover:to-[hsl(38,30%,20%,0.28)] transition-all duration-500" />
         </div>
       )}
 
