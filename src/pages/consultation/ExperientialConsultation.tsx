@@ -7,15 +7,23 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { sendToWhatsApp } from "@/lib/whatsapp";
 
+// Import experience type icons
+import iconCulinary from "@/assets/icons/icon-culinary.png";
+import iconCultural from "@/assets/icons/icon-cultural.png";
+import iconAdventure from "@/assets/icons/icon-adventure.png";
+import iconWellness from "@/assets/icons/icon-wellness.png";
+import iconCelebration from "@/assets/icons/icon-celebration.png";
+import iconGift from "@/assets/icons/icon-gift.png";
+
 const stepLabels = ["Experience", "Details", "Send"];
 
 const experienceTypes = [
-  { value: "culinary", label: "Culinary Journey", icon: "🍽️" },
-  { value: "cultural", label: "Cultural Immersion", icon: "🎭" },
-  { value: "adventure", label: "Adventure & Nature", icon: "🌿" },
-  { value: "wellness", label: "Wellness Retreat", icon: "🧘" },
-  { value: "celebration", label: "Intimate Celebration", icon: "🎉" },
-  { value: "surprise", label: "Surprise Experience", icon: "🎁" },
+  { value: "culinary", label: "Culinary Journey", icon: iconCulinary },
+  { value: "cultural", label: "Cultural Immersion", icon: iconCultural },
+  { value: "adventure", label: "Adventure & Nature", icon: iconAdventure },
+  { value: "wellness", label: "Wellness Retreat", icon: iconWellness },
+  { value: "celebration", label: "Intimate Celebration", icon: iconCelebration },
+  { value: "surprise", label: "Surprise Experience", icon: iconGift },
 ];
 
 const groupSizes = [
@@ -67,7 +75,11 @@ function StepExperience() {
                   : "border-border hover:border-primary/50 hover:bg-secondary/50"
               )}
             >
-              <span className="text-3xl mb-2 block">{type.icon}</span>
+              <img 
+                src={type.icon} 
+                alt="" 
+                className="w-12 h-12 mx-auto mb-3 object-contain"
+              />
               <p className="font-medium text-foreground text-sm">{type.label}</p>
             </motion.button>
           ))}
@@ -164,14 +176,17 @@ function StepSend() {
     setIsStepValid(true);
   }, [setIsStepValid]);
 
-  const experienceLabel = experienceTypes.find(t => t.value === data.experienceType)?.label || data.experienceType;
-  const experienceIcon = experienceTypes.find(t => t.value === data.experienceType)?.icon || "✨";
+  const experienceData = experienceTypes.find(t => t.value === data.experienceType);
+  const experienceLabel = experienceData?.label || data.experienceType;
+  const experienceIcon = experienceData?.icon;
 
   return (
     <div className="space-y-8">
       <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
         <div className="flex items-center gap-3">
-          <span className="text-3xl">{experienceIcon}</span>
+          {experienceIcon && (
+            <img src={experienceIcon} alt="" className="w-10 h-10 object-contain" />
+          )}
           <h3 className="font-serif text-xl font-medium text-foreground">{experienceLabel}</h3>
         </div>
         <div className="grid grid-cols-3 gap-4 text-sm">
