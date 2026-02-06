@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ProgressiveImage } from "@/components/ProgressiveImage";
+import { useAnimation } from "@/contexts/AnimationContext";
 
 interface GateCardProps {
   title: string;
@@ -23,13 +25,25 @@ export function GateCard({
   className,
   backgroundImage,
 }: GateCardProps) {
+  const { shouldAnimate } = useAnimation();
+
+  // Animation variants - disabled on slow connections
+  const animationProps = shouldAnimate
+    ? {
+        initial: { opacity: 0, y: 30 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] as const },
+        whileHover: { y: -4 },
+        whileTap: { scale: 0.98 },
+      }
+    : {
+        initial: { opacity: 1, y: 0 },
+        animate: { opacity: 1, y: 0 },
+      };
+
   return (
     <motion.button
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] }}
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.98 }}
+      {...animationProps}
       onClick={onClick}
       className={cn(
         "group relative w-full text-left overflow-hidden",
@@ -41,13 +55,18 @@ export function GateCard({
         className
       )}
     >
-      {/* Background image layer */}
+      {/* Background image layer with progressive loading */}
       {backgroundImage && (
         <div className="absolute inset-0 z-0">
-          <img
+          <ProgressiveImage
             src={backgroundImage}
             alt=""
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            containerClassName="w-full h-full"
+            className={cn(
+              "transition-transform duration-700 ease-out",
+              shouldAnimate && "group-hover:scale-105"
+            )}
+            skeletonClassName="bg-charcoal-light"
           />
           {/* Warm gold-tinted gradient overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-[hsl(30,20%,8%,0.88)] via-[hsl(35,25%,15%,0.55)] to-[hsl(38,30%,20%,0.35)] group-hover:from-[hsl(30,20%,8%,0.82)] group-hover:via-[hsl(35,25%,15%,0.48)] group-hover:to-[hsl(38,30%,20%,0.28)] transition-all duration-500" />
