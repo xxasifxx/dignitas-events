@@ -539,7 +539,7 @@ function StepReview() {
 // Main Heritage Consultation Component
 function HeritageConsultationContent() {
   const navigate = useNavigate();
-  const { currentStep, totalSteps, nextStep, prevStep, isStepValid } = useConsultation();
+  const { currentStep, totalSteps, nextStep, prevStep, isStepValid, data } = useConsultation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const steps = [
@@ -552,9 +552,30 @@ function HeritageConsultationContent() {
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
-    // TODO: Submit to backend
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    navigate("/consultation/thank-you");
+    
+    const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
+    
+    const message = encodeURIComponent(
+      `*New Heritage Consultation Request*\n\n` +
+      `*Event Type:* ${eventTypeLabel}\n` +
+      `*Date:* ${data.eventDate || "Flexible"} ${data.eventDateFlexible ? "(Flexible)" : ""}\n` +
+      `*Guest Count:* ${data.guestCount || "Not specified"}\n` +
+      `*Venue:* ${data.venueStatus?.replace("-", " ") || "Exploring"}\n` +
+      `*Budget:* ${data.budgetRange?.replace("-", " ") || "To discuss"}\n\n` +
+      `*Contact:* ${data.firstName} ${data.lastName}\n` +
+      `*Email:* ${data.email}\n` +
+      `*Phone:* ${data.phone || "Not provided"}\n` +
+      `*Preferred Contact:* ${data.preferredContact}\n\n` +
+      `*Significance:* ${data.eventSignificance || "N/A"}\n` +
+      `*Emotional Tone:* ${data.emotionalTone || "N/A"}\n` +
+      `*Traditions:* ${data.familyTraditions || "N/A"}`
+    );
+    
+    window.open(`https://wa.me/639171234567?text=${message}`, "_blank");
+    
+    setTimeout(() => {
+      navigate("/consultation/thank-you");
+    }, 500);
   };
 
   const currentStepData = steps[currentStep];

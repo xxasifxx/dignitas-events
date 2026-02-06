@@ -8,7 +8,7 @@ const gates = [
     title: "The Sanctuary",
     subtitle: "Heritage Gate",
     description:
-      "For life's most treasured moments—weddings, anniversaries, and celebrations that honor your family's legacy. We'll take our time to understand every meaningful detail.",
+      "For life's most treasured moments—weddings, anniversaries, and celebrations that honor your family's legacy.",
     icon: Heart,
     path: "/consultation/heritage",
   },
@@ -17,7 +17,7 @@ const gates = [
     title: "The Arsenal",
     subtitle: "Professional Gate",
     description:
-      "For corporate events, product launches, and business gatherings that demand precision. A streamlined experience designed for efficiency and impact.",
+      "For corporate events, product launches, and business gatherings that demand precision and impact.",
     icon: Briefcase,
     path: "/consultation/professional",
   },
@@ -26,7 +26,7 @@ const gates = [
     title: "The Canvas",
     subtitle: "Creative Gate",
     description:
-      "For artists, vendors, and collaborators seeking to join our network. Share your vision and portfolio—let's explore how we can create together.",
+      "For artists, vendors, and collaborators seeking to join our network. Let's create together.",
     icon: Palette,
     path: "/consultation/creative",
   },
@@ -35,7 +35,7 @@ const gates = [
     title: "The Guided Moment",
     subtitle: "Experiential Gate",
     description:
-      "For curated experiences and discovery—whether you're visiting or seeking something unique. Quick decisions, memorable outcomes.",
+      "For curated experiences—dining, adventures, or surprise moments. Quick decisions, memorable outcomes.",
     icon: Compass,
     path: "/consultation/experiential",
   },
