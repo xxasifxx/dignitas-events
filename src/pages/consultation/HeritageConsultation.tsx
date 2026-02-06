@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
+import { sendToWhatsApp } from "@/lib/whatsapp";
 
 // Step Labels for Heritage Gate
 const stepLabels = [
@@ -422,7 +423,7 @@ function HeritageConsultationContent() {
     const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
     const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
     
-    const message = encodeURIComponent(
+    const message = 
       `*Heritage Consultation Request*\n\n` +
       `*Event:* ${eventTypeLabel}\n` +
       `*What makes it special:* ${significanceLabel || "N/A"}\n` +
@@ -431,14 +432,12 @@ function HeritageConsultationContent() {
       `*Venue:* ${data.venueStatus?.replace("-", " ") || "Exploring"}\n` +
       `*Emotional Tone:* ${data.emotionalTone?.split(",").join(", ") || "N/A"}\n` +
       `*Budget:* ${data.budgetRange?.replace("-", " ") || "To discuss"}\n\n` +
-      `I'd like to discuss my event with Dignitas.`
-    );
+      `I'd like to discuss my event with Dignitas.`;
     
-    window.open(`https://wa.me/923091617191?text=${message}`, "_blank");
-    
-    setTimeout(() => {
-      navigate("/consultation/thank-you");
-    }, 500);
+    await sendToWhatsApp({
+      message,
+      onSuccess: () => navigate("/consultation/thank-you"),
+    });
   };
 
   const currentStepData = steps[currentStep];

@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle, ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 export default function ThankYou() {
   const navigate = useNavigate();
@@ -109,7 +110,7 @@ export default function ThankYou() {
               Return Home
             </Button>
             <Button
-              onClick={() => window.open("https://wa.me/923091617191", "_blank")}
+              onClick={() => openWhatsApp()}
               className="gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white"
             >
               <MessageCircle className="w-4 h-4" />
