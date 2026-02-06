@@ -31,6 +31,17 @@ const eventTypes = [
   { value: "other", label: "Something Else", description: "Tell us about your vision" },
 ];
 
+// Significance options for quick selection
+const significanceOptions = [
+  { value: "first-time", label: "A first in our family", icon: "✨" },
+  { value: "tradition", label: "Continuing a cherished tradition", icon: "🌿" },
+  { value: "milestone", label: "A major milestone", icon: "🎯" },
+  { value: "reunion", label: "Bringing loved ones together", icon: "💫" },
+  { value: "surprise", label: "A surprise for someone special", icon: "🎁" },
+  { value: "tribute", label: "Honoring someone we love", icon: "🕊️" },
+  { value: "new-chapter", label: "Celebrating a new chapter", icon: "📖" },
+];
+
 // Step 1: Your Story
 function StepYourStory() {
   const { data, updateData, setIsStepValid } = useConsultation();
@@ -72,16 +83,31 @@ function StepYourStory() {
           animate={{ opacity: 1, height: "auto" }}
           className="space-y-4"
         >
-          <Label htmlFor="eventSignificance" className="text-base font-medium">
-            Tell us about the significance of this event
+          <Label className="text-base font-medium">
+            What makes this moment special?
           </Label>
-          <Textarea
-            id="eventSignificance"
-            placeholder="Share what makes this occasion special to you and your family..."
-            value={data.eventSignificance || ""}
-            onChange={(e) => updateData({ eventSignificance: e.target.value })}
-            className="min-h-[120px] resize-none"
-          />
+          <div className="flex flex-wrap gap-3">
+            {significanceOptions.map((option) => {
+              const selected = data.eventSignificance === option.value;
+              return (
+                <motion.button
+                  key={option.value}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => updateData({ eventSignificance: selected ? "" : option.value })}
+                  className={cn(
+                    "px-4 py-3 rounded-full border text-sm transition-all duration-300 flex items-center gap-2",
+                    selected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border hover:border-primary/50"
+                  )}
+                >
+                  <span>{option.icon}</span>
+                  <span>{option.label}</span>
+                </motion.button>
+              );
+            })}
+          </div>
         </motion.div>
       )}
     </div>
