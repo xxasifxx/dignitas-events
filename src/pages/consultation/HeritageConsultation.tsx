@@ -42,6 +42,24 @@ const significanceOptions = [
   { value: "new-chapter", label: "Celebrating a new chapter", icon: "📖" },
 ];
 
+// Budget range options
+const budgetRanges = [
+  { value: "exploring", label: "Still Exploring", description: "Let's discuss what's possible" },
+  { value: "modest", label: "Considered Investment", description: "₱500K - ₱1.5M" },
+  { value: "significant", label: "Significant Investment", description: "₱1.5M - ₱3M" },
+  { value: "premium", label: "Premium Experience", description: "₱3M - ₱5M" },
+  { value: "unlimited", label: "No Constraints", description: "Vision-first approach" },
+];
+
+// Guest count options
+const guestRanges = [
+  { value: "intimate", label: "Intimate", description: "Under 50 guests" },
+  { value: "small", label: "Small Gathering", description: "50-100 guests" },
+  { value: "medium", label: "Medium", description: "100-200 guests" },
+  { value: "large", label: "Grand Celebration", description: "200-400 guests" },
+  { value: "grand", label: "Spectacular", description: "400+ guests" },
+];
+
 // Step 1: Your Story
 function StepYourStory() {
   const { data, updateData, setIsStepValid } = useConsultation();
@@ -123,13 +141,6 @@ function StepEventDetails() {
     setIsStepValid(isValid);
   }, [data.guestCount, setIsStepValid]);
 
-  const guestRanges = [
-    { value: "intimate", label: "Intimate", description: "Under 50 guests" },
-    { value: "small", label: "Small Gathering", description: "50-100 guests" },
-    { value: "medium", label: "Medium", description: "100-200 guests" },
-    { value: "large", label: "Grand Celebration", description: "200-400 guests" },
-    { value: "grand", label: "Spectacular", description: "400+ guests" },
-  ];
 
   return (
     <div className="space-y-10">
@@ -243,13 +254,6 @@ function StepYourVision() {
     { value: "natural", label: "Natural & Organic" },
   ];
 
-  const budgetRanges = [
-    { value: "exploring", label: "Still Exploring", description: "Let's discuss what's possible" },
-    { value: "modest", label: "Considered Investment", description: "₱500K - ₱1.5M" },
-    { value: "significant", label: "Significant Investment", description: "₱1.5M - ₱3M" },
-    { value: "premium", label: "Premium Experience", description: "₱3M - ₱5M" },
-    { value: "unlimited", label: "No Constraints", description: "Vision-first approach" },
-  ];
 
   return (
     <div className="space-y-10">
@@ -344,6 +348,8 @@ function StepSend() {
 
   const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
   const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
+  const guestLabel = guestRanges.find((g) => g.value === data.guestCount)?.label || data.guestCount;
+  const budgetLabel = budgetRanges.find((b) => b.value === data.budgetRange)?.label || "To discuss";
 
   return (
     <div className="space-y-8">
@@ -363,11 +369,11 @@ function StepSend() {
           </div>
           <div>
             <p className="text-muted-foreground">Guests</p>
-            <p className="font-medium text-foreground capitalize">{data.guestCount?.replace("-", " ") || "TBD"}</p>
+            <p className="font-medium text-foreground">{guestLabel || "TBD"}</p>
           </div>
           <div>
             <p className="text-muted-foreground">Investment</p>
-            <p className="font-medium text-foreground capitalize">{data.budgetRange?.replace("-", " ") || "To discuss"}</p>
+            <p className="font-medium text-foreground">{budgetLabel}</p>
           </div>
         </div>
         {significanceLabel && (
@@ -422,16 +428,18 @@ function HeritageConsultationContent() {
     
     const eventTypeLabel = eventTypes.find((t) => t.value === data.eventType)?.label || data.eventType;
     const significanceLabel = significanceOptions.find((s) => s.value === data.eventSignificance)?.label || data.eventSignificance;
+    const guestLabel = guestRanges.find((g) => g.value === data.guestCount)?.label || data.guestCount;
+    const budgetLabel = budgetRanges.find((b) => b.value === data.budgetRange)?.label || "To discuss";
     
     const message = 
       `*Heritage Consultation Request*\n\n` +
       `*Event:* ${eventTypeLabel}\n` +
       `*What makes it special:* ${significanceLabel || "N/A"}\n` +
       `*Date:* ${data.eventDate || "Flexible"} ${data.eventDateFlexible ? "(Flexible)" : ""}\n` +
-      `*Guests:* ${data.guestCount || "TBD"}\n` +
+      `*Guests:* ${guestLabel || "TBD"}\n` +
       `*Venue:* ${data.venueStatus?.replace("-", " ") || "Exploring"}\n` +
       `*Emotional Tone:* ${data.emotionalTone?.split(",").join(", ") || "N/A"}\n` +
-      `*Budget:* ${data.budgetRange?.replace("-", " ") || "To discuss"}\n\n` +
+      `*Budget:* ${budgetLabel}\n\n` +
       `I'd like to discuss my event with Dignitas.`;
     
     await sendToWhatsApp({
