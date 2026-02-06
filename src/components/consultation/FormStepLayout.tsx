@@ -1,9 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ProgressIndicator } from "./ProgressIndicator";
 import { cn } from "@/lib/utils";
+import { useAnimation } from "@/contexts/AnimationContext";
+import { useFormConfirmation } from "@/hooks/useFormConfirmation";
 
 interface FormStepLayoutProps {
   children: ReactNode;
@@ -19,6 +22,7 @@ interface FormStepLayoutProps {
   isSubmitting?: boolean;
   submitLabel?: string;
   className?: string;
+  hasUnsavedData?: boolean;
 }
 
 const slideVariants = {
@@ -50,15 +54,62 @@ export function FormStepLayout({
   isSubmitting = false,
   submitLabel = "Submit",
   className,
+  hasUnsavedData = true,
 }: FormStepLayoutProps) {
+  const navigate = useNavigate();
+  const { shouldAnimate } = useAnimation();
   const isFirstStep = currentStep === 0;
   const isLastStep = currentStep === totalSteps - 1;
 
+  // Warn users before leaving with unsaved form data
+  useFormConfirmation(hasUnsavedData && currentStep > 0);
+
+  const handleClose = () => {
+    if (currentStep > 0) {
+      const confirmed = window.confirm(
+        "Are you sure you want to leave? Your progress will be lost."
+      );
+      if (!confirmed) return;
+    }
+    navigate("/");
+  };
+
+  // Animation variants - conditionally apply based on network status
+  const animationProps = shouldAnimate
+    ? {
+        variants: slideVariants,
+        initial: "enter" as const,
+        animate: "center" as const,
+        exit: "exit" as const,
+        custom: 1,
+        transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] as const },
+      }
+    : {};
+
   return (
     <div className={cn("min-h-screen bg-background", className)}>
-      {/* Header with progress */}
+      {/* Header with progress and close button */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="max-w-3xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            {/* Logo/Brand */}
+            <button 
+              onClick={handleClose}
+              className="font-serif text-lg font-medium text-foreground hover:text-primary transition-colors"
+            >
+              Dignitas
+            </button>
+            
+            {/* Close button */}
+            <button
+              onClick={handleClose}
+              className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+              aria-label="Close and return home"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          
           <ProgressIndicator
             currentStep={currentStep}
             totalSteps={totalSteps}
@@ -89,12 +140,7 @@ export function FormStepLayout({
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentStep}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            custom={1}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            {...animationProps}
           >
             {children}
           </motion.div>

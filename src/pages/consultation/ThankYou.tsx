@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openWhatsApp } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export default function ThankYou() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function ThankYou() {
             className="mb-8"
           >
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#25D366]/10">
-              <MessageCircle className="w-10 h-10 text-[#25D366]" strokeWidth={1.5} />
+              <WhatsAppIcon size="lg" className="text-[#25D366]" />
             </div>
           </motion.div>
 
@@ -113,7 +114,7 @@ export default function ThankYou() {
               onClick={() => openWhatsApp()}
               className="gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon size="sm" />
               Open WhatsApp
             </Button>
           </motion.div>
