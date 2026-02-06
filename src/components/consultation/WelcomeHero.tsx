@@ -23,7 +23,7 @@ export function WelcomeHero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-caption mb-6"
         >
-          Welcome to Dignitas
+          Events Worthy of You
         </motion.p>
 
         {/* Main headline */}
