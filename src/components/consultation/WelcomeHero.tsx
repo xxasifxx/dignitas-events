@@ -66,10 +66,8 @@ export function WelcomeHero() {
           <p className="text-sm tracking-widest uppercase mb-4">
             Choose Your Path
           </p>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
+          {/* Bouncing arrow - limited to 4 cycles */}
+          <div className="scroll-arrow">
             <svg
               className="w-6 h-6 mx-auto text-primary/50"
               fill="none"
@@ -78,7 +76,7 @@ export function WelcomeHero() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </motion.section>
