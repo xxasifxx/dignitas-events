@@ -1,99 +1,67 @@
 
+# Refining the Welcome Message
 
-# Dignitas Digital Consultation System
-## A Premium Client Intake Experience for Elite Event Services
+## The Problem
+The current overline "Welcome to Dignitas" frames your brand as a *place* clients are entering, when in reality Dignitas represents a *quality*—the inherent worthiness of your clients and the respect they deserve during their most significant moments.
 
----
+## Brand Understanding
+- **Dignitas** = deserving of high social status and honor
+- **Your mission** = simplify event logistics so celebrations can proceed with proper respect for guests' social health and dignity
+- **The promise** = "the guaranteed absence of friction"
 
-### Vision
-Build an elegant, luxury-tier consultation intake system that embodies the Dignitas brand promise: **"the guaranteed absence of friction."** This system will capture high-net-worth clients' visions for their events through an empathetic, curated journey—transforming chaotic inquiry into structured project briefs.
+## Current Copy (Line 26)
+```
+Welcome to Dignitas
+```
 
----
+## Proposed Alternatives
 
-### The Four Gates Framework
-The consultation system will route clients through personalized journeys based on their intent:
+Here are several directions, ranging from subtle refinement to stronger reframing:
 
-**1. Heritage Gate (The Sanctuary)**
-For clients preserving family legacy events (weddings, milestone celebrations). A slow, trust-building journey with warm, empathetic questioning that acknowledges the emotional weight of these occasions.
+### Option A: Honor-Focused (Recommended)
+**Overline:** `Events Worthy of You`
 
-**2. Professional Gate (The Arsenal)**  
-For corporate and B2B clients. A streamlined, efficiency-focused flow that respects their time—quick, structured, data-driven intake with clear deliverables.
+This flips the perspective—instead of welcoming them somewhere, it acknowledges their inherent worth. It positions your service as rising to meet *their* standard.
 
-**3. Creative Gate (The Canvas)**
-For partners and collaborators seeking to join the Dignitas network. A portfolio-focused journey with visual collaboration tools and creative assessment.
+### Option B: The Promise
+**Overline:** `The Guaranteed Absence of Friction`
 
-**4. Experiential Gate (The Guided Moment)**
-For tourists and impulse inquiries seeking curated experiences. A light, discovery-driven flow with quick decision points.
+Lead with your core brand promise. Bold, distinctive, and immediately communicates what makes you different.
 
----
+### Option C: Service Declaration  
+**Overline:** `Where Celebration Meets Dignity`
 
-### Core Features
+Bridges the event management function with the deeper purpose—honoring guests.
 
-**Immersive Welcome Experience**
-- Elegant landing page with subtle animations and premium visual design
-- Gate selection with descriptive cards that guide clients to the right journey
-- Mobile-first design for WhatsApp/Instagram referral traffic
+### Option D: Aspirational Quality
+**Overline:** `Celebrations That Honor Your Legacy`
 
-**Adaptive Consultation Journeys**
-- Multi-step forms tailored to each gate's psychology
-- Progress indicators and breadcrumb navigation
-- Conditional logic to skip irrelevant questions
-- Save & resume functionality
+Speaks to heritage events and the weight of family/social standing.
 
-**Visual Preference Capture**
-- Mood board selection for aesthetic preferences
-- Image gallery for inspiration references
-- Color palette and style theme selection
+### Option E: Minimal Elegance
+**Overline:** `Dignitas Events`
 
-**Event Details Collection**
-- Event type and date selection
-- Guest count and venue considerations
-- Budget range indicators (tastefully handled)
-- Special requirements and cultural considerations
-
-**Production Brief Generation**
-- Summary review page before submission
-- Downloadable/shareable brief document
-- Confirmation with next steps and timeline
-
-**Lead Capture & Notifications**
-- Contact information collection
-- WhatsApp notification opt-in
-- Email confirmation with consultation summary
+Simple brand attribution without the "welcome to" framing. Lets the main headline do the work.
 
 ---
 
-### Design Language
+## Technical Implementation
 
-**Premium Visual Identity**
-- Refined typography (elegant serif for headings, clean sans-serif for body)
-- Sophisticated color palette (deep charcoals, warm golds, soft creams)
-- Generous whitespace and breathing room
-- Subtle micro-animations and transitions
-- High-quality imagery and icons
+A single-line change in `src/components/consultation/WelcomeHero.tsx`:
 
-**Experience Principles**
-- Never feel rushed—pacing that respects the client's emotional journey
-- Warm and human tone in all copy
-- Clear progress without pressure
-- Every screen feels intentional and curated
+```text
+File: src/components/consultation/WelcomeHero.tsx
+Line 26: Change the overline text from "Welcome to Dignitas" to the chosen alternative
+```
 
 ---
 
-### Technical Approach
+## Recommendation
 
-- React-based single-page application with smooth transitions
-- Form state management for multi-step journeys
-- Local storage for save & resume capability
-- Database integration for lead capture and brief storage
-- Responsive design optimized for mobile entry
+**Option A: "Events Worthy of You"** feels most aligned with the Dignitas philosophy because:
+1. It centers the client's inherent worth
+2. It implies your service elevates to meet their standard
+3. It's warm yet confident
+4. It works across all four gates (heritage, professional, creative, experiential)
 
----
-
-### Future Integration Points
-
-- WhatsApp/Twilio for notification delivery
-- Odoo CRM integration for lead syncing
-- Partner Portal handoff for brief distribution
-- RM Dashboard visibility into active consultations
-
+Would you like to proceed with Option A, or would you prefer one of the other directions?
