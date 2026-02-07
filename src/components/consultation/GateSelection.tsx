@@ -56,7 +56,7 @@ export function GateSelection() {
   const navigate = useNavigate();
 
   return (
-    <section className="px-6 py-16 md:py-24">
+    <section id="gate-selection" className="px-6 py-16 md:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-16">

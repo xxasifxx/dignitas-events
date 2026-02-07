@@ -3,6 +3,7 @@ import { GateSelection } from "@/components/consultation/GateSelection";
 import { ValueProposition } from "@/components/consultation/ValueProposition";
 import { FAQ } from "@/components/consultation/FAQ";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { LazySection } from "@/components/LazySection";
 
 const Index = () => {
   return (
@@ -20,8 +21,12 @@ const Index = () => {
       <main className="pt-20">
         <WelcomeHero />
         <GateSelection />
-        <ValueProposition />
-        <FAQ />
+        <LazySection fallbackHeight="400px">
+          <ValueProposition />
+        </LazySection>
+        <LazySection fallbackHeight="500px">
+          <FAQ />
+        </LazySection>
       </main>
 
       {/* Footer */}

@@ -10,7 +10,7 @@ import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
-const stepLabels = ["Event", "Details", "Send"];
+const stepLabels = ["Objective", "Parameters", "Brief"];
 
 const eventTypes: { value: string; label: string; description: string; iconName: IconName }[] = [
   { value: "conference", label: "Conference", description: "Multi-day industry gatherings", iconName: "conference" },
@@ -55,7 +55,7 @@ function StepEventType() {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <Label className="text-base font-medium">What type of event? *</Label>
+        <Label className="text-base font-medium">What outcome would make this event a success? *</Label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {eventTypes.map((type) => {
             const selected = data.eventType === type.value;
@@ -195,7 +195,7 @@ function StepSend() {
   return (
     <div className="space-y-8">
       <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-        <h3 className="font-serif text-xl font-medium text-foreground">Your Request Summary</h3>
+        <h3 className="font-serif text-xl font-medium text-foreground">Strategic Brief Preview</h3>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
             <p className="text-muted-foreground">Event Type</p>
@@ -225,10 +225,10 @@ function StepSend() {
           <WhatsAppIcon className="text-white" />
         </div>
         <h3 className="font-serif text-2xl font-medium text-foreground">
-          Continue on WhatsApp
+          Continue the Conversation
         </h3>
         <p className="text-muted-foreground max-w-md mx-auto">
-          Tap below to send your request. Our corporate events team will follow up promptly.
+          Our corporate events team will prepare initial recommendations within 24 hours.
         </p>
       </div>
     </div>
@@ -246,15 +246,15 @@ function ProfessionalConsultationContent() {
   }, [setTotalSteps]);
 
   const stepTitles = [
-    "What type of corporate event?",
-    "Key details",
-    "Send via WhatsApp",
+    "What outcome defines success for this event?",
+    "The parameters",
+    "Your Strategic Brief",
   ];
 
   const stepSubtitles = [
-    "Select the format that fits your needs",
-    "Help us understand the scope",
-    "Review and continue the conversation",
+    "Start with the end in mind—what should attendees walk away with?",
+    "Help us understand the scope and boundaries",
+    "Review and connect with our corporate events team",
   ];
 
   const handleSubmit = async () => {

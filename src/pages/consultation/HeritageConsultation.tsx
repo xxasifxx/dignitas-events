@@ -13,24 +13,24 @@ import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
-// Step Labels for Heritage Gate
+// Step Labels for Heritage Gate - "The Vision Capture"
 const stepLabels = [
-  "Your Story",
-  "Event Details",
-  "Your Vision",
-  "Send",
+  "The Moment",
+  "The Gathering",
+  "The Essence",
+  "Continue",
 ];
 
-// Event type options for Heritage Gate
+// Event type options for Heritage Gate - emphasizing legacy and continuity
 const eventTypes: { value: string; label: string; description: string; iconName: IconName }[] = [
-  { value: "wedding", label: "Wedding", description: "A celebration of love and union", iconName: "wedding" },
-  { value: "engagement", label: "Engagement", description: "The beautiful beginning of forever", iconName: "engagement" },
-  { value: "anniversary", label: "Anniversary", description: "Honoring years of togetherness", iconName: "anniversary" },
-  { value: "milestone-birthday", label: "Milestone Birthday", description: "50th, 60th, 70th and beyond", iconName: "birthday" },
-  { value: "family-reunion", label: "Family Reunion", description: "Gathering generations together", iconName: "family" },
-  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that define us", iconName: "cultural" },
-  { value: "memorial", label: "Memorial Celebration", description: "Honoring a cherished life", iconName: "memorial" },
-  { value: "other", label: "Something Else", description: "Tell us about your vision", iconName: "other-event" },
+  { value: "wedding", label: "Wedding", description: "Writing the first chapter of a new family", iconName: "wedding" },
+  { value: "engagement", label: "Engagement", description: "The promise that begins a legacy", iconName: "engagement" },
+  { value: "anniversary", label: "Anniversary", description: "Celebrating the story you've written together", iconName: "anniversary" },
+  { value: "milestone-birthday", label: "Milestone Birthday", description: "Honoring a life well-lived", iconName: "birthday" },
+  { value: "family-reunion", label: "Family Reunion", description: "Bringing the whole story together", iconName: "family" },
+  { value: "cultural-ceremony", label: "Cultural Ceremony", description: "Traditions that connect generations", iconName: "cultural" },
+  { value: "memorial", label: "Memorial Celebration", description: "A tribute to an irreplaceable chapter", iconName: "memorial" },
+  { value: "other", label: "Something Else", description: "Every family has unique stories", iconName: "other-event" },
 ];
 
 // Significance options for quick selection
@@ -44,22 +44,22 @@ const significanceOptions: { value: string; label: string; iconName: IconName }[
   { value: "new-chapter", label: "Celebrating a new chapter", iconName: "chapter" },
 ];
 
-// Budget range options
+// Budget range options - "Investment in Memory" framing
 const budgetRanges = [
-  { value: "exploring", label: "Still Exploring", description: "Let's discuss what's possible" },
-  { value: "modest", label: "Considered Investment", description: "Rs. 5L - Rs. 15L" },
-  { value: "significant", label: "Significant Investment", description: "Rs. 15L - Rs. 30L" },
-  { value: "premium", label: "Premium Experience", description: "Rs. 30L - Rs. 50L" },
-  { value: "unlimited", label: "No Constraints", description: "Vision-first approach" },
+  { value: "exploring", label: "Still Discovering", description: "Let's explore what's possible together" },
+  { value: "modest", label: "Thoughtful Investment", description: "Rs. 5L - Rs. 15L" },
+  { value: "significant", label: "Meaningful Investment", description: "Rs. 15L - Rs. 30L" },
+  { value: "premium", label: "Legacy Investment", description: "Rs. 30L - Rs. 50L" },
+  { value: "unlimited", label: "Vision-First", description: "The dream guides the investment" },
 ];
 
-// Guest count options
+// Guest count options - emotional framing
 const guestRanges = [
-  { value: "intimate", label: "Intimate", description: "Under 50 guests" },
-  { value: "small", label: "Small Gathering", description: "50-100 guests" },
-  { value: "medium", label: "Medium", description: "100-200 guests" },
-  { value: "large", label: "Grand Celebration", description: "200-400 guests" },
-  { value: "grand", label: "Spectacular", description: "400+ guests" },
+  { value: "intimate", label: "Intimate Circle", description: "Under 50 guests" },
+  { value: "small", label: "Close Family", description: "50-100 guests" },
+  { value: "medium", label: "Extended Family", description: "100-200 guests" },
+  { value: "large", label: "Community Celebration", description: "200-400 guests" },
+  { value: "grand", label: "Grand Assembly", description: "400+ guests" },
 ];
 
 // Step 1: Your Story
@@ -75,7 +75,7 @@ function StepYourStory() {
     <div className="space-y-8">
       <div className="space-y-4">
         <Label className="text-base font-medium">
-          What occasion are we celebrating?
+          What chapter of your family's story is about to be written?
         </Label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {eventTypes.map((type) => {
@@ -112,8 +112,9 @@ function StepYourStory() {
           className="space-y-4"
         >
           <Label className="text-base font-medium">
-            What makes this moment special?
+            What would make this moment feel complete?
           </Label>
+          <p className="text-sm text-muted-foreground">Select what resonates, or skip ahead</p>
           <div className="flex flex-wrap gap-3">
             {significanceOptions.map((option) => {
               const selected = data.eventSignificance === option.value;
@@ -191,7 +192,7 @@ function StepEventDetails() {
       {/* Guest Count */}
       <div className="space-y-4">
         <Label className="text-base font-medium">
-          How many guests are you expecting?
+          Who will be there to share this moment?
         </Label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {guestRanges.map((range) => (
@@ -275,9 +276,9 @@ function StepYourVision() {
       {/* Emotional Tone */}
       <div className="space-y-4">
         <Label className="text-base font-medium">
-          What emotional tone do you envision?
+          Close your eyes for a moment. What do you see when you imagine walking into your celebration?
         </Label>
-        <p className="text-sm text-muted-foreground">Select all that resonate with you</p>
+        <p className="text-sm text-muted-foreground">Select all that resonate with your vision</p>
         <div className="flex flex-wrap gap-3">
           {tones.map((tone) => {
             const selected = data.emotionalTone?.includes(tone.value);
@@ -310,7 +311,7 @@ function StepYourVision() {
       {/* Family Traditions */}
       <div className="space-y-4">
         <Label htmlFor="traditions" className="text-base font-medium">
-          Are there family or cultural traditions to incorporate?
+          What family traditions or cultural elements would feel incomplete without?
         </Label>
         <Textarea
           id="traditions"
@@ -321,13 +322,13 @@ function StepYourVision() {
         />
       </div>
 
-      {/* Budget Range */}
+      {/* Budget Range - Investment in Memory */}
       <div className="space-y-4">
         <Label className="text-base font-medium">
-          What investment are you considering?
+          Every legacy moment deserves the resources to be captured fully
         </Label>
         <p className="text-sm text-muted-foreground mb-4">
-          This helps us tailor our recommendations appropriately
+          Where does your vision sit? Dreams don't need to be depreciated to become reality.
         </p>
         <div className="space-y-3">
           {budgetRanges.map((range) => (
@@ -371,7 +372,7 @@ function StepSend() {
     <div className="space-y-8">
       {/* Summary */}
       <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-        <h3 className="font-serif text-xl font-medium text-foreground">Your Consultation Summary</h3>
+        <h3 className="font-serif text-xl font-medium text-foreground">Your Vision Sketch</h3>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
             <p className="text-muted-foreground">Event</p>
@@ -406,10 +407,10 @@ function StepSend() {
           <WhatsAppIcon className="text-white" />
         </div>
         <h3 className="font-serif text-2xl font-medium text-foreground">
-          Continue on WhatsApp
+          Let's Refine This Together
         </h3>
         <p className="text-muted-foreground max-w-md mx-auto">
-          Tap below to send your consultation details. We'll continue the conversation there and collect any additional information we need.
+          Your vision sketch is just the beginning. Tap below to continue the conversation—we'll help bring every detail to life.
         </p>
       </div>
 
@@ -431,17 +432,17 @@ function HeritageConsultationContent() {
   }, [setTotalSteps]);
 
   const stepTitles = [
-    "Tell us about your celebration",
-    "Let's get specific",
-    "Paint us a picture",
-    "Send via WhatsApp",
+    "What chapter of your family's story is about to be written?",
+    "Who will gather to share this moment?",
+    "What will make this celebration unmistakably yours?",
+    "Your Vision Sketch",
   ];
 
   const stepSubtitles = [
-    "Every celebration tells a story. What's yours?",
-    "Dates, guests, and practical details",
-    "Share your vision and what matters most",
-    "Review and continue the conversation",
+    "Every celebration is a new chapter in your family's legacy",
+    "The people who matter most, the time that feels right",
+    "Close your eyes and imagine walking into your celebration",
+    "Let's refine this together",
   ];
 
   const handleSubmit = async () => {

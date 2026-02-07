@@ -8,15 +8,15 @@ import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
-const stepLabels = ["Experience", "Details", "Send"];
+const stepLabels = ["The Feeling", "Details", "Quick Response"];
 
-const experienceTypes: { value: string; label: string; iconName: IconName }[] = [
-  { value: "culinary", label: "Culinary Journey", iconName: "culinary" },
-  { value: "cultural", label: "Cultural Immersion", iconName: "cultural" },
-  { value: "adventure", label: "Adventure & Nature", iconName: "adventure" },
-  { value: "wellness", label: "Wellness Retreat", iconName: "wellness" },
-  { value: "celebration", label: "Intimate Celebration", iconName: "celebration" },
-  { value: "surprise", label: "Surprise Experience", iconName: "gift" },
+const experienceTypes: { value: string; label: string; description: string; iconName: IconName }[] = [
+  { value: "culinary", label: "Culinary Journey", description: "Feed the soul, not just the appetite", iconName: "culinary" },
+  { value: "cultural", label: "Cultural Immersion", description: "Discover stories woven into place", iconName: "cultural" },
+  { value: "adventure", label: "Adventure", description: "Remember what it feels like to be surprised", iconName: "adventure" },
+  { value: "wellness", label: "Wellness", description: "Pause. Breathe. Return to yourself.", iconName: "wellness" },
+  { value: "celebration", label: "Intimate Celebration", description: "Small gatherings, big feelings", iconName: "celebration" },
+  { value: "surprise", label: "Surprise Experience", description: "Someone deserves to feel celebrated", iconName: "gift" },
 ];
 
 const groupSizes = [
@@ -54,7 +54,7 @@ function StepExperience() {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <Label className="text-base font-medium">What experience calls to you? *</Label>
+        <Label className="text-base font-medium">What feeling are you chasing? *</Label>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {experienceTypes.map((type) => {
             const selected = data.experienceType === type.value;
@@ -73,9 +73,10 @@ function StepExperience() {
                 <img 
                   src={icons[type.iconName]} 
                   alt="" 
-                  className="w-16 h-16 mx-auto mb-4 object-contain"
+                  className="w-12 h-12 mx-auto mb-3 object-contain"
                 />
                 <p className="font-medium text-foreground text-sm">{type.label}</p>
+                <p className="text-xs text-muted-foreground mt-1">{type.description}</p>
               </button>
             );
           })}
@@ -203,10 +204,10 @@ function StepSend() {
           <WhatsAppIcon className="text-white" />
         </div>
         <h3 className="font-serif text-2xl font-medium text-foreground">
-          Continue on WhatsApp
+          We'll Curate Options Shortly
         </h3>
         <p className="text-muted-foreground max-w-md mx-auto">
-          We'll get back to you within 2 hours to curate the perfect experience.
+          We'll respond within 2 hours with curated experiences tailored to your moment.
         </p>
       </div>
     </div>
@@ -224,15 +225,15 @@ function ExperientialConsultationContent() {
   }, [setTotalSteps]);
 
   const stepTitles = [
-    "What adventure awaits?",
-    "Tell us more",
-    "Send via WhatsApp",
+    "What feeling are you chasing?",
+    "A few quick details",
+    "Your Perfect Moment",
   ];
 
   const stepSubtitles = [
-    "Choose the experience that calls to you",
-    "Help us tailor the perfect moment",
-    "We'll be in touch shortly",
+    "Choose the experience that speaks to you",
+    "Help us tailor something truly personal",
+    "We'll respond within 2 hours",
   ];
 
   const handleSubmit = async () => {

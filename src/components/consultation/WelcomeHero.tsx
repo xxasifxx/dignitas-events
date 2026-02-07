@@ -56,7 +56,7 @@ export function WelcomeHero() {
           className="divider-gold max-w-xs mx-auto mb-12"
         />
 
-        {/* Scroll indicator */}
+        {/* Scroll indicator - clickable for smooth scroll */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -66,8 +66,12 @@ export function WelcomeHero() {
           <p className="text-sm tracking-widest uppercase mb-4">
             Choose Your Path
           </p>
-          {/* Bouncing arrow - limited to 4 cycles */}
-          <div className="scroll-arrow">
+          {/* Bouncing arrow - clickable for smooth scroll to gates */}
+          <button 
+            onClick={() => document.getElementById('gate-selection')?.scrollIntoView({ behavior: 'smooth' })}
+            className="scroll-arrow cursor-pointer hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-full p-2"
+            aria-label="Scroll to gate selection"
+          >
             <svg
               className="w-6 h-6 mx-auto text-primary/50"
               fill="none"
@@ -76,7 +80,7 @@ export function WelcomeHero() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
-          </div>
+          </button>
         </motion.div>
       </div>
     </motion.section>
