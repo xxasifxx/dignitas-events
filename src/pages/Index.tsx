@@ -4,30 +4,20 @@ import { ValueProposition } from "@/components/consultation/ValueProposition";
 import { FAQ } from "@/components/consultation/FAQ";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LazySection } from "@/components/LazySection";
-import { useTheme } from "next-themes";
-import logoDark from "@/assets/logo-dark.png";
-import logoLight from "@/assets/logo-light.png";
+import { DignitasLogo } from "@/components/DignitasLogo";
 
 const Index = () => {
-  const { theme, systemTheme } = useTheme();
-  const currentTheme = theme === "system" ? systemTheme : theme;
-  const logo = currentTheme === "dark" ? logoDark : logoLight;
-
   return (
     <div className="min-h-screen bg-background">
-      {/* Header with theme-aware logo */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6">
+      {/* Header with SVG logo */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-4 bg-background/80 backdrop-blur-sm border-b border-border/50">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <img 
-            src={logo} 
-            alt="Dignitas" 
-            className="h-14 md:h-16 w-auto rounded-lg"
-          />
+          <DignitasLogo className="h-20 md:h-24 w-auto text-primary" />
           <ThemeToggle />
         </div>
       </header>
 
-      <main className="pt-28 md:pt-32">
+      <main className="pt-32 md:pt-36">
         <WelcomeHero />
         <GateSelection />
         <LazySection fallbackHeight="400px">
