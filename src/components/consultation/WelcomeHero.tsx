@@ -16,14 +16,14 @@ export function WelcomeHero() {
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto">
-        {/* Overline */}
+        {/* Overline - Define Dignitas */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-caption mb-6"
         >
-          Events Worthy of You
+          <span className="italic">Dignitas</span> — Latin for standing, honor, the respect you've earned
         </motion.p>
 
         {/* Main headline */}
