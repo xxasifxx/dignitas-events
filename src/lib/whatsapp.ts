@@ -55,49 +55,15 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 
 /**
  * Attempts to open WhatsApp desktop app using native protocol
- * Falls back to wa.me if protocol doesn't work
+ * Uses window.location.href which reliably triggers native app handlers
  */
 export function openWhatsAppDesktopApp(message: string): void {
   const encodedMessage = encodeURIComponent(message);
-  
-  // Try native whatsapp:// protocol first (launches desktop app directly)
   const nativeUrl = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
   
-  // Create a hidden iframe to attempt the protocol without navigation issues
-  const iframe = document.createElement("iframe");
-  iframe.style.display = "none";
-  document.body.appendChild(iframe);
-  
-  // Set a timeout - if the app doesn't open, fall back to wa.me
-  const timeout = setTimeout(() => {
-    document.body.removeChild(iframe);
-    // Fallback to wa.me (web-based, works universally)
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, "_blank");
-  }, 1500);
-  
-  // Try to open native app
-  try {
-    iframe.contentWindow?.location.replace(nativeUrl);
-    
-    // If we're still here after a moment, the app might have opened
-    // Clear timeout on blur (app took focus)
-    const handleBlur = () => {
-      clearTimeout(timeout);
-      document.body.removeChild(iframe);
-      window.removeEventListener("blur", handleBlur);
-    };
-    window.addEventListener("blur", handleBlur);
-    
-    // Also try direct location change as backup
-    setTimeout(() => {
-      window.location.href = nativeUrl;
-    }, 100);
-  } catch {
-    clearTimeout(timeout);
-    document.body.removeChild(iframe);
-    // Fallback to wa.me
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, "_blank");
-  }
+  // Use window.location.href - this reliably triggers the native protocol handler
+  // The browser will either open the app or show "nothing happened"
+  window.location.href = nativeUrl;
 }
 
 /**
