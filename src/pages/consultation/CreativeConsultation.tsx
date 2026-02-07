@@ -9,7 +9,7 @@ import { sendToWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useThemedIcons, IconName } from "@/hooks/useThemedIcons";
 
-const stepLabels = ["Expertise", "Collaboration", "Send"];
+const stepLabels = ["Your Craft", "Partnership", "Introduction"];
 
 const expertiseOptions: { value: string; label: string; iconName: IconName }[] = [
   { value: "photography", label: "Photography", iconName: "photography" },
@@ -28,10 +28,10 @@ const expertiseOptions: { value: string; label: string; iconName: IconName }[] =
 ];
 
 const collaborationTypes = [
-  { value: "project", label: "Project-Based", description: "Work on specific events" },
-  { value: "retainer", label: "Retainer Partnership", description: "Ongoing preferred vendor" },
-  { value: "exclusive", label: "Exclusive Partnership", description: "Priority with exclusivity" },
-  { value: "explore", label: "Let's Explore", description: "Open to options" },
+  { value: "project", label: "Single Collaboration", description: "Let's start with one project together" },
+  { value: "retainer", label: "Creative Ecosystem", description: "I want to be part of your ongoing network" },
+  { value: "exclusive", label: "Creative Home", description: "I'm looking for a dedicated partnership" },
+  { value: "explore", label: "Curious", description: "I'd like to explore what partnership could look like" },
 ];
 
 // Step 1: Expertise
@@ -54,8 +54,8 @@ function StepExpertise() {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <Label className="text-base font-medium">What's your expertise? *</Label>
-        <p className="text-sm text-muted-foreground">Select all that apply</p>
+        <Label className="text-base font-medium">What craft do you bring to the world? *</Label>
+        <p className="text-sm text-muted-foreground">Select all that define your expertise</p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {expertiseOptions.map((option) => {
             const selected = data.expertise?.includes(option.value);
@@ -111,7 +111,7 @@ function StepCollaboration() {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <Label className="text-base font-medium">What type of collaboration? *</Label>
+        <Label className="text-base font-medium">What kind of partnership resonates with you? *</Label>
         <div className="space-y-3">
           {collaborationTypes.map((type) => (
             <button
@@ -152,7 +152,7 @@ function StepSend() {
   return (
     <div className="space-y-8">
       <div className="p-6 rounded-lg bg-secondary/30 space-y-4">
-        <h3 className="font-serif text-xl font-medium text-foreground">Your Application</h3>
+        <h3 className="font-serif text-xl font-medium text-foreground">Your Creative Profile</h3>
         <div className="space-y-4 text-sm">
           <div>
             <p className="text-muted-foreground">Expertise</p>
@@ -176,10 +176,10 @@ function StepSend() {
           <WhatsAppIcon className="text-white" />
         </div>
         <h3 className="font-serif text-2xl font-medium text-foreground">
-          Continue on WhatsApp
+          Introduce Yourself
         </h3>
         <p className="text-muted-foreground max-w-md mx-auto">
-          Our Creative Director will review your profile and discuss collaboration opportunities.
+          Our Creative Director personally reviews every application. We see your craft, not just your category.
         </p>
       </div>
     </div>
@@ -197,15 +197,15 @@ function CreativeConsultationContent() {
   }, [setTotalSteps]);
 
   const stepTitles = [
-    "Share your craft",
-    "How shall we collaborate?",
-    "Send via WhatsApp",
+    "What craft do you bring to the world?",
+    "What kind of partnership calls to you?",
+    "Your Creative Profile",
   ];
 
   const stepSubtitles = [
-    "What magic do you bring to events?",
-    "Let's find the right partnership model",
-    "Review and connect with us",
+    "Beyond categories, we see the artistry in your work",
+    "Find the collaboration model that fits your creative journey",
+    "Our Creative Director personally reviews every profile",
   ];
 
   const handleSubmit = async () => {
