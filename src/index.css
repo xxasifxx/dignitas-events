@@ -281,7 +281,7 @@
   }
 
   .scroll-arrow {
-    animation: scrollBounce 2s ease-in-out 4;
+    animation: scrollBounce 2s ease-in-out infinite;
   }
 
   /* Delay utilities for staggered animations */
