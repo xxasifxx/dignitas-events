@@ -16,12 +16,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header with theme-aware logo */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6 bg-background/80 backdrop-blur-sm">
+      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <img 
             src={logo} 
             alt="Dignitas" 
-            className="h-16 md:h-20 w-auto"
+            className="h-14 md:h-16 w-auto rounded-lg"
           />
           <ThemeToggle />
         </div>
