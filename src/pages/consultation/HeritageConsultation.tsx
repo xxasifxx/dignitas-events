@@ -47,9 +47,9 @@ const significanceOptions: { value: string; label: string; iconName: IconName }[
 // Budget range options
 const budgetRanges = [
   { value: "exploring", label: "Still Exploring", description: "Let's discuss what's possible" },
-  { value: "modest", label: "Considered Investment", description: "₱500K - ₱1.5M" },
-  { value: "significant", label: "Significant Investment", description: "₱1.5M - ₱3M" },
-  { value: "premium", label: "Premium Experience", description: "₱3M - ₱5M" },
+  { value: "modest", label: "Considered Investment", description: "Rs. 5L - Rs. 15L" },
+  { value: "significant", label: "Significant Investment", description: "Rs. 15L - Rs. 30L" },
+  { value: "premium", label: "Premium Experience", description: "Rs. 30L - Rs. 50L" },
   { value: "unlimited", label: "No Constraints", description: "Vision-first approach" },
 ];
 

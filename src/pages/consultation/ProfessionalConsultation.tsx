@@ -36,10 +36,10 @@ const guestRanges = [
 ];
 
 const budgetRanges = [
-  { value: "starter", label: "₱200K - ₱500K" },
-  { value: "standard", label: "₱500K - ₱1.5M" },
-  { value: "premium", label: "₱1.5M - ₱3M" },
-  { value: "enterprise", label: "₱3M+" },
+  { value: "starter", label: "Rs. 2L - Rs. 5L" },
+  { value: "standard", label: "Rs. 5L - Rs. 15L" },
+  { value: "premium", label: "Rs. 15L - Rs. 30L" },
+  { value: "enterprise", label: "Rs. 30L+" },
   { value: "discuss", label: "Prefer to discuss" },
 ];
 
