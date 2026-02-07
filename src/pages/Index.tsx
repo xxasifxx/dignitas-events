@@ -4,15 +4,19 @@ import { ValueProposition } from "@/components/consultation/ValueProposition";
 import { FAQ } from "@/components/consultation/FAQ";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LazySection } from "@/components/LazySection";
-import { DignitasLogo } from "@/components/DignitasLogo";
+import logo from "@/assets/logo.png";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header with SVG logo */}
+      {/* Header with logo */}
       <header className="fixed top-0 left-0 right-0 z-50 px-6 py-4 bg-background/80 backdrop-blur-sm border-b border-border/50">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <DignitasLogo className="h-20 md:h-24 w-auto text-primary" />
+          <img 
+            src={logo} 
+            alt="Dignitas" 
+            className="h-16 md:h-20 w-auto"
+          />
           <ThemeToggle />
         </div>
       </header>
