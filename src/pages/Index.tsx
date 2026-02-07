@@ -16,14 +16,14 @@ const Index = () => {
             <img 
               src={logo} 
               alt="Dignitas" 
-              className="h-32 md:h-40 w-auto"
+              className="h-64 md:h-80 w-auto"
             />
           </a>
           <ThemeToggle />
         </div>
       </div>
 
-      <main className="pt-48 md:pt-56">
+      <main className="pt-72 md:pt-96">
         <WelcomeHero />
         <GateSelection />
         <LazySection fallbackHeight="400px">
