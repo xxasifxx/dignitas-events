@@ -16,18 +16,18 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header with theme-aware logo */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6 bg-background/80 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <img 
             src={logo} 
             alt="Dignitas" 
-            className="h-12 w-auto"
+            className="h-16 md:h-20 w-auto"
           />
           <ThemeToggle />
         </div>
       </header>
 
-      <main className="pt-20">
+      <main className="pt-28 md:pt-32">
         <WelcomeHero />
         <GateSelection />
         <LazySection fallbackHeight="400px">
