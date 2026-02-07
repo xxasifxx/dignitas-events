@@ -1,5 +1,6 @@
 import { WelcomeHero } from "@/components/consultation/WelcomeHero";
 import { GateSelection } from "@/components/consultation/GateSelection";
+import { ValueProposition } from "@/components/consultation/ValueProposition";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Index = () => {
@@ -17,6 +18,7 @@ const Index = () => {
 
       <main className="pt-20">
         <WelcomeHero />
+        <ValueProposition />
         <GateSelection />
       </main>
 

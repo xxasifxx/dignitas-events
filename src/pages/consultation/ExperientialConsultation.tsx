@@ -35,10 +35,10 @@ const timeframes = [
 ];
 
 const budgetRanges = [
-  { value: "budget", label: "Under ₱10K" },
-  { value: "moderate", label: "₱10K - ₱30K" },
-  { value: "premium", label: "₱30K - ₱75K" },
-  { value: "luxury", label: "₱75K+" },
+  { value: "budget", label: "Under Rs. 10K" },
+  { value: "moderate", label: "Rs. 10K - Rs. 30K" },
+  { value: "premium", label: "Rs. 30K - Rs. 75K" },
+  { value: "luxury", label: "Rs. 75K+" },
   { value: "flexible", label: "Flexible" },
 ];
 
