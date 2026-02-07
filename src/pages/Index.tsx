@@ -9,23 +9,21 @@ import logo from "@/assets/logo.png";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Floating nav - logo on left edge, toggle on right */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <div className="flex items-start justify-between">
-          <a href="/" className="block ml-[3%] mt-6">
-            <img 
-              src={logo} 
-              alt="Dignitas" 
-              className="h-64 md:h-80 w-auto"
-            />
-          </a>
-          <div className="mr-[3%] mt-6">
-            <ThemeToggle />
-          </div>
+      {/* Logo and toggle at top - not fixed */}
+      <div className="flex items-start justify-between pt-4">
+        <a href="/" className="block ml-[3%]">
+          <img 
+            src={logo} 
+            alt="Dignitas" 
+            className="h-64 md:h-80 w-auto"
+          />
+        </a>
+        <div className="mr-[3%] mt-2">
+          <ThemeToggle />
         </div>
       </div>
 
-      <main className="pt-72 md:pt-96">
+      <main>
         <WelcomeHero />
         <GateSelection />
         <LazySection fallbackHeight="400px">
