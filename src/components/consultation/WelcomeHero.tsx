@@ -1,22 +1,64 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback } from "react";
+
+// Portfolio images
+import event01 from "@/assets/portfolio/event-01.jpg";
+import event02 from "@/assets/portfolio/event-02.jpg";
+import event03 from "@/assets/portfolio/event-03.jpg";
+import event04 from "@/assets/portfolio/event-04.jpg";
+import event05 from "@/assets/portfolio/event-05.jpg";
+import event06 from "@/assets/portfolio/event-06.jpg";
+import event07 from "@/assets/portfolio/event-07.jpg";
+import event08 from "@/assets/portfolio/event-08.jpg";
+import event09 from "@/assets/portfolio/event-09.jpg";
+import event10 from "@/assets/portfolio/event-10.jpg";
+
+const portfolioImages = [
+  event01, event02, event03, event04, event05,
+  event06, event07, event08, event09, event10,
+];
+
+const SLIDE_DURATION = 5000;
 
 export function WelcomeHero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const advance = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % portfolioImages.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(advance, SLIDE_DURATION);
+    return () => clearInterval(timer);
+  }, [advance]);
+
   return (
-    <motion.section 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      className="relative min-h-[60vh] flex flex-col items-center justify-center text-center px-6 py-20"
-    >
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
+    <section className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden">
+      {/* Crossfading background images */}
+      <div className="absolute inset-0">
+        <AnimatePresence mode="popLayout">
+          <motion.img
+            key={currentIndex}
+            src={portfolioImages[currentIndex]}
+            alt="Dignitas Events portfolio"
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </AnimatePresence>
+
+        {/* High-transparency overlay — lets the warmth bleed through */}
+        <div className="absolute inset-0 bg-background/60 dark:bg-background/70" />
+
+        {/* Gold-tinted vignette at edges */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto">
-        {/* Overline - Define Dignitas */}
+      <div className="relative z-10 max-w-4xl mx-auto text-center px-6 py-20">
+        {/* Overline */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -44,7 +86,7 @@ export function WelcomeHero() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed max-w-2xl mx-auto mb-12"
         >
-          Every remarkable event begins with understanding your vision. 
+          Every remarkable event begins with understanding your vision.
           Share your story with us, and we'll bring it to life.
         </motion.p>
 
@@ -56,18 +98,37 @@ export function WelcomeHero() {
           className="divider-gold max-w-xs mx-auto mb-12"
         />
 
-        {/* Scroll indicator - clickable for smooth scroll */}
+        {/* Film-reel dots indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-muted-foreground"
+          className="flex items-center justify-center gap-2 mb-8"
         >
-          <p className="text-sm tracking-widest uppercase mb-4">
+          {portfolioImages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentIndex(i)}
+              className={`w-2 h-2 rounded-full transition-all duration-500 ${
+                i === currentIndex
+                  ? "bg-primary w-6"
+                  : "bg-primary/30 hover:bg-primary/50"
+              }`}
+              aria-label={`View image ${i + 1}`}
+            />
+          ))}
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1 }}
+        >
+          <p className="text-sm tracking-widest uppercase mb-4 text-muted-foreground">
             Choose Your Path
           </p>
-          {/* Bouncing arrow - clickable for smooth scroll to gates */}
-          <button 
+          <button
             onClick={() => document.getElementById('gate-selection')?.scrollIntoView({ behavior: 'smooth' })}
             className="scroll-arrow cursor-pointer hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-full p-2"
             aria-label="Scroll to gate selection"
@@ -83,6 +144,6 @@ export function WelcomeHero() {
           </button>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }
