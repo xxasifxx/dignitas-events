@@ -130,7 +130,7 @@ export function GateCard({
           "mt-6 flex items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300",
           backgroundImage ? "text-gold-light" : "text-primary"
         )}>
-          <span className="text-sm font-medium tracking-wide">Begin Journey</span>
+          <span className="text-sm font-medium tracking-wide">شروع کریں</span>
           <svg
             className="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
             fill="none"

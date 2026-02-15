@@ -12,40 +12,40 @@ import experientialImage from "@/assets/gate-experiential.webp";
 const gates = [
   {
     id: "heritage",
-    title: "The Sanctuary",
-    subtitle: "Heritage Gate",
+    title: "شادی اور تقریبات",
+    subtitle: "Heritage",
     description:
-      "For life's most treasured moments—weddings, anniversaries, and celebrations that honor your family's legacy.",
+      "Weddings, mehndi, nikkah, walima, anniversaries — هر تقریب آپ کی روایات کے مطابق۔",
     icon: Heart,
     path: "/consultation/heritage",
     backgroundImage: heritageImage,
   },
   {
     id: "professional",
-    title: "The Arsenal",
-    subtitle: "Professional Gate",
+    title: "کارپوریٹ ایونٹس",
+    subtitle: "Professional",
     description:
-      "For corporate events, product launches, and business gatherings that demand precision and impact.",
+      "Product launches, conferences, corporate dinners — نتائج پر مبنی، بے عیب execution۔",
     icon: Briefcase,
     path: "/consultation/professional",
     backgroundImage: professionalImage,
   },
   {
     id: "creative",
-    title: "The Canvas",
-    subtitle: "Creative Gate",
+    title: "تخلیقی شراکت",
+    subtitle: "Creative",
     description:
-      "For artists, vendors, and collaborators seeking to join our network. Let's create together.",
+      "Photographers, decorators, vendors — ہماری ٹیم کا حصہ بنیں۔",
     icon: Palette,
     path: "/consultation/creative",
     backgroundImage: creativeImage,
   },
   {
     id: "experiential",
-    title: "The Guided Moment",
-    subtitle: "Experiential Gate",
+    title: "خاص تجربات",
+    subtitle: "Experiential",
     description:
-      "For curated experiences—dining, adventures, or surprise moments. Quick decisions, memorable outcomes.",
+      "Curated dining, adventures, surprises — فوری منصوبہ بندی، یادگار لمحات۔",
     icon: Compass,
     path: "/consultation/experiential",
     backgroundImage: experientialImage,
@@ -61,7 +61,7 @@ export function GateSelection() {
         {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-subhead text-muted-foreground mb-4">
-            What brings you to us today?
+            آپ کس قسم کی تقریب کی تیاری کر رہے ہیں؟
           </h2>
         </div>
 
@@ -84,12 +84,12 @@ export function GateSelection() {
         {/* Footer note */}
         <div className="text-center mt-16">
           <p className="text-sm text-muted-foreground">
-            Not sure which path is right for you?{" "}
+            سمجھ نہیں آ رہی؟{" "}
             <button 
               onClick={() => openWhatsApp()}
               className="text-primary hover:underline underline-offset-4"
             >
-              Let's talk first
+              پہلے بات کریں
             </button>
           </p>
         </div>
