@@ -11,11 +11,11 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* Logo and toggle at top - not fixed */}
       <div className="flex items-start justify-between pt-4">
-        <a href="/" className="block ml-[3%]">
+        <a href="/" className="block ml-[3%] h-28 md:h-36 w-28 md:w-36 overflow-hidden">
           <img 
             src={logo} 
             alt="Dignitas" 
-            className="h-64 md:h-80 w-auto"
+            className="h-[600%] w-[600%] max-w-none -translate-x-[42%] -translate-y-[38%]"
           />
         </a>
         <div className="mr-[3%] mt-2">
