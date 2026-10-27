@@ -4,15 +4,15 @@ import { ValueProposition } from "@/components/consultation/ValueProposition";
 import { FAQ } from "@/components/consultation/FAQ";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LazySection } from "@/components/LazySection";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-mark.png";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Logo and toggle at top - not fixed */}
       <div className="flex items-start justify-between pt-4">
-        <a href="/" className="block ml-[3%] h-28 md:h-36 w-28 md:w-36 overflow-hidden">
-          <img src={logo} alt="Dignitas" className="h-[350%] w-[350%] max-w-none -translate-x-[36%] -translate-y-[36%]" />
+        <a href="/" className="block ml-[3%] w-24 md:w-32">
+          <img src={logo} alt="Dignitas" className="block h-auto w-full" />
         </a>
         <div className="mr-[3%] mt-2">
           <ThemeToggle />
