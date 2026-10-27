@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { getLaunchState } from "@/lib/launch";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-mark.png";
 
 export function LaunchGate({ children }: { children: ReactNode }) {
   const [now, setNow] = useState(Date.now);
@@ -30,8 +30,8 @@ export function LaunchGate({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-svh flex flex-col bg-background text-foreground">
       <div className="flex items-start justify-between px-[3%] pt-4">
-        <a href="/" aria-label="Dignitas home" className="block h-28 w-28 overflow-hidden md:h-36 md:w-36">
-          <img src={logo} alt="Dignitas" className="h-[350%] w-[350%] max-w-none -translate-x-[36%] -translate-y-[36%]" />
+        <a href="/" aria-label="Dignitas home" className="block w-24 md:w-32">
+          <img src={logo} alt="Dignitas" className="block h-auto w-full" />
         </a>
         <ThemeToggle />
       </div>
