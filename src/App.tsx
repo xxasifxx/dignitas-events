@@ -7,10 +7,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AnimationProvider } from "@/contexts/AnimationContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { PageLoader } from "@/components/PageLoader";
-import Index from "./pages/Index";
+import { LaunchGate } from "@/components/LaunchGate";
 import NotFound from "./pages/NotFound";
 
 // Lazy load consultation pages for code splitting
+const Index = lazy(() => import("./pages/Index"));
 const HeritageConsultation = lazy(() => import("./pages/consultation/HeritageConsultation"));
 const ProfessionalConsultation = lazy(() => import("./pages/consultation/ProfessionalConsultation"));
 const CreativeConsultation = lazy(() => import("./pages/consultation/CreativeConsultation"));
@@ -21,6 +22,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+    <LaunchGate>
     <QueryClientProvider client={queryClient}>
       <AnimationProvider>
         <TooltipProvider>
@@ -43,6 +45,7 @@ const App = () => (
         </TooltipProvider>
       </AnimationProvider>
     </QueryClientProvider>
+    </LaunchGate>
   </ThemeProvider>
 );
 
