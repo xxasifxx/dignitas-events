@@ -56,11 +56,11 @@ export default function Plan() {
   const decoded = useMemo(() => decodePlan(token), [token]);
   const [copied, setCopied] = useState(false);
 
-  const plan: EventPlan | null = decoded.ok ? decoded.plan : decoded.reason === "missing" ? WORKED_EXAMPLE : null;
+  const plan: EventPlan | null = decoded.ok === true ? decoded.plan : decoded.reason === "missing" ? WORKED_EXAMPLE : null;
   const update = (next: EventPlan) => setParams({ p: encodePlan(next) }, { replace: true });
 
   if (!plan) {
-    const reason = decoded.ok ? "invalid" : (decoded.reason as keyof typeof ERROR_TEXT);
+    const reason = (decoded.ok === false ? decoded.reason : "invalid") as keyof typeof ERROR_TEXT;
     return (
       <SiteShell>
         <main className="mx-auto max-w-xl px-5 py-16 text-center" role="alert">
