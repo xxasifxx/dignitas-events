@@ -27,7 +27,7 @@ const Index = () => {
           </p>
         </div>
       </footer>
-    </div>
+    </SiteShell>
   );
 };
 
