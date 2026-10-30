@@ -1,5 +1,6 @@
 # Current tasks
 
-- [x] Close rendered review; mobile package details retain “Replaces” information.
-- [x] Prepare photography conformance amendments and shared review fixtures; leave runtime integration unchanged.
-- [ ] Verify exact v2.2 clauses after the full contract is uploaded (current upload contains review instructions only).
+- [x] Close rendered review.
+- [x] Reconcile both builders' photography documents into contract v2.3.0 and one fixture file.
+- [ ] Both builders validate contract v2.3.0 and the fixture file (waits on the photography builder).
+- [ ] Implement p2 token, outbound ctx and return handler against the agreed version (after validation).
