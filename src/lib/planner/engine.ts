@@ -39,8 +39,9 @@ function billedQuantity(scope: Scope, cov: Coverage, sel: Selection | undefined,
     case "per-event": return { qty: 1, unitText: "event" };
     case "per-function": return { qty: cov.functions.length, unitText: cov.functions.length === 1 ? "function" : "functions" };
     case "per-day": {
-      const days = new Set(cov.functions.map((f) => f.date).filter(Boolean)).size;
-      return days === cov.functions.length || days > 0 ? { qty: days, unitText: days === 1 ? "day" : "days" } : null;
+      if (cov.functions.length === 0 || cov.functions.some((f) => !f.date)) return null;
+      const days = new Set(cov.functions.map((f) => f.date)).size;
+      return { qty: days, unitText: days === 1 ? "day" : "days" };
     }
     case "per-guest": {
       const guests = cov.functions.reduce((s, f) => s + f.guests, 0);
