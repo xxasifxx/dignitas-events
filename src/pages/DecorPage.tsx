@@ -45,30 +45,36 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
 
   const sections: Record<string, JSX.Element> = {
     hero: (
-      <section key="hero" className="mx-auto max-w-6xl px-5 pt-10">
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="text-xs uppercase tracking-[0.25em] text-[hsl(var(--biz))]">Décor &amp; Event Styling</p>
-          <SimulatedBadge />
+      <section key="hero" className="mt-4">
+        <img src={page.hero} alt={`${page.displayName} installation`} width={1600} height={912} className="aspect-[16/9] w-full object-cover md:aspect-[16/6]" />
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="relative flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div className="bg-background pt-6 md:-mt-20 md:max-w-xl md:pr-10 md:pt-8 md:pl-6 md:-ml-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-xs uppercase tracking-[0.25em] text-[hsl(var(--biz))]">Décor &amp; Event Styling</p>
+                <SimulatedBadge />
+              </div>
+              <h1 className="mt-3 font-serif text-5xl md:text-6xl">{page.displayName}</h1>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-base"><MapPin className="h-4 w-4" /> {page.location}</p>
+              <p className="mt-3 font-serif text-xl">{page.tagline}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Button size="lg" className="rounded-sm bg-foreground text-background hover:bg-foreground/90" onClick={enquire}>Enquire through Dignitas <ArrowRight className="ml-1 h-4 w-4" /></Button>
+                <Button size="lg" variant="outline" className="rounded-sm" onClick={() => scrollTo("work")}>View Portfolio</Button>
+              </div>
+            </div>
+            <p className="inline-flex items-center gap-2 text-sm text-muted-foreground md:mt-6"><Leaf className="h-4 w-4 text-primary" /> Dignitas Network Member</p>
+          </div>
         </div>
-        <h1 className="mt-3 font-serif text-5xl md:text-7xl">{page.displayName}</h1>
-        <p className="mt-2 inline-flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="h-4 w-4" /> {page.location}</p>
-        <p className="mt-4 max-w-xl text-xl">{page.tagline}</p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-xs"><Leaf className="h-3 w-3 text-primary" /> Dignitas Network Member</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button className="bg-foreground text-background hover:bg-foreground/90" onClick={enquire}>Enquire through Dignitas <ArrowRight className="ml-1 h-4 w-4" /></Button>
-          <Button variant="outline" onClick={() => scrollTo("work")}>View Portfolio</Button>
-        </div>
-        <img src={page.hero} alt={`${page.displayName} installation`} width={1600} height={912} className="mt-10 aspect-[16/8] w-full rounded-lg object-cover" />
       </section>
     ),
     galleries: (
-      <section key="galleries" id="work" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16">
-        <h2 className="font-serif text-3xl md:text-4xl">Explore the work</h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+      <section key="galleries" id="work" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14">
+        <h2 className="font-serif text-3xl">Explore the work</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
           {page.galleries.map((g) => (
             <figure key={g.title}>
-              <img src={g.img} alt={g.title} loading="lazy" width={1200} height={912} className="aspect-[4/5] w-full rounded-lg object-cover" />
-              <figcaption className="mt-3"><span className="block font-serif text-xl">{g.title}</span><span className="text-sm text-muted-foreground">{g.text}</span></figcaption>
+              <img src={g.img} alt={g.title} loading="lazy" width={1200} height={912} className="aspect-[16/10] w-full object-cover" />
+              <figcaption className="mt-3"><span className="block font-serif text-lg">{g.title}</span><span className="mt-2 block h-px w-10 bg-primary" /><span className="mt-2 block text-sm text-muted-foreground">{g.text}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -155,10 +161,13 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
       </section>
     ),
     enquire: (
-      <section key="enquire" className="border-t border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-12">
-          <p className="font-serif text-2xl">Planning something special? Tell us your date, venue and vision.</p>
-          <Button className="bg-foreground text-background hover:bg-foreground/90" onClick={enquire}>Enquire through Dignitas <ArrowRight className="ml-1 h-4 w-4" /></Button>
+      <section key="enquire" className="mx-auto max-w-6xl px-5 pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm bg-card px-6 py-8 md:px-10">
+          <div className="flex items-center gap-5">
+            <Leaf className="hidden h-10 w-10 text-primary/50 md:block" strokeWidth={1} />
+            <div><p className="font-serif text-2xl md:text-3xl">Planning something special?</p><p className="mt-1 text-sm text-muted-foreground">Tell us your date, venue and vision.</p></div>
+          </div>
+          <Button size="lg" className="rounded-sm bg-foreground text-background hover:bg-foreground/90" onClick={enquire}>Enquire through Dignitas <ArrowRight className="ml-1 h-4 w-4" /></Button>
         </div>
       </section>
     ),
