@@ -40,6 +40,13 @@ export const FIXTURE_CATALOGUE: Catalogue = {
     { id: "sonic-lawn", providerId: "sonic", categoryId: "sound", label: "SonicRealm lawn rig", scope: "per-function", price: { kind: "catalogue", amount: 95_000 }, operatorIncluded: true, spaceIds: ["lawn"] },
     { id: "transport-coaster", providerId: "transport", categoryId: "transport", label: "Guest coaster", scope: "per-item", price: { kind: "customer-estimate" } },
     { id: "same-day-edit", providerId: "edit-studio", categoryId: "film", label: "Same-day edit", scope: "per-event", price: { kind: "quotation-required" } },
+    { id: "aster-entrance", providerId: "aster", categoryId: "decor", label: "Aster entrance & stage", scope: "per-function", price: { kind: "catalogue", amount: 520_000 } },
+  ],
+  photography: [
+    // This package's own terms are per covered date: two functions on one date are one charge.
+    { provider: "photo-studio-fixture", package: "fixture-signature", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-day", amount: 130_000 } },
+    // This package's own terms are per function: two functions on one date are two charges.
+    { provider: "photo-studio-fixture", package: "fixture-coverage", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-function", amount: 90_000 } },
   ],
 };
 
