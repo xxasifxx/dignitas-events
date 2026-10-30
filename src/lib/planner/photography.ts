@@ -1,10 +1,12 @@
 /**
- * Consumer side of the shared photography contract.
+ * Consumer side of the photography contract — PROVISIONAL.
  *
- * The schema is owned by the photo-studio.online builder (docs/build-plan.md §2).
- * This file only lists the seven fields the planner must round-trip. It is not a
- * package schema: `options` and `pricingBasis.unit` are carried as the contract
- * sends them, and no pricing unit (per-day or otherwise) is assumed.
+ * The contract is owned jointly with the photo-studio.online builder
+ * (docs/build-plan.md §2). These seven fields are the planner's current
+ * proposal. They stay provisional until both builders settle the contract and
+ * test it end to end. Nothing here is a package schema: `options` and
+ * `pricingBasis.unit` are carried as the contract sends them, and no pricing
+ * unit (per-day or otherwise) is assumed for photography in general.
  */
 export interface PhotographySelection {
   provider: string;
@@ -20,3 +22,17 @@ export interface PhotographySelection {
   /** True while the payload is a design-review fixture, not a live contract response. */
   simulatedSync?: boolean;
 }
+
+/**
+ * What the referenced photography catalogue publishes for a package. A link
+ * may only quote a catalogue amount that matches this entry exactly.
+ */
+export interface PhotographyCatalogueEntry {
+  provider: string;
+  package: string;
+  catalogueVersion: string;
+  /** The package's own declared billing terms. */
+  pricingBasis: { kind: "catalogue"; unit: string; amount: number } | { kind: "quotation-required" };
+}
+
+export const PHOTOGRAPHY_CONTRACT_STATUS = "provisional" as const;
