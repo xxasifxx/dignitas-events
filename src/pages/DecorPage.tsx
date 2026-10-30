@@ -144,14 +144,14 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
       <section key="comparison" className="mx-auto max-w-6xl px-5 pb-16">
         <h2 className="font-serif text-3xl">Compare packages</h2>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-sm">
-            <thead><tr className="border-b border-border"><th className="py-2 pr-4 font-medium">Package</th><th className="py-2 pr-4 font-medium">Scale</th><th className="py-2 pr-4 font-medium">Replaces</th><th className="py-2 font-medium">Price</th></tr></thead>
+          <table className="w-full text-left text-sm">
+            <thead><tr className="border-b border-border"><th className="py-2 pr-4 font-medium">Package</th><th className="py-2 pr-4 font-medium">Scale</th><th className="hidden py-2 pr-4 font-medium md:table-cell">Replaces</th><th className="py-2 font-medium">Price</th></tr></thead>
             <tbody>
               {offerings.map((o) => (
                 <tr key={o.id} className="border-b border-border align-top">
                   <td className="py-3 pr-4 font-serif text-base">{o.label}</td>
                   <td className="py-3 pr-4">{page.offeringDetails[o.id]?.scale}</td>
-                  <td className="py-3 pr-4 text-muted-foreground">{page.offeringDetails[o.id]?.replaces}</td>
+                  <td className="hidden py-3 pr-4 text-muted-foreground md:table-cell">{page.offeringDetails[o.id]?.replaces}</td>
                   <td className="py-3"><PriceChip o={o} /></td>
                 </tr>
               ))}
