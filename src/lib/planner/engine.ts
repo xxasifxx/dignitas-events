@@ -81,18 +81,26 @@ function priceSelection(
   return { ...line, kind: "catalogue", amount: p.amount * q.qty, calculation: `${q.qty} ${q.unitText} × ${rs(p.amount)}` };
 }
 
-function pricePhotography(line: SharedLine, cov: Coverage): EstimateLine {
+function pricePhotography(cat: Catalogue, line: SharedLine, cov: Coverage): EstimateLine {
   const ph = line.photography!;
   const provenance = { providerId: ph.provider, catalogueVersion: ph.catalogueVersion, simulated: !!ph.simulatedSync, source: "photography-contract" as const };
   const base = { id: line.id, owner: "shared", categoryId: line.categoryId, label: `Photography · ${ph.package}`, provenance, issues: [] as string[] };
   const b = ph.pricingBasis;
   if (b.kind === "quotation-required") return { ...base, kind: "quotation-required", amount: null, calculation: "Awaiting quotation" };
+  // A customer's own figure is a separate price basis. It is kept as entered and never treated as a catalogue price.
   if (b.kind === "customer-estimate") return { ...base, kind: "customer-estimate", amount: b.amount, calculation: `${rs(b.amount)} (your estimate)` };
-  // The contract declares the unit. Only units we can bill from plan data are priced; anything else stays unresolved.
+
+  // A link can carry any well-formed number. A catalogue amount only counts if the referenced catalogue publishes it.
+  const entry = cat.photography.find((e) => e.provider === ph.provider && e.package === ph.package && e.catalogueVersion === ph.catalogueVersion);
+  if (!entry) return { ...base, kind: "unresolved", amount: null, calculation: "Package not found in the referenced photography catalogue", issues: ["Price could not be verified"] };
+  if (entry.pricingBasis.kind !== "catalogue" || entry.pricingBasis.unit !== b.unit || entry.pricingBasis.amount !== b.amount) {
+    return { ...base, kind: "unresolved", amount: null, calculation: "Quoted amount does not match the referenced catalogue", issues: ["Price could not be verified"] };
+  }
+  // The package declares its own unit. Only units we can bill from plan data are priced; anything else stays unresolved.
   if (!(SCOPES as string[]).includes(b.unit)) return { ...base, kind: "unresolved", amount: null, calculation: `Unsupported pricing unit "${b.unit}"` };
   const q = billedQuantity(b.unit as Scope, cov, undefined);
   if (!q) return { ...base, kind: "unresolved", amount: null, calculation: `Cannot bill ${b.unit} from plan data` };
-  return { ...base, kind: "catalogue", amount: b.amount * q.qty, calculation: `${q.qty} ${q.unitText} × ${rs(b.amount)}` };
+  return { ...base, kind: "catalogue", amount: b.amount * q.qty, calculation: `${q.qty} ${q.unitText} × ${rs(b.amount)} (package terms: ${b.unit})` };
 }
 
 export function estimate(plan: EventPlan, cat: Catalogue): Estimate {
@@ -126,7 +134,7 @@ export function estimate(plan: EventPlan, cat: Catalogue): Estimate {
     const missing = sh.covers.filter((id) => !plan.functions.some((f) => f.id === id));
     if (missing.length) blocking.push(`${sh.categoryId}: covers unknown function ${missing.join(", ")}`);
     const cov = { functions: covered };
-    if (sh.photography) lines.push(pricePhotography(sh, cov));
+    if (sh.photography) lines.push(pricePhotography(cat, sh, cov));
     else if (sh.selection) lines.push(priceSelection(cat, sh.id, "shared", sh.selection, cov, []));
   }
 

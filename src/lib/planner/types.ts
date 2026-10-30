@@ -1,4 +1,4 @@
-import type { PhotographySelection } from "./photography";
+import type { PhotographyCatalogueEntry, PhotographySelection } from "./photography";
 
 export type Scope = "per-function" | "per-event" | "per-day" | "per-hour" | "per-guest" | "per-item";
 export const SCOPES: Scope[] = ["per-function", "per-event", "per-day", "per-hour", "per-guest", "per-item"];
@@ -44,6 +44,8 @@ export interface Catalogue {
   venues: Venue[];
   rules: VenueCategoryRule[];
   offerings: Offering[];
+  /** Photography packages the plan may reference, used to verify quoted amounts. */
+  photography: PhotographyCatalogueEntry[];
 }
 
 /** One choice inside a function or shared line. */
