@@ -72,6 +72,12 @@
     --bronze: 32 45% 55%;
     --stone: 35 10% 75%;
 
+    /* Planner estimate states */
+    --price-catalogue: 150 35% 32%;
+    --price-estimate: 32 70% 40%;
+    --price-quotation: 210 25% 40%;
+    --simulated: 280 25% 45%;
+
     /* Typography */
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Inter', system-ui, sans-serif;
@@ -129,6 +135,11 @@
     --cream-dark: 38 15% 85%;
     --bronze: 35 50% 50%;
     --stone: 30 8% 45%;
+
+    --price-catalogue: 150 35% 55%;
+    --price-estimate: 35 70% 60%;
+    --price-quotation: 210 30% 65%;
+    --simulated: 280 30% 70%;
   }
 }
 
