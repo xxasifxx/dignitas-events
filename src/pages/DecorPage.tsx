@@ -151,7 +151,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
                 <tr key={o.id} className="border-b border-border align-top">
                   <td className="py-3 pr-4 font-serif text-base">{o.label}</td>
                   <td className="py-3 pr-4">{page.offeringDetails[o.id]?.scale}</td>
-                  <td className="py-3 pr-4 text-muted-foreground">{page.offeringDetails[o.id]?.replaces}</td>
+                  <td className="hidden py-3 pr-4 text-muted-foreground md:table-cell">{page.offeringDetails[o.id]?.replaces}</td>
                   <td className="py-3"><PriceChip o={o} /></td>
                 </tr>
               ))}
