@@ -11,4 +11,5 @@
 - Provider subdomains resolve through src/lib/planner/hosts.ts; every cross-surface link is built with surfaceHref so ?p= (plan) and ?f= (active function) travel with it.
 - Provider pages render from per-business manifests (src/lib/planner/pages.ts): templates supply sections, each business chooses which appear and their order.
 - Photography catalogue amounts in a link count only when they match the referenced photography catalogue entry; the seven-field photography contract stays provisional until both builders test it.
+- Photography conformance review vectors stay in docs/integration and out of the runtime catalogue; they are adapter-neutral proposals until the actual joint schema is supplied and both builders pass conformance tests.
 - Visit enquiries (src/lib/visit.ts) never read or write plan state.
