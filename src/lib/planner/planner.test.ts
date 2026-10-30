@@ -59,10 +59,16 @@ describe("alternative selections and guest counts", () => {
     p.shared[0].covers = ["f-baraat"];
     expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(130_000);
   });
-  it("same date for two functions is one per-day charge", () => {
+  it("same date is one charge only because this package's terms are per-day", () => {
     const p = clone();
     p.functions[1].date = "2027-02-13";
     expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(130_000);
+  });
+  it("a per-function package charges two functions on the same date separately", () => {
+    const p = clone();
+    p.functions[1].date = "2027-02-13";
+    p.shared[0].photography = { ...p.shared[0].photography!, package: "fixture-coverage", pricingBasis: { kind: "catalogue", unit: "per-function", amount: 90_000 } };
+    expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(180_000);
   });
   it("quotation-required décor adds to the waiting count, not the total", () => {
     const p = clone();
@@ -73,8 +79,10 @@ describe("alternative selections and guest counts", () => {
   });
   it("unsupported photography unit stays unresolved", () => {
     const p = clone();
-    p.shared[0].photography!.pricingBasis = { kind: "catalogue", unit: "per-reel", amount: 5 };
-    const line = estimate(p, cat).lines.find((l) => l.id === "s-photo")!;
+    const c = structuredClone(cat);
+    c.photography.push({ provider: "photo-studio-fixture", package: "fixture-reel", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-reel", amount: 5 } });
+    p.shared[0].photography = { ...p.shared[0].photography!, package: "fixture-reel", pricingBasis: { kind: "catalogue", unit: "per-reel", amount: 5 } };
+    const line = estimate(p, c).lines.find((l) => l.id === "s-photo")!;
     expect(line.kind).toBe("unresolved");
     expect(line.amount).toBeNull();
   });
