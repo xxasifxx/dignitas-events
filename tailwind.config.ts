@@ -77,6 +77,12 @@ export default {
         },
         bronze: "hsl(var(--bronze))",
         stone: "hsl(var(--stone))",
+        price: {
+          catalogue: "hsl(var(--price-catalogue))",
+          estimate: "hsl(var(--price-estimate))",
+          quotation: "hsl(var(--price-quotation))",
+        },
+        simulated: "hsl(var(--simulated))",
       },
       borderRadius: {
         lg: "var(--radius)",
