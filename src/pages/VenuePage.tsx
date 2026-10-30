@@ -50,7 +50,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
         <img src={page.hero} alt={`${page.displayName} at dusk`} width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-transparent" />
         <div className="relative mx-auto flex min-h-[70svh] max-w-6xl flex-col justify-end px-5 pb-12 text-background">
-          <SimulatedBadge />
+          <span className="w-fit rounded-full bg-background"><SimulatedBadge /></span>
           <h1 className="mt-3 font-serif text-5xl md:text-7xl">{page.displayName}</h1>
           <p className="mt-3 text-xl md:text-2xl">{page.tagline}</p>
           <p className="mt-1 text-sm opacity-80">{page.location}</p>
