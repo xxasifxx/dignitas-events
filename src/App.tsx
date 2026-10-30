@@ -16,6 +16,7 @@ const HeritageConsultation = lazy(() => import("./pages/consultation/HeritageCon
 const ProfessionalConsultation = lazy(() => import("./pages/consultation/ProfessionalConsultation"));
 const CreativeConsultation = lazy(() => import("./pages/consultation/CreativeConsultation"));
 const ExperientialConsultation = lazy(() => import("./pages/consultation/ExperientialConsultation"));
+const Plan = lazy(() => import("./pages/Plan"));
 const ThankYou = lazy(() => import("./pages/consultation/ThankYou"));
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
                 <Route path="/consultation/creative" element={<CreativeConsultation />} />
                 <Route path="/consultation/experiential" element={<ExperientialConsultation />} />
                 <Route path="/consultation/thank-you" element={<ThankYou />} />
+                <Route path="/plan" element={<Plan />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
