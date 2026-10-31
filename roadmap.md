@@ -1,5 +1,7 @@
 # Current tasks
 
+- [ ] Audit and improve website visual usability and responsive layouts, including long WhatsApp plan links; align accents with logo gold.
+
 - [x] Add expandable visual photography coverage previews and trusted-catalogue details; desktop/mobile preview interaction verified without changing plan or prices.
 - [ ] Populate actual studio thumbnails, packages and selection (blocked by the agreed partner runtime catalogue and provider-owned media).
 
