@@ -53,7 +53,7 @@ export function nextCoreStrip(plan: EventPlan, functionId: string, after?: strin
   const removed = hiddenServices(plan, functionId);
   return CORE_STRIPS.slice(index + 1).find((category) =>
     !removed.includes(category) &&
-    !fn.selections.some((s) => s.categoryId === category) &&
+    !fn.selections.some((s) => s.categoryId === category)
   ) ?? null;
 }
 const omissionKey = (category: string) => `hide${category[0].toUpperCase()}${category.slice(1)}`;
