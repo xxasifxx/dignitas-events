@@ -1,0 +1,109 @@
+import { useState } from "react";
+import { Check, ChevronDown, ChevronRight, MapPin, Pencil, Plus, Search, Trash2, CalendarDays, Users, Image as ImageIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useMarketLanguage } from "./MarketShell";
+import { addFunction, offeringsAt, placeOffering, setSpace } from "@/lib/planner/ops";
+import { citySpaces, CORE_STRIPS, EXTRA_STRIPS, SERVICE_LABELS } from "@/lib/planner/visual";
+import { estimate } from "@/lib/planner/engine";
+import { money } from "@/lib/planner/navigation";
+import type { PracticeBundle } from "@/lib/planner/practice";
+import type { EventPlan, FunctionKind, Offering } from "@/lib/planner/types";
+import { PhotographyPanel } from "@/pages/Plan";
+
+export const OCCASIONS: [FunctionKind, string, string][] = [["mehndi", "Mehndi", "مہندی"], ["nikah", "Nikah", "نکاح"], ["baraat", "Baraat", "بارات"], ["walima", "Walima", "ولیمہ"], ["corporate", "Corporate", "کاروباری تقریب"], ["other", "Other gathering", "دیگر تقریب"]];
+
+export function FunctionChoices({ onChoose }: { onChoose: (kind: FunctionKind) => void }) {
+  const { t } = useMarketLanguage();
+  return <div className="flex flex-wrap gap-2">{OCCASIONS.map(([kind, en, ur]) => <Button key={kind} variant="outline" size="sm" onClick={() => onChoose(kind)}>{t(en, ur)}<Plus className="h-3 w-3" /></Button>)}</div>;
+}
+
+export function VisualPlanner({ data, plan, activeId, write, setActive }: { data: PracticeBundle; plan: EventPlan; activeId: string; write: (p: EventPlan, f?: string) => void; setActive: (f: string) => void }) {
+  const { t } = useMarketLanguage();
+  const [adding, setAdding] = useState(false);
+  return <><div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Functions">{plan.functions.map((f, i) => {
+    const p = data.pages.find((p) => p.kind === "venue" && p.venueId === f.venueId);
+    const v = data.catalogue.venues.find((v) => v.id === f.venueId);
+    return <Button key={f.id} role="tab" aria-selected={f.id === activeId} variant="outline" className={`h-auto min-w-[142px] shrink-0 justify-start gap-3 rounded-sm p-2 ${f.id === activeId ? "border-primary bg-secondary" : ""}`} onClick={() => { setAdding(false); setActive(f.id); }}>{p ? <img src={p.kind === "venue" ? p.spaces[f.spaceId ?? ""]?.img ?? p.hero : p.hero} width={64} height={64} loading="lazy" alt="" className="h-12 w-12 shrink-0 object-cover" /> : <span className="flex h-12 w-10 shrink-0 items-center justify-center bg-muted font-serif text-xl">{String(i + 1).padStart(2, "0")}</span>}<span className="min-w-0 text-start"><span className="block text-sm font-medium">{f.label}</span><span className="block text-[11px] text-muted-foreground">{v?.city ?? t("Location open", "مقام منتخب کریں")}</span></span></Button>;
+  })}<Button variant="outline" aria-label="Add function" className="h-auto min-h-16 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>{adding && <div className="border-y border-border py-4"><FunctionChoices onChoose={(kind) => { const out = addFunction(plan, data.catalogue, kind); write(out.plan, out.functionId); setAdding(false); }} /></div>}<FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} /></>;
+}
+
+function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle; plan: EventPlan; activeId: string; write: (p: EventPlan, f?: string) => void }) {
+  const { t } = useMarketLanguage();
+  const fn = plan.functions.find((f) => f.id === activeId) ?? plan.functions[0];
+  const venue = data.catalogue.venues.find((v) => v.id === fn.venueId);
+  const [city, setCity] = useState(venue?.city ?? plan.context.city);
+  const [locationOpen, setLocationOpen] = useState(!venue);
+  const [expanded, setExpanded] = useState<string | null>(!venue ? null : CORE_STRIPS.find((c) => c !== "venue" && !fn.selections.some((s) => s.categoryId === c)) ?? null);
+  const [extras, setExtras] = useState<string[]>(fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c)));
+  const [removed, setRemoved] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+  const [fit, setFit] = useState(false);
+  const [setting, setSetting] = useState("all");
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [pending, setPending] = useState<EventPlan | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const cat = data.catalogue;
+  const cities = Array.from(new Set(cat.venues.map((v) => v.city)));
+  const label = (category: string) => t(...(SERVICE_LABELS[category] ?? [category, category]));
+  const est = estimate(plan, cat);
+  const patchFunction = (change: (f: EventPlan["functions"][number]) => void) => { const next = structuredClone(plan); const f = next.functions.find((f) => f.id === fn.id); if (f) { change(f); write(next, fn.id); } };
+  const open = (category: string) => { setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
+  const advance = (category: string) => { const index = CORE_STRIPS.findIndex((c) => c === category); const next = CORE_STRIPS.slice(index + 1).find((c) => !removed.includes(c) && !fn.selections.some((s) => s.categoryId === c)); setExpanded(next ?? null); setQuery(""); setShowAll(false); };
+  const remove = (category: string) => { patchFunction((f) => { f.selections = f.selections.filter((s) => s.categoryId !== category); }); setRemoved([...removed, category]); setExtras(extras.filter((c) => c !== category)); advance(category); };
+  const imageFor = (offer: Offering) => data.stories[offer.id]?.image ?? data.pages.find((p) => p.providerId === offer.providerId)?.hero;
+  const venueImage = data.pages.find((p) => p.kind === "venue" && p.venueId === fn.venueId);
+  const locationImage = venueImage?.hero;
+  const chooseVenue = (venueId: string, spaceId: string) => {
+    const next = setSpace(plan, cat, fn.id, venueId, spaceId);
+    if (venue && (fn.venueId !== venueId || fn.spaceId !== spaceId)) { setPending(next); return; }
+    write(next, fn.id); setLocationOpen(false); advance("venue");
+  };
+  const choose = (o: Offering) => { write(placeOffering(plan, fn.id, o).plan, fn.id); advance(o.categoryId); };
+  const categories = [...CORE_STRIPS, ...extras].filter((c) => !removed.includes(c));
+  return <div className="mt-5 min-w-0" data-function={fn.id}>
+    <div className="mb-4 flex items-center justify-between gap-3"><h2 className="font-serif text-2xl">{fn.label}</h2><Button variant="ghost" size="sm" onClick={() => setDetailsOpen(!detailsOpen)} aria-expanded={detailsOpen}><Users className="h-4 w-4" />{fn.guests} {t("guests", "مہمان")}<ChevronDown className="h-3 w-3" /></Button></div>
+    {detailsOpen && <div className="mb-4 flex flex-wrap items-end gap-4 border-y border-border py-4"><label className="text-xs text-muted-foreground">{t("Guest count", "مہمانوں کی تعداد")}<Input aria-label={`${fn.kind} guests`} type="number" min={1} max={20000} className="mt-1 w-32" value={fn.guests} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 20000) patchFunction((f) => { f.guests = n; }); }} /></label><p className="max-w-xs text-xs text-muted-foreground">{t("Capacity and per-guest menus use this count.", "گنجائش اور فی مہمان کھانے کی قیمت اسی تعداد سے ہیں۔")}</p></div>}
+    <section className={`visual-strip ${!locationOpen && locationImage ? "visual-strip-selected" : ""}`}>
+      {!locationOpen && locationImage && <img src={locationImage} alt="" width={1536} height={1024} loading="lazy" className="visual-strip-background" />}
+      <div className="relative z-10 flex items-center justify-between gap-3 p-4"><div className="flex items-center gap-3"><MapPin className="h-4 w-4" /><div><p className="text-[10px] uppercase opacity-80">{t("LOCATION", "شہر")}</p><p className="font-serif text-xl">{city}</p></div></div><Button variant={locationOpen ? "ghost" : "outline"} size="sm" className={!locationOpen && locationImage ? "visual-image-button" : ""} aria-label="Edit location" onClick={() => setLocationOpen(!locationOpen)}>{locationOpen ? <ChevronDown /> : <Pencil className="h-4 w-4" />}</Button></div>
+      {locationOpen && <div className="px-4 pb-4"><label className="text-xs text-muted-foreground">{t("Function city", "اس تقریب کا شہر")}<select aria-label="Function city" className="market-select mt-2" value={city} onChange={(e) => { setCity(e.target.value); open("venue"); }}>{cities.map((c) => <option key={c}>{c}</option>)}</select></label><Button variant="editorial" size="sm" className="mt-3" onClick={() => { setLocationOpen(false); open("venue"); }}>{t("See venues", "مقامات دیکھیں")}<ChevronRight /></Button></div>}
+    </section>
+    {categories.map((category, index) => {
+      const selected = fn.selections.find((s) => s.categoryId === category);
+      const offer = cat.offerings.find((o) => o.id === selected?.offeringId);
+      const image = offer ? imageFor(offer) : undefined;
+      const active = expanded === category && !locationOpen;
+      const line = selected ? est.lines.find((l) => l.id === `${fn.id}:${fn.selections.indexOf(selected)}`) : undefined;
+      const sharedPhoto = category === "photography" && plan.shared.some((s) => s.photography && s.covers.includes(fn.id));
+      const options = category === "venue" ? [] : offeringsAt(cat, fn.venueId, fn.spaceId, category).filter((o) => `${o.label} ${cat.providers.find((p) => p.id === o.providerId)?.displayName ?? ""}`.toLowerCase().includes(query.toLowerCase()));
+      const spaces = citySpaces(cat, city, fit ? fn.guests : undefined).filter(({ venue: v, space: s }) => `${v.name} ${s.name}`.toLowerCase().includes(query.toLowerCase()) && (setting === "all" || (setting === "outside" ? /lawn|courtyard|outdoor/i.test(s.name) : !/lawn|courtyard|outdoor/i.test(s.name))));
+      const totalOptions = category === "venue" ? spaces.length : options.length;
+      const blocked = category !== "venue" && !venue;
+      return <section key={category} data-strip={category} className={`visual-strip ${!active && image ? "visual-strip-selected" : ""} ${active ? "visual-strip-open" : ""}`}>
+        {!active && image && <img src={image} alt="" width={1536} height={1024} loading="lazy" className="visual-strip-background" />}
+        <div className="relative z-10 flex min-h-20 items-center gap-3 p-4"><span className="self-start pt-1 text-[10px] tabular-nums opacity-70">{String(index + 1).padStart(2, "0")}</span><div className="min-w-0 flex-1"><p className="text-[10px] uppercase opacity-80">{label(category)}</p><h3 className="mt-1 text-lg leading-tight">{active ? t("Choose your", "منتخب کریں") + " " + label(category) : offer?.label ?? (sharedPhoto ? t("Shared coverage selected", "مشترکہ کوریج منتخب") : t("Not selected", "ابھی منتخب نہیں"))}</h3>{!active && offer && <p className="mt-1 text-[11px] opacity-90">{line?.amount != null ? money(line.amount) : t("Quotation required", "قیمت درکار")} · {category === "venue" ? `${cat.venues.find((v) => v.id === fn.venueId)?.city} · ${cat.venues.find((v) => v.id === fn.venueId)?.spaces.find((s) => s.id === fn.spaceId)?.capacity} ${t("capacity", "گنجائش")}` : cat.providers.find((p) => p.id === offer.providerId)?.displayName}</p>}</div><Button variant="outline" size="icon" disabled={blocked} className={!active && image ? "visual-image-button shrink-0" : "shrink-0"} aria-label={`${active ? "Close" : offer ? "Edit" : "Choose"} ${category}`} onClick={() => active ? setExpanded(null) : open(category)}>{active ? <ChevronDown className="h-4 w-4" /> : offer ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</Button>{category !== "venue" && <Button variant="ghost" size="icon" aria-label={`Remove ${category}`} title={t("Remove this service", "خدمت ہٹائیں")} className={!active && image ? "visual-image-button shrink-0" : "shrink-0 text-muted-foreground"} onClick={() => remove(category)}><Trash2 className="h-4 w-4" /></Button>}</div>
+        {!active && line?.issues.map((issue) => <p key={issue} className="relative z-10 px-4 pb-3 text-xs">{issue}</p>)}
+        {active && <div className="px-4 pb-5">
+          {category === "photography" ? <><PhotographyPanel plan={plan} fnId={fn.id} venueName={(id) => cat.venues.find((v) => v.id === id)?.name ?? id} /><Button variant="ghost" size="sm" className="mt-3" onClick={() => advance(category)}>{t("Leave open for now", "ابھی بعد کے لیے رکھیں")}<ChevronRight /></Button></> : <>
+            <div className="mb-4 flex flex-wrap gap-2"><div className="relative min-w-0 flex-1"><Search className="absolute start-3 top-3 h-4 w-4 text-muted-foreground" /><Input aria-label={`Search ${category}`} placeholder={t("Search choices", "انتخاب تلاش کریں")} value={query} onChange={(e) => { setQuery(e.target.value); setShowAll(false); }} className="ps-9" /></div>{category === "venue" && <Button variant={fit ? "editorial" : "outline"} size="sm" className="h-10" aria-pressed={fit} onClick={() => setFit(!fit)}><Users className="h-3 w-3" />{t("Fits", "گنجائش")} {fn.guests}</Button>}</div>
+            {category === "venue" && <div className="mb-4 flex gap-2">{[["all", "All settings", "تمام مقامات"], ["inside", "Indoor", "اندرونی"], ["outside", "Outdoor", "بیرونی"]].map(([value, en, ur]) => <Button key={value} size="sm" variant={setting === value ? "editorial" : "outline"} aria-pressed={setting === value} onClick={() => setSetting(value)}>{t(en, ur)}</Button>)}</div>}
+            <div className="visual-choices">
+              {category === "venue" ? (showAll ? spaces : spaces.slice(0, 4)).map(({ venue: v, space: s }) => {
+                const p = data.pages.find((p) => p.kind === "venue" && p.venueId === v.id);
+                const img = p?.kind === "venue" ? p.spaces[s.id]?.img ?? p.hero : undefined;
+                const hire = cat.offerings.find((o) => o.categoryId === "venue" && o.providerId === v.providerId && o.spaceIds?.includes(s.id));
+                return <Button key={`${v.id}-${s.id}`} variant="ghost" className="visual-choice" aria-label={`Select ${v.name} ${s.name}`} onClick={() => chooseVenue(v.id, s.id)}>{img && <img src={img} alt={s.name} width={320} height={240} loading="lazy" />}<span className="block px-2 py-3 text-start"><span className="block text-[10px] text-muted-foreground">{v.name}</span><span className="mt-1 block text-sm font-medium">{s.name}</span><span className="mt-2 block text-[11px] text-muted-foreground">{s.capacity} {t("guests", "مہمان")} · {hire?.price.kind === "catalogue" ? money(hire.price.amount) : t("Quotation", "قیمت درکار")}</span></span>{s.id === fn.spaceId && v.id === fn.venueId && <span className="visual-choice-check"><Check className="h-3 w-3" /></span>}</Button>;
+              }) : (showAll ? options : options.slice(0, 4)).map((o) => { const img = imageFor(o); const story = data.stories[o.id]; return <Button key={o.id} variant="ghost" className="visual-choice" aria-label={`Select ${o.label}`} onClick={() => choose(o)}>{img ? <img src={img} alt={o.label} width={320} height={240} loading="lazy" /> : <span className="flex aspect-[4/3] w-full items-center justify-center bg-muted text-muted-foreground"><ImageIcon className="h-6 w-6" /></span>}<span className="block px-2 py-3 text-start"><span className="block text-sm font-medium">{o.label}</span><span className="mt-2 block text-[11px] text-muted-foreground">{o.price.kind === "catalogue" ? `${money(o.price.amount)} / ${o.scope.replace("per-", "")}` : t("Quotation required", "قیمت درکار")}</span>{story && <span className="mt-2 line-clamp-2 block text-[11px] leading-relaxed text-muted-foreground">{t(story.summary, story.ur)}</span>}</span>{selected?.offeringId === o.id && <span className="visual-choice-check"><Check className="h-3 w-3" /></span>}</Button>; })}
+            </div>
+            {totalOptions === 0 && <p className="py-4 text-sm text-muted-foreground">{t("No matching choices in this review catalogue.", "اس مثالی فہرست میں موزوں انتخاب نہیں۔")}</p>}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-muted-foreground">{totalOptions} {t("choices · illustrative, availability unconfirmed", "انتخاب · مثالی، دستیابی غیر مصدقہ")}</p>{totalOptions > 4 && <Button variant="outline" size="sm" onClick={() => setShowAll(!showAll)}>{showAll ? t("Show fewer", "کم دکھائیں") : t("See all choices", "سب انتخاب دیکھیں")}</Button>}{category !== "venue" && <Button variant="ghost" size="sm" onClick={() => advance(category)}>{t("Leave open", "بعد میں منتخب کریں")}<ChevronRight /></Button>}</div>
+          </>}
+        </div>}
+      </section>;
+    })}
+    {pending && <div role="dialog" aria-label="Review venue change" className="my-4 border border-primary bg-secondary p-5"><h3 className="text-xl">{t("Change this function’s venue?", "اس تقریب کا مقام بدلیں؟")}</h3><p className="mt-2 text-sm text-muted-foreground">{t("Venue hire changes. Your other selections stay for review; nothing is removed automatically.", "مقام کا کرایہ بدلے گا۔ دیگر انتخاب جائزے کے لیے برقرار؛ خود بخود حذف نہیں ہوں گے۔")}</p><p className="mt-3 text-sm">{money(est.indicativeTotal)} → {money(estimate(pending, cat).indicativeTotal)}</p>{estimate(pending, cat).blocking.map((b) => <p key={b} className="mt-2 text-xs text-destructive">{b}</p>)}<div className="mt-4 flex flex-wrap gap-2"><Button variant="editorial" onClick={() => { write(pending, fn.id); setPending(null); setLocationOpen(false); advance("venue"); }}>{t("Apply venue change", "مقام بدلیں")}</Button><Button variant="outline" onClick={() => setPending(null)}>{t("Keep current venue", "موجودہ مقام رکھیں")}</Button></div></div>}
+    <div className="mt-6 border-t border-border pt-5"><p className="mb-3 text-xs uppercase text-muted-foreground">{t("ADD TO THIS FUNCTION", "اس تقریب میں شامل کریں")}</p><div className="flex flex-wrap gap-2">{[...EXTRA_STRIPS, ...removed.filter((c) => CORE_STRIPS.some((core) => core === c))].filter((c) => !extras.includes(c) && !fn.selections.some((s) => s.categoryId === c)).map((c) => <Button key={c} variant="outline" size="sm" className="rounded-full text-xs" disabled={!venue} onClick={() => { setRemoved(removed.filter((r) => r !== c)); if (!CORE_STRIPS.some((core) => core === c)) setExtras([...extras, c]); open(c); }}><Plus className="h-3 w-3" />{label(c)}</Button>)}</div></div>
+    <div className="mt-6 border-y border-border py-4"><details><summary className="flex cursor-pointer items-center gap-2 text-sm"><CalendarDays className="h-4 w-4" />{fn.date ? fn.date : t("Dates & availability · still open", "تاریخ اور دستیابی · ابھی باقی")}<ChevronDown className="ms-auto h-4 w-4" /></summary><p className="mt-3 text-xs text-muted-foreground">{t("Live provider calendars are not connected. A preferred date is tentative, not confirmed availability.", "فراہم کنندہ کا کیلنڈر ابھی منسلک نہیں۔ پسندیدہ تاریخ عارضی ہے، دستیابی کی تصدیق نہیں۔")}</p><Input type="date" aria-label={`${fn.kind} preferred date`} value={fn.date ?? ""} className="mt-3 max-w-xs" onChange={(e) => patchFunction((f) => { f.date = e.target.value || undefined; f.dateTentative = true; })} /></details></div>
+  </div>;
+}
