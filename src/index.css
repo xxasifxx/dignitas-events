@@ -170,6 +170,16 @@
 }
 
 @layer components {
+  .market-wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .market-hero { height: min(560px, 62svh); min-height: 380px; }
+  .market-eyebrow { @apply text-xs font-medium uppercase text-muted-foreground; }
+  .market-select { @apply block h-11 w-full rounded-sm border border-input bg-background px-3 text-sm normal-case text-foreground; }
+  .market p, .market h1, .market h2, .market h3, .market button, .market a { letter-spacing: 0; }
+  .market[lang="ur"] { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+  .market[lang="ur"] h1, .market[lang="ur"] h2, .market[lang="ur"] h3 { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+  .market button { white-space: normal; }
+  @media (max-width: 640px) { .market-hero { height: 420px; min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .market * { transition-duration: 0s !important; animation: none !important; } }
   /* Premium text styles */
   .text-display {
     font-family: var(--font-serif);
