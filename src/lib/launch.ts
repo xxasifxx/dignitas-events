@@ -13,10 +13,11 @@ export function getLaunchState(now: number) {
   };
 }
 /**
- * Approved amendment: bypass only in development/review. Public launch and
- * catalogue release remain separate controls.
+ * Single switch for the countdown gate. While it is off the site is open to
+ * every visitor on every host; turn it back on to restore the pre-launch
+ * countdown. Public catalogue release remains a separate control.
  */
 export const COUNTDOWN_ENABLED = false;
 
-export const isSiteOpen = (now: number, ctx: ReleaseContext = currentReleaseContext()) =>
-  getLaunchState(now).launched || (!COUNTDOWN_ENABLED && (ctx.dev || ctx.reviewBuild || isReviewHost(ctx.hostname)));
+export const isSiteOpen = (now: number, _ctx: ReleaseContext = currentReleaseContext()) =>
+  getLaunchState(now).launched || !COUNTDOWN_ENABLED;
