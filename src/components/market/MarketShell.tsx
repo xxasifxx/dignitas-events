@@ -27,6 +27,7 @@ export function MarketShell({ children, business, category }: { children: ReactN
       <nav aria-label="Main navigation" className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-border pt-2 sm:order-none sm:w-auto sm:border-0 sm:pt-0">
         <Button asChild variant="ghost" size="sm"><a aria-current={location.pathname === "/explore" ? "page" : undefined} href={href("/explore")}>{t("Explore", "دریافت")}</a></Button>
         <Button asChild variant="ghost" size="sm"><a aria-current={location.pathname === "/assist" ? "page" : undefined} href={href("/assist")}>{t("Get assistance", "مدد حاصل کریں")}</a></Button>
+        <Button asChild variant="ghost" size="sm"><a aria-current={location.pathname === "/checklist" ? "page" : undefined} href={href("/checklist")}>{t("Checklist", "کاموں کی فہرست")}</a></Button>
         <Button asChild variant="outline" size="sm"><a aria-current={location.pathname === "/plan" ? "page" : undefined} href={href("/plan")}><CalendarDays />{hasPlan ? t("Your event", "آپ کی تقریب") : t("Event plan", "تقریب کا منصوبہ")}</a></Button>
       </nav>
       <div className="flex items-center gap-1"><Button asChild variant="ghost" size="sm"><a href={href(location.pathname, { lang: ur ? undefined : "ur" })} lang={ur ? "en" : "ur"}>{ur ? "English" : "اردو"}</a></Button><ThemeToggle /></div>
