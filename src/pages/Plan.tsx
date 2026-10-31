@@ -252,15 +252,15 @@ export function PhotographyPanel({ plan, fnId, venueName }: { plan: EventPlan; f
     returnHost: returnHostFor(window.location.hostname, window.location.host),
   });
   return (
-    <section className="mt-8 rounded-lg border border-border bg-card p-5" data-testid="photography-panel">
+    <section className="mt-8 border-t border-border py-5" data-testid="photography-panel">
       <h2 className="font-serif text-2xl">Photography</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        {slot ? `${slot.channel === "desk" ? "Through the Dignitas desk" : "Arranged directly with the studio"} · studio not yet confirmed.` : "Choose a studio and package on our photography partner's site. You'll come back to this plan."}
+        {slot ? `${slot.channel === "desk" ? "Through the Dignitas desk" : "Arranged directly with the studio"} · studio not yet confirmed.` : PHOTOGRAPHY_CONFIG.trusted.current ? "Choose a studio and package on our photography partner's site. You'll come back to this plan." : "The illustrative studio catalogue and partner return flow are not ready. No photography amount is assumed."}
       </p>
       {slot && (conditions?.length
         ? <ul className="mt-3 list-disc pl-5 text-sm">{conditions.map((c) => <li key={c.conditionId}>{c.text}</li>)}</ul>
         : <p className="mt-3 text-sm text-price-quotation">Booking conditions will show once the photography price list is available.</p>)}
-      {link.ok === true
+      {!PHOTOGRAPHY_CONFIG.trusted.current ? <Button variant="outline" className="mt-4" disabled>Photography configuration pending</Button> : link.ok === true
         ? <Button asChild variant="outline" className="mt-4"><a href={link.url}>{slot ? "Change photography" : "Choose photography"}</a></Button>
         
         : <p className="mt-4 text-sm text-destructive">{(link as { reason: string }).reason === "contact-data" ? "Remove phone numbers or emails from your function names before choosing photography." : "This plan is too large to send to photography."}</p>}
