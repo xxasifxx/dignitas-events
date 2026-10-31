@@ -23,6 +23,6 @@
 - Visual progression uses the pure nextCoreStrip helper and recognises shared photography coverage; supplementary choices never restart the core sequence.
 - Removed core strips persist as bounded function-index bitmasks in Events-owned ext keys; this keeps optional-service intent shareable without changing the photography wire schema.
 - Sitemap generation uses explicit public-approved entries in scripts/sitemap-entries.mjs before dev/build; gated review listings and personal plan URLs are excluded, and lastmod is omitted without authoritative page-specific dates.
-- Photography's visual coverage previews are editorial only and never write plan state or prices; studio and package details read only the trusted Photography catalogue, with actual selection kept on the contracted partner flow.
+- Review inventory and photography load only through the release-gated practice bundle. Its explicit photography config verifies simulated shared slots through the existing contract and estimate engine, keeps choices shareable, and never populates production PHOTOGRAPHY_CONFIG or enables partner returns; generated examples remain labelled fictional.
 
 - Shared button variants wrap labels and use minimum heights; marketplace grids and long enquiry text must shrink and wrap at their source rather than hiding page overflow, so encoded plan links cannot push actions offscreen.

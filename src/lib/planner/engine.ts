@@ -119,7 +119,7 @@ function photographyLines(plan: EventPlan, sh: SharedLine, cfg: PhotographyConfi
   });
 }
 
-export function estimate(plan: EventPlan, cat: Catalogue, photo: PhotographyConfig = PHOTOGRAPHY_CONFIG): Estimate {
+export function estimate(plan: EventPlan, cat: Catalogue, photo: PhotographyConfig = cat.photographyConfig ?? PHOTOGRAPHY_CONFIG): Estimate {
   const lines: EstimateLine[] = [];
   const blocking: string[] = [];
 

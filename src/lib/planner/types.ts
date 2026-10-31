@@ -1,4 +1,4 @@
-import type { PhotographySlot } from "./photography";
+import type { PhotographyConfig, PhotographySlot } from "./photography";
 
 export type Scope = "per-function" | "per-event" | "per-day" | "per-hour" | "per-guest" | "per-item";
 export const SCOPES: Scope[] = ["per-function", "per-event", "per-day", "per-hour", "per-guest", "per-item"];
@@ -44,6 +44,8 @@ export interface Catalogue {
   venues: Venue[];
   rules: VenueCategoryRule[];
   offerings: Offering[];
+  /** Supplied only by the lazy review bundle; never enables partner returns. */
+  photographyConfig?: PhotographyConfig;
 }
 
 /** One choice inside a function or shared line. */
