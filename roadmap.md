@@ -1,6 +1,7 @@
 # Current tasks
 
-- [ ] Add expandable visual photography coverage previews and trusted-catalogue details; actual studio selection remains blocked by the partner catalogue.
+- [x] Add expandable visual photography coverage previews and trusted-catalogue details; desktop/mobile preview interaction verified without changing plan or prices.
+- [ ] Populate actual studio thumbnails, packages and selection (blocked by the agreed partner runtime catalogue and provider-owned media).
 
 - [x] Replace proposal forms with city-first progressive visual strips; independent venues per function, removable services and supplementary choices.
 - [x] Verify venue changes, progressive selection, URL restoration and compact/mobile layout.
