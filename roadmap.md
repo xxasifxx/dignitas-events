@@ -1,7 +1,7 @@
 # Current tasks
 
-- [ ] Temporarily enable the complete mock catalogue on all domains with a reversible switch and test restored restrictions.
-- [ ] Supply smaller responsive catalogue images and verify the planner on slow connections.
+- [x] Temporarily enable the complete mock catalogue on all domains with a reversible switch; tests confirm restored restrictions when disabled.
+- [x] Supply responsive WebP variants for all 54 catalogue photos; data-saving mode uses 320px images (88% smaller in aggregate), planner selections and phone fit verified; 41 tests pass.
 
 - [x] Expand the review catalogue with at least four distinct providers per service, four additional Sialkot venues, and six selectable mock photography studios with three packages each. Complete customer flow, dated/undated estimates and fresh-link restoration checked at four viewport sizes; 54 tests pass.
 
@@ -29,7 +29,7 @@
 - [x] Both builders validate contract v2.3.0 and the fixture file.
 - [x] Implement p2 token, outbound ctx and return handler.
 - [x] Events side of v2.3.0: p2 token with p1 reading, outbound ctx, return validation, photography-only merge, estimate rendering (fixtures pass).
-- [x] Latest amendment: countdown bypass only in development/review; public launch and catalogue controls preserved.
+- [x] Latest amendment: countdown off and complete labelled mock catalogue temporarily available on all domains; independent switches preserve reversibility.
 - [ ] Browser round trip with Photography (waits on Photography's /match return flow and a published catalogue version to trust).
 - [ ] Confirm fixture checksum against Photography's copy (waits on Photography's SHA-256).
 - [ ] Decision: provider replacement policy (owner).
