@@ -177,6 +177,7 @@
   .market .visual-image-button { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .4); border-color: hsl(var(--image-ink) / .5); }
   .market .visual-image-button:hover { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .75); }
   .visual-strip-open { border-color: hsl(var(--primary)); }
+  .visual-strip-confirmed { border-inline-start: 3px solid hsl(var(--primary)); background: hsl(var(--secondary)); }
   .visual-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .market .visual-choice { position: relative; display: block; padding: 0; height: auto; min-width: 0; width: 100%; overflow: hidden; white-space: normal; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--card)); color: hsl(var(--foreground)); }
   .visual-choice img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
