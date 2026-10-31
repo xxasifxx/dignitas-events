@@ -6,6 +6,7 @@
 import { FIXTURE_CATALOGUE, WORKED_EXAMPLE } from "./fixtures";
 import { DEMO_CATALOGUE, DEMO_PAGES, DEMO_WEDDING, DEMO_OFFERS } from "./demo";
 import type { ProviderPage } from "./pages";
+import type { Offering } from "./types";
 import venueHero from "@/assets/fixtures/venue-hero.jpg";
 import venueArrival from "@/assets/fixtures/venue-arrival.jpg";
 import venueLobby from "@/assets/fixtures/venue-lobby.jpg";
@@ -14,6 +15,21 @@ import venueLawn from "@/assets/fixtures/venue-lawn.jpg";
 import decorHero from "@/assets/fixtures/decor-hero.jpg";
 import decorEntrance from "@/assets/fixtures/decor-entrance.jpg";
 import decorTables from "@/assets/fixtures/decor-tables.jpg";
+import catering from "@/assets/demo/planner-catering.webp";
+import sound from "@/assets/demo/planner-sound.webp";
+import dhol from "@/assets/demo/planner-dhol.webp";
+import kids from "@/assets/demo/planner-kids.webp";
+import { EXTRA_STRIPS, SERVICE_LABELS } from "./visual";
+
+const supplements: Offering[] = EXTRA_STRIPS.filter((id) => id !== "lighting" && id !== "transport").map((categoryId) => ({ id: `review-${categoryId}`, providerId: "review-specialists", categoryId, label: SERVICE_LABELS[categoryId][0], scope: "per-function" as const, price: { kind: "quotation-required" as const } }));
+const stories: Record<string, { image: string; summary: string; ur: string; includes: readonly string[] }> = {
+  ...DEMO_OFFERS,
+  "darbar-family-menu": { ...DEMO_OFFERS["darbar-family-menu"], image: catering },
+  "darbar-dinner-menu": { ...DEMO_OFFERS["darbar-dinner-menu"], image: catering },
+  "signal-courtyard": { ...DEMO_OFFERS["signal-courtyard"], image: sound },
+  "review-dholki": { image: dhol, summary: "Illustrative dhol team. Performers, duration and venue permission need a quotation.", ur: "مثالی ڈھول ٹیم۔ فنکار، وقت اور مقام کی اجازت کی تصدیق درکار۔", includes: ["Performers and duration to be agreed"] },
+  "review-children": { image: kids, summary: "Illustrative inflatable hire. Size, supervision, power and safety arrangements require confirmation.", ur: "مثالی باؤنس ہاؤس۔ سائز، نگرانی، بجلی اور حفاظت کی تصدیق درکار۔", includes: ["Size, supervision and safety to be agreed"] },
+};
 
 const PAGES: ProviderPage[] = [
   {
@@ -70,9 +86,9 @@ const PAGES: ProviderPage[] = [
 ];
 
 export const practice = { catalogue: { ...DEMO_CATALOGUE,
-  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster")],
+  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster"), { id: "review-specialists", displayName: "Illustrative specialist brief · unassigned", route: "dignitas-managed" as const }],
   venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues],
   rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules],
-  offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings],
-}, sample: DEMO_WEDDING, stories: DEMO_OFFERS, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...PAGES.filter((p) => p.slug !== "aster")] };
+  offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings, ...supplements],
+}, sample: DEMO_WEDDING, stories, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...PAGES.filter((p) => p.slug !== "aster")] };
 export type PracticeBundle = typeof practice;
