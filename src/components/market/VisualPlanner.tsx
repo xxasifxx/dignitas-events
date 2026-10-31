@@ -43,7 +43,7 @@ export function VisualPlanner({ data, plan, activeId, write, setActive }: { data
     const v = data.catalogue.venues.find((v) => v.id === f.venueId);
     const prog = coreProgress(plan, f.id);
     return <Button key={f.id} role="tab" aria-selected={f.id === activeId} variant="outline" className={`h-auto min-w-[150px] max-w-[240px] shrink-0 justify-start gap-3 rounded-sm p-2 ${f.id === activeId ? "border-primary bg-secondary" : ""}`} onClick={() => switchTo(f.id)}>{p ? <CatalogueImage src={p.kind === "venue" ? p.spaces[f.spaceId ?? ""]?.img ?? p.hero : p.hero} sizes="40px" width={64} height={64} loading="lazy" alt="" className="h-10 w-10 shrink-0 object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-muted font-serif text-lg">{String(i + 1).padStart(2, "0")}</span>}<span className="min-w-0 text-start"><span className="block text-sm font-medium">{f.label}</span><span className="block text-[11px] text-muted-foreground">{v?.city ?? t("Location open", "مقام منتخب کریں")} · {prog.done}/{prog.total}</span><span className="planner-progress" aria-hidden><span style={{ width: `${(prog.done / prog.total) * 100}%` }} /></span></span></Button>;
-  })}<Button variant="outline" aria-label="Add function" className="h-auto min-h-14 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>{adding && <div className="border-y border-border py-4"><FunctionChoices onChoose={(kind) => { const out = addFunction(plan, data.catalogue, kind); const last = plan.functions[plan.functions.length - 1]; write(withDefaultQuote(out.plan, data.catalogue, out.functionId, data.catalogue.venues.find((v) => v.id === last?.venueId)?.city), out.functionId); switchTo(out.functionId, true); }} /></div>}<FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} /><EventPhotography data={data} plan={plan} activeId={activeId} write={write} />
+  })}<Button variant="outline" aria-label="Add function" className="h-auto min-h-14 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>{adding && <AddFunctionPanel data={data} plan={plan} onAdd={(next, id) => { write(next, id); switchTo(id, true); }} />}<FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} /><EventPhotography data={data} plan={plan} activeId={activeId} write={write} />
   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-border bg-card p-4"><p className="text-sm text-muted-foreground">{nextFn ? t(`Next: ${nextFn.label}`, `اگلی تقریب: ${nextFn.label}`) : t("All functions are on the board.", "تمام تقریبات شامل ہیں۔")}</p>{nextFn ? <Button variant="editorial" onClick={() => switchTo(nextFn.id)}>{t(`Continue to ${nextFn.label}`, `${nextFn.label} پر جائیں`)}<ChevronRight /></Button> : <Button variant="outline" onClick={() => { setAdding(true); barRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }}><Plus />{t("Add another function", "ایک اور تقریب")}</Button>}</div></>;
 }
 
@@ -168,4 +168,29 @@ function EventPhotography({ data, plan, activeId, write }: { data: PracticeBundl
     <div className="relative z-10 flex min-h-20 items-center gap-3 p-4"><div className="min-w-0 flex-1"><p className="text-[10px] uppercase opacity-80">{t("PHOTOGRAPHY · WHOLE EVENT", "فوٹوگرافی · پوری تقریب")}</p><h3 className="mt-1 text-lg leading-tight">{studio ? `${studio.name} · ${pkg ? t(pkg.name, pkg.ur) : ""}` : t("One studio for all your functions", "تمام تقریبات کے لیے ایک اسٹوڈیو")}</h3>{!open && shared && <p className="mt-1 text-[11px] opacity-90">{t("Covers", "کوریج")}: {shared.covers.map((id) => plan.functions.find((f) => f.id === id)?.label ?? id).join(" · ")}</p>}</div><Button variant="outline" size="icon" className={!open && studio ? "visual-image-button shrink-0" : "shrink-0"} aria-expanded={open} aria-label={`${open ? "Close" : studio ? "Edit" : "Choose"} photography`} onClick={toggle}>{open ? <ChevronDown className="h-4 w-4" /> : studio ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</Button>{studio && <Button variant="ghost" size="icon" aria-label="Remove photography" className={!open ? "visual-image-button shrink-0" : "shrink-0"} onClick={() => { let next = plan; for (const id of shared?.covers ?? []) next = data.photography.removeCoverage(next, id); write(next, activeId); setOpen(false); }}><Trash2 className="h-4 w-4" /></Button>}</div>
     {open && <div className="px-4 pb-5"><PhotographyChoices plan={plan} fnId={fnId} data={data} onChoose={(next) => { write(next, activeId); setOpen(false); }} /></div>}
   </section>;
+}
+
+
+/** Same three inputs as the first function: occasion, city and guests. */
+function AddFunctionPanel({ data, plan, onAdd }: { data: PracticeBundle; plan: EventPlan; onAdd: (plan: EventPlan, id: string) => void }) {
+  const { t } = useMarketLanguage();
+  const cat = data.catalogue;
+  const last = plan.functions[plan.functions.length - 1];
+  const cities = Array.from(new Set(cat.venues.map((v) => v.city)));
+  const [city, setCity] = useState(cat.venues.find((v) => v.id === last?.venueId)?.city ?? plan.context.city);
+  const [guests, setGuests] = useState(last?.guests ?? 150);
+  const add = (kind: FunctionKind) => {
+    const out = addFunction(plan, cat, kind);
+    const f = out.plan.functions.find((x) => x.id === out.functionId);
+    if (f) f.guests = guests;
+    onAdd(withDefaultQuote(out.plan, cat, out.functionId, city), out.functionId);
+  };
+  return <div className="border-y border-border py-4">
+    <div className="mb-4 flex flex-wrap items-end gap-4">
+      <label className="text-xs text-muted-foreground">{t("City", "شہر")}<select aria-label="New function city" className="market-select mt-1" value={city} onChange={(e) => setCity(e.target.value)}>{cities.map((c) => <option key={c}>{c}</option>)}</select></label>
+      <label className="text-xs text-muted-foreground">{t("Guests", "مہمان")}<Input aria-label="New function guests" type="number" min={1} max={20000} className="mt-1 w-28" value={guests} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 20000) setGuests(n); }} /></label>
+    </div>
+    <p className="mb-2 text-xs text-muted-foreground">{t("Which function?", "کون سی تقریب؟")}</p>
+    <FunctionChoices onChoose={add} />
+  </div>;
 }
