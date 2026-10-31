@@ -1,7 +1,7 @@
 # Current tasks
 
-- [ ] Replace proposal forms with city-first progressive visual strips; independent venues per function, removable services and supplementary choices.
-- [ ] Verify venue changes, progressive selection, URL restoration and compact/mobile layout.
+- [x] Replace proposal forms with city-first progressive visual strips; independent venues per function, removable services and supplementary choices.
+- [x] Verify venue changes, progressive selection, URL restoration and compact/mobile layout.
 
 - [x] Propose replacement information architecture and staged redesign review from the two October 31 briefs.
 - [x] Apply approved amendments: verify WhatsApp configuration, review-only launch bypass and shared commitment terms.

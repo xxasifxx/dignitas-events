@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { blankPlan, citySpaces } from "./visual";
+import { blankPlan, citySpaces, hiddenServices, setServiceHidden } from "./visual";
 import { addFunction, setSpace, placeOffering } from "./ops";
 import { DEMO_CATALOGUE, DEMO_WEDDING } from "./demo";
 import { FIXTURE_CATALOGUE } from "./fixtures";
@@ -7,6 +7,15 @@ import { decodePlan, encodePlan } from "./codec";
 import { estimate } from "./engine";
 const cat = { ...DEMO_CATALOGUE, venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues], providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers], offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings], rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules] };
 describe("visual function planning", () => {
+  it("removed essential strips stay removed in share links for only their function", () => {
+    const next = setServiceHidden(DEMO_WEDDING, "f-baraat", "sound", true);
+    const restored = decodePlan(encodePlan(next));
+    expect(restored.ok).toBe(true);
+    if (!restored.ok) throw new Error("Expected valid plan");
+    expect(hiddenServices(restored.plan, "f-baraat")).toEqual(["sound"]);
+    expect(hiddenServices(restored.plan, "f-nikah")).toEqual([]);
+    expect(hiddenServices(setServiceHidden(next, "f-baraat", "sound", false), "f-baraat")).toEqual([]);
+  });
   it("starts city-first without a date, venue or automatic services", () => {
     const plan = blankPlan("Sialkot", "mehndi");
     expect(plan.context.city).toBe("Sialkot");

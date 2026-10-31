@@ -18,3 +18,4 @@
 - Marketplace navigation preserves bounded contact-free pending interest separately from the canonical plan token, so décor-first entry does not invent a venue or change the photography wire schema.
 - Shared services are represented once and priced through the existing scope/coverage engine; editorial totals must not introduce an alternative calculation path.
 - Visual proposal strips operate on the existing canonical plan; a new function uses the valid `unselected` venue ID until explicitly placed, so neither dates nor another function's providers are inherited. Venue replacement changes hire identity and retains other choices for compatibility review.
+- Removed core strips persist as bounded function-index bitmasks in Events-owned ext keys; this keeps optional-service intent shareable without changing the photography wire schema.
