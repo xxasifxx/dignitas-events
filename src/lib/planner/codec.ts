@@ -95,13 +95,9 @@ export function fromBase64Url(s: string) {
 
 /** The p2 wire form: our derived `kind` is dropped; typeCode carries the customer's type verbatim. */
 export function toWirePlan(plan: EventPlan) {
-  return p2Schema.parse({
-    v: 2,
-    context: plan.context,
-    functions: plan.functions.map(({ kind: _k, ...f }) => f),
-    shared: plan.shared,
-    ext: plan.ext ?? {},
-  });
+  // Spread the rest so any unlisted field (e.g. contact details) reaches the strict schema and throws.
+  const { functions, ext, ...rest } = plan;
+  return p2Schema.parse({ v: 2, ...rest, functions: functions.map(({ kind: _k, ...f }) => f), ext: ext ?? {} });
 }
 
 export function encodePlan(plan: EventPlan): string {
