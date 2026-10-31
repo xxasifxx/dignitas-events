@@ -6,6 +6,7 @@
 import { FIXTURE_CATALOGUE, WORKED_EXAMPLE } from "./fixtures";
 import { DEMO_CATALOGUE, DEMO_PAGES, DEMO_WEDDING, DEMO_OFFERS } from "./demo";
 import type { ProviderPage } from "./pages";
+import type { Offering } from "./types";
 import venueHero from "@/assets/fixtures/venue-hero.jpg";
 import venueArrival from "@/assets/fixtures/venue-arrival.jpg";
 import venueLobby from "@/assets/fixtures/venue-lobby.jpg";
@@ -20,7 +21,7 @@ import dhol from "@/assets/demo/planner-dhol.webp";
 import kids from "@/assets/demo/planner-kids.webp";
 import { EXTRA_STRIPS, SERVICE_LABELS } from "./visual";
 
-const supplements = EXTRA_STRIPS.filter((id) => id !== "lighting" && id !== "transport").map((categoryId) => ({ id: `review-${categoryId}`, providerId: "review-specialists", categoryId, label: SERVICE_LABELS[categoryId][0], scope: "per-function" as const, price: { kind: "quotation-required" as const } }));
+const supplements: Offering[] = EXTRA_STRIPS.filter((id) => id !== "lighting" && id !== "transport").map((categoryId) => ({ id: `review-${categoryId}`, providerId: "review-specialists", categoryId, label: SERVICE_LABELS[categoryId][0], scope: "per-function" as const, price: { kind: "quotation-required" as const } }));
 const stories: Record<string, { image: string; summary: string; ur: string; includes: readonly string[] }> = {
   ...DEMO_OFFERS,
   "darbar-family-menu": { ...DEMO_OFFERS["darbar-family-menu"], image: catering },
