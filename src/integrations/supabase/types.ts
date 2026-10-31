@@ -14,7 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_checklist_state: {
+        Row: {
+          id: string
+          message: string
+          paused_at: string
+          status: number
+        }
+        Insert: {
+          id: string
+          message: string
+          paused_at?: string
+          status: number
+        }
+        Update: {
+          id?: string
+          message?: string
+          paused_at?: string
+          status?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
