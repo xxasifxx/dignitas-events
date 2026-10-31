@@ -23,7 +23,7 @@ const HOSTING_ICONS = [Car, UtensilsCrossed, DoorOpen, Users];
 
 export default function VenuePage({ page, data }: { page: VenuePageData; data: PracticeBundle }) {
   const cat = data.catalogue;
-  const venue = cat.venues.find((v) => v.id === page.venueId)!;
+  const venue = cat.venues.find((v) => v.id === page.venueId);
   const { plan, activeId, token } = usePlanParams();
   const host = window.location.hostname;
   const [occasion, setOccasion] = useState(OCCASIONS.find((o) => o.id === plan?.context.occasion) ?? OCCASIONS[0]);
@@ -32,6 +32,8 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
   const activeFn = plan?.functions.find((f) => f.id === activeId);
   const style = { "--biz": page.accent, "--biz-fg": "40 30% 98%" } as CSSProperties;
   const accent = "bg-[hsl(var(--biz))] text-[hsl(var(--biz-fg))] hover:bg-[hsl(var(--biz)/0.9)]";
+
+  if (!venue) return null;
 
   const planHere = (spaceId: string) => {
     const r = planAtSpace(plan, activeId, cat, venue.id, spaceId, { ...occasion.ctx });
@@ -43,25 +45,25 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   const decorRule = cat.rules.find((r) => r.venueId === venue.id && r.categoryId === "decor");
-  const network = (decorRule?.roster ?? []).map((r) => ({ ...r, provider: cat.providers.find((p) => p.id === r.providerId)!, page: data.pages.find((p) => p.providerId === r.providerId) }));
+  const network = (decorRule?.roster ?? []).map((r) => ({ ...r, provider: cat.providers.find((p) => p.id === r.providerId), page: data.pages.find((p) => p.providerId === r.providerId) }));
 
   const chapter = page.chapters[chapterIdx] ?? page.chapters[0];
   const networkImg = (network.find((n) => n.page)?.page as { hero?: string } | undefined)?.hero ?? page.hero;
 
   const sections: Record<string, JSX.Element> = {
     hero: (
-      <section key="hero" className="relative mt-4 min-h-[72svh] overflow-hidden">
+      <section key="hero" className="relative mt-4 min-h-[440px] md:min-h-[62svh] overflow-hidden">
         <img src={page.hero} alt={`${page.displayName} at dusk`} width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-        <div className="relative mx-auto flex min-h-[72svh] max-w-6xl flex-col items-start justify-end px-5 pb-14 text-background">
+        <div className="absolute inset-0 bg-gradient-to-r from-image-scrim/80 via-image-scrim/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-image-scrim/60 to-transparent" />
+        <div className="relative mx-auto flex min-h-[440px] md:min-h-[62svh] max-w-6xl flex-col items-start justify-end px-5 pb-8 pt-8 text-image-ink">
           <span className="rounded-full bg-background/90"><SimulatedBadge /></span>
           <h1 className="mt-4 max-w-xl font-serif text-5xl leading-[1.05] md:text-7xl">{page.displayName}</h1>
           <p className="mt-4 font-serif text-2xl md:text-3xl">{page.tagline}</p>
           <p className="mt-2 text-sm opacity-85">{page.location}</p>
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button size="lg" className={cn("rounded-sm", accent)} onClick={() => scrollTo("visit")}>Arrange a Visit</Button>
-            <Button size="lg" variant="outline" className="rounded-sm border-background/70 bg-foreground/20 text-background hover:bg-background/10 hover:text-background" onClick={() => scrollTo("spaces")}>Explore the Venue</Button>
+            <Button size="lg" variant="outline" className="rounded-sm border-image-ink/70 bg-image-scrim/20 text-image-ink hover:bg-image-scrim/40 hover:text-image-ink" onClick={() => scrollTo("spaces")}>Explore the Venue</Button>
           </div>
         </div>
       </section>
@@ -71,12 +73,12 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
         <h2 className="text-center font-serif text-3xl">What are you celebrating?</h2>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {OCCASIONS.map((o) => { const Icon = o.icon; return (
-            <button key={o.id} type="button" aria-pressed={occasion.id === o.id} onClick={() => setOccasion(o)} title={o.text}
-              className={cn("flex items-center gap-4 rounded-sm border bg-card px-5 py-4 text-left transition-colors", occasion.id === o.id ? "border-[hsl(var(--biz))] ring-1 ring-[hsl(var(--biz))]" : "border-border hover:border-[hsl(var(--biz)/0.5)]")}>
+            <Button variant="outline" key={o.id} type="button" aria-pressed={occasion.id === o.id} onClick={() => setOccasion(o)} title={o.text}
+              className={cn("flex h-auto items-center gap-4 whitespace-normal rounded-sm border bg-card px-5 py-4 text-left transition-colors", occasion.id === o.id ? "border-[hsl(var(--biz))] ring-1 ring-[hsl(var(--biz))]" : "border-border hover:border-[hsl(var(--biz)/0.5)]")}>
               <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.4} />
-              <span className="flex-1 font-serif text-lg">{o.label}</span>
+              <span className="min-w-0 flex-1"><span className="block font-serif text-lg">{o.label}</span><span className="mt-1 block text-sm font-normal text-muted-foreground">{o.text}</span></span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-            </button>
+            </Button>
           ); })}
         </div>
       </section>
@@ -122,7 +124,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
                   </div>
                   {info && <p className="mt-1 text-sm text-muted-foreground">{info.summary}</p>}
                   {info && <ul className="mt-3 space-y-1 text-sm">{info.features.map((f) => <li key={f}>· {f}</li>)}</ul>}
-                  {current && <p className="mt-3 text-sm text-[hsl(var(--biz))]">Your {activeFn!.label} is planned here.</p>}
+                  {current && <p className="mt-3 text-sm text-[hsl(var(--biz))]">Your {activeFn?.label} is planned here.</p>}
                   <Button className={cn("mt-4 w-full rounded-sm", accent)} onClick={() => planHere(s.id)}>
                     {plan ? `Plan your ${activeFn?.label ?? "event"} here` : "Plan your event here"}
                   </Button>
@@ -187,7 +189,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
                 <li key={n.providerId}>
                   <a href={n.page ? surfaceHref({ page: "decor", slug: n.page.slug }, { p: token, f: activeId }, host) : undefined}
                     className="flex items-center justify-between border-b border-border py-3 hover:text-[hsl(var(--biz))]">
-                    <span><span className="block font-serif text-lg">{n.provider.displayName}</span><span className="text-xs text-muted-foreground">{n.standing === "exclusive" ? "Exclusive at" : "Accepted at"} {venue.name}</span></span>
+                    <span><span className="block font-serif text-lg">{n.provider?.displayName ?? n.providerId}</span><span className="text-xs text-muted-foreground">{n.standing === "exclusive" ? "Exclusive at" : "Accepted at"} {venue.name}</span></span>
                     <ArrowRight className="h-4 w-4 text-[hsl(var(--biz))]" />
                   </a>
                 </li>

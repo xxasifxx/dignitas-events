@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { useMarketLanguage } from "@/components/market/MarketShell";
 import logo from "@/assets/logo-mark.png";
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
 }
 
 export function SiteShell({ children, breadcrumb, planChip, homeHref = "/" }: Props) {
+  const { t, href } = useMarketLanguage();
   return (
     <div className="min-h-screen bg-background">
       <div className="flex items-start justify-between pt-4">
@@ -22,6 +25,11 @@ export function SiteShell({ children, breadcrumb, planChip, homeHref = "/" }: Pr
           <ThemeToggle />
         </div>
       </div>
+      <nav aria-label="Main navigation" className="mx-[3%] mt-3 flex flex-wrap items-center gap-1 border-y border-border py-2">
+        <Button asChild variant="ghost" size="sm"><a href={href("/explore")}>{t("Explore", "دریافت")}</a></Button>
+        <Button asChild variant="ghost" size="sm"><a href={href("/assist")}>{t("Get assistance", "مدد حاصل کریں")}</a></Button>
+        <Button asChild variant="outline" size="sm"><a href={href("/plan")}>{t("Event plan", "تقریب کا منصوبہ")}</a></Button>
+      </nav>
       {(breadcrumb || planChip) && (
         <div className="mx-[3%] mt-3 flex flex-wrap items-center justify-between gap-3">
           {breadcrumb ? (
