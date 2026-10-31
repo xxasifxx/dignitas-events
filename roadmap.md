@@ -1,5 +1,8 @@
 # Current tasks
 
+- [ ] Temporarily enable the complete mock catalogue on all domains with a reversible switch and test restored restrictions.
+- [ ] Supply smaller responsive catalogue images and verify the planner on slow connections.
+
 - [x] Expand the review catalogue with at least four distinct providers per service, four additional Sialkot venues, and six selectable mock photography studios with three packages each. Complete customer flow, dated/undated estimates and fresh-link restoration checked at four viewport sizes; 54 tests pass.
 
 - [x] Complete and verify the existing visual sequence, selected-space imagery, service details and supplementary pill interactions; 34 tests pass, desktop and phone journeys checked. Actual photography selection remains blocked by the partner catalogue below.
