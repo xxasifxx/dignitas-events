@@ -4,7 +4,7 @@
  * data, so public hosts never download it.
  */
 import { FIXTURE_CATALOGUE, WORKED_EXAMPLE } from "./fixtures";
-import { DEMO_CATALOGUE, DEMO_PAGES, DEMO_WEDDING } from "./demo";
+import { DEMO_CATALOGUE, DEMO_PAGES, DEMO_WEDDING, DEMO_OFFERS } from "./demo";
 import type { ProviderPage } from "./pages";
 import venueHero from "@/assets/fixtures/venue-hero.jpg";
 import venueArrival from "@/assets/fixtures/venue-arrival.jpg";
@@ -74,5 +74,5 @@ export const practice = { catalogue: { ...DEMO_CATALOGUE,
   venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues],
   rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules],
   offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings],
-}, sample: DEMO_WEDDING, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...PAGES.filter((p) => p.slug !== "aster")] };
+}, sample: DEMO_WEDDING, stories: DEMO_OFFERS, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...PAGES.filter((p) => p.slug !== "aster")] };
 export type PracticeBundle = typeof practice;
