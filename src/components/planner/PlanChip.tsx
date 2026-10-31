@@ -16,7 +16,7 @@ export function PlanChip({ plan, activeId, token, cat }: { plan: EventPlan | nul
     <a
       href={surfaceHref({ page: "plan" }, { p: token, f: fn.id }, window.location.hostname)}
       data-testid="plan-chip"
-      className="rounded-full border border-primary/40 bg-card px-3 py-1 text-xs hover:border-primary"
+      className="block min-w-0 max-w-full break-words rounded-sm border border-primary/40 bg-card px-3 py-1 text-xs hover:border-primary"
     >
       <span className="font-medium">{fn.label}</span> · {space?.name ?? venue?.name} · {rs(functionSubtotal(est, fn.id))} indicative · Open plan →
     </a>

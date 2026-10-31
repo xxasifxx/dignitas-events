@@ -19,15 +19,15 @@ export function MarketShell({ children, business, category }: { children: ReactN
   const hasPlan = new URLSearchParams(location.search).has("p");
   return <div dir={ur ? "rtl" : "ltr"} lang={ur ? "ur" : "en"} className="market min-h-screen bg-background text-foreground">
     <div className="border-b border-border bg-secondary/50 px-5 py-2 text-center text-xs text-muted-foreground">{t("DESIGN REVIEW · Fictional businesses, illustrative prices. Nothing is booked.", "ڈیزائن جائزہ · فرضی کاروبار اور مثالی قیمتیں۔ کوئی بکنگ نہیں ہوئی۔")}</div>
-    <header className="market-wrap flex flex-wrap items-center justify-between gap-3 py-4">
-      <a href={href("/")} className="flex shrink-0 items-center gap-3" aria-label="Dignitas home">
-        <img src={logo} alt="" width={80} height={80} className={business ? "h-10 w-10 object-contain" : "h-14 w-14 object-contain"} />
-        <span className={business ? "text-xs text-muted-foreground" : "font-serif text-2xl"}>{business ? t("Connected by Dignitas", "Dignitas کے ساتھ") : "Dignitas"}<span className="block text-[10px] uppercase text-muted-foreground">{business ? category : t("Events & participating businesses", "تقریبات اور شریک کاروبار")}</span></span>
+    <header className="market-header market-wrap flex flex-wrap items-center justify-between gap-2 py-3">
+      <a href={href("/")} className="flex min-w-0 items-center gap-2" aria-label="Dignitas home">
+        <img src={logo} alt="" width={80} height={80} className={business ? "h-10 w-10 object-contain" : "h-11 w-11 object-contain"} />
+        <span className={business ? "text-xs text-muted-foreground" : "font-serif text-2xl"}>{business ? t("Connected by Dignitas", "Dignitas کے ساتھ") : "Dignitas"}<span className="block hidden text-[10px] uppercase text-muted-foreground md:block">{business ? category : t("Events & participating businesses", "تقریبات اور شریک کاروبار")}</span></span>
       </a>
-      <nav aria-label="Main navigation" className="order-3 flex w-full items-center gap-1 border-t border-border pt-2 sm:order-none sm:w-auto sm:border-0 sm:pt-0">
-        <Button asChild variant="ghost" size="sm"><a href={href("/explore")}>{t("Explore", "دریافت")}</a></Button>
-        <Button asChild variant="ghost" size="sm"><a href={href("/assist")}>{t("Get assistance", "مدد حاصل کریں")}</a></Button>
-        <Button asChild variant="outline" size="sm"><a href={href("/plan")}><CalendarDays />{hasPlan ? t("Your event", "آپ کی تقریب") : t("Event plan", "تقریب کا منصوبہ")}</a></Button>
+      <nav aria-label="Main navigation" className="order-3 flex w-full flex-wrap items-center gap-1 border-t border-border pt-2 sm:order-none sm:w-auto sm:border-0 sm:pt-0">
+        <Button asChild variant="ghost" size="sm"><a aria-current={location.pathname === "/explore" ? "page" : undefined} href={href("/explore")}>{t("Explore", "دریافت")}</a></Button>
+        <Button asChild variant="ghost" size="sm"><a aria-current={location.pathname === "/assist" ? "page" : undefined} href={href("/assist")}>{t("Get assistance", "مدد حاصل کریں")}</a></Button>
+        <Button asChild variant="outline" size="sm"><a aria-current={location.pathname === "/plan" ? "page" : undefined} href={href("/plan")}><CalendarDays />{hasPlan ? t("Your event", "آپ کی تقریب") : t("Event plan", "تقریب کا منصوبہ")}</a></Button>
       </nav>
       <div className="flex items-center gap-1"><Button asChild variant="ghost" size="sm"><a href={href(location.pathname, { lang: ur ? undefined : "ur" })} lang={ur ? "en" : "ur"}>{ur ? "English" : "اردو"}</a></Button><ThemeToggle /></div>
     </header>
