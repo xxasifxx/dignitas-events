@@ -54,7 +54,7 @@ export function nextCoreStrip(plan: EventPlan, functionId: string, after?: strin
   return CORE_STRIPS.slice(index + 1).find((category) =>
     !removed.includes(category) &&
     !fn.selections.some((s) => s.categoryId === category) &&
-    !(category === "photography" && plan.shared.some((s) => s.photography && s.covers.includes(functionId)))
+    !fn.selections.some((s) => s.categoryId === category)
   ) ?? null;
 }
 const omissionKey = (category: string) => `hide${category[0].toUpperCase()}${category.slice(1)}`;

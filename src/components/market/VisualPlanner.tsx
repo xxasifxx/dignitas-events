@@ -23,7 +23,7 @@ export function FunctionChoices({ onChoose }: { onChoose: (kind: FunctionKind) =
 export function coreProgress(plan: EventPlan, fnId: string) {
   const fn = plan.functions.find((f) => f.id === fnId);
   const hidden = hiddenServices(plan, fnId);
-  const done = CORE_STRIPS.filter((c) => hidden.includes(c) || (c === "venue" ? fn?.venueId !== "unselected" && !!fn?.venueId : c === "photography" ? plan.shared.some((s) => s.photography && s.covers.includes(fnId)) || fn?.selections.some((s) => s.categoryId === c) : fn?.selections.some((s) => s.categoryId === c))).length;
+  const done = CORE_STRIPS.filter((c) => hidden.includes(c) || (c === "venue" ? fn?.venueId !== "unselected" && !!fn?.venueId : fn?.selections.some((s) => s.categoryId === c))).length;
   return { done, total: CORE_STRIPS.length };
 }
 
