@@ -5,6 +5,7 @@ import { decodePlan, encodePlan } from "./codec";
 // Fixture consistency only. These checks keep the shared set self-consistent;
 // they do not implement contract v2.3 (p2 codec, ctx emission, ph merge).
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = any; // fixture JSON is heterogeneous by design
 const b64 = (s: string) => {
   const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
