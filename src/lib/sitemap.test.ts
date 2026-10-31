@@ -15,6 +15,6 @@ describe("public sitemap release boundaries", () => {
     expect(generateSitemap()).not.toContain("<lastmod>");
   });
   it("keeps the served sitemap in sync with the approved entries", () => {
-    expect(readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8")).toBe(generateSitemap());
+    expect(readFileSync("public/sitemap.xml", "utf8")).toBe(generateSitemap());
   });
 });
