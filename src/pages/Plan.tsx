@@ -244,7 +244,7 @@ function Planner({ data }: { data: PracticeBundle }) {
 }
 
 /** Opens Photography's matching page with this plan; conditions are shown as the price list words them. */
-function PhotographyPanel({ plan, fnId, venueName }: { plan: EventPlan; fnId: string; venueName: (id: string) => string }) {
+export function PhotographyPanel({ plan, fnId, venueName }: { plan: EventPlan; fnId: string; venueName: (id: string) => string }) {
   const slot = plan.shared.find((s) => s.categoryId === "photography")?.photography;
   const conditions = slot ? PHOTOGRAPHY_CONFIG.catalogues[slot.catalogueVersion]?.conditions.filter((c) => slot.conditionIds.includes(c.conditionId)) : undefined;
   const link = outboundUrl(plan, {
