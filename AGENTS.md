@@ -1,5 +1,7 @@
 # Architecture
 
+- Event-day checklist generation uses a request-scoped AI SDK Responses call in a Cloud function, with streaming, explicit cancellation and service-only persistent pause state for credit or access blocks; checklist drafts stay on screen and export separately from canonical plan tokens.
+
 - Keep the launch gate above all routes and lazy-load the homepage so, when the countdown is on, pre-launch visitors cannot navigate to the site or load its page content. Whether the countdown runs is the single COUNTDOWN_ENABLED switch in src/lib/launch.ts, so it can be restored without rewiring routes.
 - Every route family — hub, venues, providers, plan and review — sits behind that same gate; wildcard provider subdomains (*.dignitas-events.com) resolve to this same gated SPA and must never bypass it.
 - The event plan is page content: no plan state may be fetched, decoded or rendered before the gate admits a visitor.

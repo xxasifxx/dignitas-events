@@ -16,6 +16,7 @@ const MarketHome = lazy(() => import("./pages/MarketHome"));
 const Explore = lazy(() => import("./pages/Explore"));
 const MarketPlan = lazy(() => import("./pages/MarketPlan"));
 const MarketAssist = lazy(() => import("./pages/MarketAssist"));
+const EventChecklist = lazy(() => import("./pages/EventChecklist"));
 const HeritageConsultation = lazy(() => import("./pages/consultation/HeritageConsultation"));
 const ProfessionalConsultation = lazy(() => import("./pages/consultation/ProfessionalConsultation"));
 const CreativeConsultation = lazy(() => import("./pages/consultation/CreativeConsultation"));
@@ -40,6 +41,7 @@ const App = () => (
                 <Route path="/" element={host.kind === "provider" ? <ProviderRoute slug={host.slug} /> : <MarketHome />} />
                 <Route path="/explore" element={<Explore />} />
                 <Route path="/assist" element={<MarketAssist />} />
+                <Route path="/checklist" element={<EventChecklist />} />
                 <Route path="/participate" element={<MarketAssist participation />} />
                 <Route path="/consultation/heritage" element={<HeritageConsultation />} />
                 <Route path="/consultation/professional" element={<ProfessionalConsultation />} />
