@@ -78,7 +78,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const choose = (o: Offering) => { const next = placeOffering(plan, fn.id, o).plan; write(next, fn.id); advance(o.categoryId, next); };
   const selectedExtras = fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c));
   const categories = [...CORE_STRIPS, ...new Set([...selectedExtras, ...extras])].filter((c) => !removed.includes(c));
-  return <div className="mt-4 min-w-0" data-function={fn.id}>
+  return <div ref={rootRef} className="mt-4 min-w-0" data-function={fn.id}>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-serif text-2xl">{fn.label}</h2><Button variant="ghost" size="sm" onClick={() => setDetailsOpen(!detailsOpen)} aria-expanded={detailsOpen}><Users className="h-4 w-4" />{fn.guests} {t("guests", "مہمان")}<ChevronDown className="h-3 w-3" /></Button></div>
     {detailsOpen && <div className="mb-4 flex flex-wrap items-end gap-4 border-y border-border py-4"><label className="text-xs text-muted-foreground">{t("Guest count", "مہمانوں کی تعداد")}<Input aria-label={`${fn.kind} guests`} type="number" min={1} max={20000} className="mt-1 w-32" value={fn.guests} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 20000) patchFunction((f) => { f.guests = n; }); }} /></label><p className="max-w-xs text-xs text-muted-foreground">{t("Capacity and per-guest menus use this count.", "گنجائش اور فی مہمان کھانے کی قیمت اسی تعداد سے ہیں۔")}</p></div>}
     <section className={`visual-strip ${!locationOpen && locationImage ? "visual-strip-selected" : ""}`}>
