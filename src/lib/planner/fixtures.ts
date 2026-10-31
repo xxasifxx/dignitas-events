@@ -42,7 +42,6 @@ export const FIXTURE_CATALOGUE: Catalogue = {
     { id: "same-day-edit", providerId: "edit-studio", categoryId: "film", label: "Same-day edit", scope: "per-event", price: { kind: "quotation-required" } },
     { id: "aster-entrance", providerId: "aster", categoryId: "decor", label: "Aster entrance & stage", scope: "per-function", price: { kind: "catalogue", amount: 520_000 } },
   ],
-  ext: {},
 };
 
 export const WORKED_EXAMPLE: EventPlan = {

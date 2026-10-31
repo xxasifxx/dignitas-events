@@ -23,7 +23,7 @@ const selection = z.object({
 const context = z.object({ occasion: id, city: z.string().min(1).max(40) }).strict();
 const KINDS = ["baraat", "walima", "mehndi", "nikah", "corporate", "other"] as const;
 
-const uniqueFunctions = (p: { functions: { id: string }[] }, ctx: z.RefinementCtx) => {
+const uniqueFunctions = (p: { functions?: { id?: string }[] }, ctx: z.RefinementCtx) => {
   const ids = p.functions.map((f) => f.id);
   if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "Duplicate function IDs" });
 };
@@ -104,7 +104,7 @@ export function encodePlan(plan: EventPlan): string {
   return TOKEN_PREFIX + toBase64Url(JSON.stringify(toWirePlan(plan)));
 }
 
-const fromWireFn = (f: z.infer<typeof p2Schema>["functions"][number]): PlanFunction => ({ ...f, kind: kindOf(f.typeCode) });
+const fromWireFn = (f: z.infer<typeof p2Schema>["functions"][number]): PlanFunction => ({ ...f, kind: kindOf(f.typeCode) }) as PlanFunction;
 
 export function decodePlan(token: string | null | undefined): DecodeResult {
   if (!token) return { ok: false, reason: "missing" };
@@ -122,7 +122,7 @@ export function decodePlan(token: string | null | undefined): DecodeResult {
     const parsed = p2Schema.safeParse(raw);
     if (!parsed.success) return { ok: false, reason: "invalid", detail: parsed.error.issues[0]?.message };
     const { v: _v, ...p } = parsed.data;
-    return { ok: true, version: 2, plan: { ...p, functions: p.functions.map(fromWireFn) } };
+    return { ok: true, version: 2, plan: { ...p, functions: p.functions.map(fromWireFn) } as EventPlan };
   }
   const parsed = p1Schema.safeParse(raw);
   if (!parsed.success) return { ok: false, reason: "invalid", detail: parsed.error.issues[0]?.message };
@@ -132,7 +132,7 @@ export function decodePlan(token: string | null | undefined): DecodeResult {
 /** p1 defaults: registry label, typeCode = kind, dateTentative false, no portions, empty ext. The next save writes p2. */
 function upgradeP1(p: z.infer<typeof p1Schema>): DecodeResult {
   const legacyPhoto = p.shared.some((s) => s.photography);
-  const plan: EventPlan = {
+  const plan = {
     context: p.context,
     functions: p.functions.map((f) => ({
       id: f.id, kind: f.kind, typeCode: f.kind, label: defaultLabel(f.kind), date: f.date, dateTentative: false,
@@ -141,7 +141,7 @@ function upgradeP1(p: z.infer<typeof p1Schema>): DecodeResult {
     // The provisional photography shape cannot be priced under v2.3. It is dropped visibly, never silently.
     shared: p.shared.filter((s) => !s.photography).map(({ photography: _ph, ...s }) => s),
     ext: {},
-  };
+  } as EventPlan;
   return { ok: true, version: 1, plan, ...(legacyPhoto ? { droppedLegacyPhotography: true } : {}) };
 }
 

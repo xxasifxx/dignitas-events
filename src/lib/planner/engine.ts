@@ -96,7 +96,7 @@ function photographyLines(plan: EventPlan, sh: SharedLine, cfg: PhotographyConfi
   const cat = cfg.catalogues[slot.catalogueVersion];
   const provenance = { providerId: slot.providerId, catalogueVersion: slot.catalogueVersion, simulated: slot.simulatedSync, source: "photography-contract" as const };
   const verdict = verifySlot(plan, slot, cfg);
-  if (!verdict.ok) {
+  if (verdict.ok === false) {
     return [{ id: sh.id, owner: "shared", categoryId: "photography", label: "Photography", kind: "unresolved", amount: null,
       calculation: `Could not be verified: ${REJECT_TEXT[verdict.reason]}. Reopen photography to confirm it.`, provenance, issues: [] }];
   }

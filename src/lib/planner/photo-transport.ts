@@ -82,10 +82,10 @@ export function processReturn(p: string | null, ph: string, cfg: PhotographyConf
   if (!decoded.ok) return { result: "plan-not-loaded" };
   const plan = decoded.plan;
   const r = decodeReturn(ph);
-  if (!r.ok) return { result: "rejected", reason: r.reason, plan, token: p! };
+  if (r.ok === false) return { result: "rejected", reason: r.reason, plan, token: p! };
   const { v: _v, planRef: _pr, ...sel } = r.ph;
   const verdict = verifySelection(plan, sel, cfg);
-  if (!verdict.ok) return { result: "rejected", reason: verdict.reason, plan, token: p! };
+  if (verdict.ok === false) return { result: "rejected", reason: verdict.reason, plan, token: p! };
   const merged = mergePhotography(plan, r.ph, verdict.reconfirm);
   return { result: "merged", plan: merged, token: encodePlan(merged), reconfirm: verdict.reconfirm, ph: r.ph };
 }

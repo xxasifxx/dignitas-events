@@ -169,7 +169,7 @@ const cfg = { trusted: fx.trustedCatalogueVersions, catalogues: fx.catalogues } 
 const VENUE: Record<string, string> = { shahdin: "Shahdin Hall", residence: "Residence" };
 const opts = (token: string) => ({ token, activeFunction: fx.activeFunction, returnHost: "dignitas-events.com", planRef: "8f3k2", venueName: (v: string) => VENUE[v] });
 const params = (url: string) => new URL(url).searchParams;
-const planOf = (token: string) => { const d = decodePlan(token); if (!d.ok) throw new Error(d.reason); return d.plan; };
+const planOf = (token: string) => { const d = decodePlan(token); if (d.ok === false) throw new Error(d.reason); return d.plan; };
 
 describe("Events p2 codec, transport and return handler (contract v2.3.0 candidate)", () => {
   it("reads and re-emits the source p2 token byte for byte", () => {
