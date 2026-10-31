@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLaunchState, LAUNCH_AT } from "./launch";
+import { COUNTDOWN_ENABLED, getLaunchState, isSiteOpen, LAUNCH_AT } from "./launch";
 
 describe("December 1 launch", () => {
   it("uses midnight December 1, 2026 in Pakistan", () => {
@@ -20,5 +20,10 @@ describe("December 1 launch", () => {
     expect(getLaunchState(LAUNCH_AT + 86400000)).toEqual({
       launched: true, days: 0, hours: 0, minutes: 0, seconds: 0,
     });
+  });
+
+  it("opens every page before the deadline while the countdown is switched off", () => {
+    expect(COUNTDOWN_ENABLED).toBe(false);
+    expect(isSiteOpen(LAUNCH_AT - 30 * 86400000)).toBe(true);
   });
 });

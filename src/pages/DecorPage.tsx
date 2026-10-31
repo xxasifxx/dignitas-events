@@ -40,7 +40,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
     const r = placeOffering(plan, activeFn.id, o);
     write(r.plan, activeFn.id);
     const old = r.replaced && cat.offerings.find((x) => x.id === r.replaced)?.label;
-    setNotice(old ? `${o.label} replaced ${old} in your ${activeFn.kind}.` : `${o.label} added to your ${activeFn.kind}.`);
+    setNotice(old ? `${o.label} replaced ${old} in your ${activeFn.label}.` : `${o.label} added to your ${activeFn.kind}.`);
   };
 
   const sections: Record<string, JSX.Element> = {
@@ -90,7 +90,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
               {plan.functions.map((f) => (
                 <button key={f.id} role="tab" aria-selected={f.id === activeId} onClick={() => setActive(f.id)}
                   className={cn("rounded-full border px-4 py-1.5 text-sm capitalize", f.id === activeId ? "border-foreground bg-foreground text-background" : "border-border")}>
-                  {f.kind}
+                  {f.label}
                 </button>
               ))}
             </div>
@@ -131,7 +131,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
                 )}
                 {activeFn && (
                   <Button className="mt-4 w-full" variant={selected ? "outline" : "default"} disabled={selected || !verdict?.permitted} onClick={() => add(o)}>
-                    {selected ? `In your ${activeFn.kind}` : current ? `Replace ${currentLabel} in ${activeFn.kind}` : `Add to ${activeFn.kind}`}
+                    {selected ? `In your ${activeFn.label}` : current ? `Replace ${currentLabel} in ${activeFn.label}` : `Add to ${activeFn.label}`}
                   </Button>
                 )}
               </article>
