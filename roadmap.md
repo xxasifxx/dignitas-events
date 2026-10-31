@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Complete and verify the existing visual sequence, selected-space imagery, service details and supplementary pill interactions.
+- [x] Complete and verify the existing visual sequence, selected-space imagery, service details and supplementary pill interactions; 34 tests pass, desktop and phone journeys checked. Actual photography selection remains blocked by the partner catalogue below.
 
 - [x] Add AI-powered event-day checklist: secure streamed generation, check-off and export controls, English/Urdu presentation, and real end-to-end verification (27 tailored tasks, check-off, copy and download; phone fits).
 
