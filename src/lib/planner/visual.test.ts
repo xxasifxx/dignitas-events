@@ -1,36 +1,51 @@
 import { describe, it, expect } from "vitest";
-import { blankPlan, citySpaces, hiddenServices, setServiceHidden, nextCoreStrip } from "./visual";
-import { addFunction, setSpace, placeOffering } from "./ops";
+import { blankPlan, citySpaces, hiddenServices, setServiceHidden, nextCoreStrip, withDefaultQuote, offeringCost, CORE_STRIPS, EXTRA_STRIPS } from "./visual";
+import { addFunction, setSpace, placeOffering, offeringsAt, venueHireFor } from "./ops";
 import { DEMO_CATALOGUE, DEMO_WEDDING } from "./demo";
 import { FIXTURE_CATALOGUE } from "./fixtures";
 import { decodePlan, encodePlan } from "./codec";
 import { estimate } from "./engine";
 const cat = { ...DEMO_CATALOGUE, venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues], providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers], offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings], rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules] };
 describe("visual function planning", () => {
-  it("advances venue, décor, catering, photography and sound in order", () => {
+  it("per-function core is only venue, décor and catering; sound is an add-on", () => {
     const plan = blankPlan("Sialkot", "nikah");
     expect(nextCoreStrip(plan, "f-nikah")).toBe("venue");
     expect(nextCoreStrip(plan, "f-nikah", "venue")).toBe("decor");
     expect(nextCoreStrip(plan, "f-nikah", "decor")).toBe("catering");
-    expect(nextCoreStrip(plan, "f-nikah", "catering")).toBe("photography");
-    expect(nextCoreStrip(plan, "f-nikah", "photography")).toBe("sound");
-    expect(nextCoreStrip(plan, "f-nikah", "sound")).toBeNull();
+    expect(nextCoreStrip(plan, "f-nikah", "catering")).toBeNull();
+    expect(CORE_STRIPS).not.toContain("photography");
+    expect(EXTRA_STRIPS).toContain("sound");
   });
   it("adding a supplementary service does not reopen the essential sequence", () => {
     expect(nextCoreStrip(DEMO_WEDDING, "f-nikah", "children")).toBeNull();
   });
-  it("skips a removed sound step during progression", () => {
-    const plan = setServiceHidden(blankPlan("Sialkot", "nikah"), "f-nikah", "sound", true);
-    expect(nextCoreStrip(plan, "f-nikah", "photography")).toBeNull();
+  it("skips a removed décor step during progression", () => {
+    const plan = setServiceHidden(blankPlan("Sialkot", "nikah"), "f-nikah", "decor", true);
+    expect(nextCoreStrip(plan, "f-nikah", "venue")).toBe("catering");
   });
   it("removed essential strips stay removed in share links for only their function", () => {
-    const next = setServiceHidden(DEMO_WEDDING, "f-baraat", "sound", true);
+    const next = setServiceHidden(DEMO_WEDDING, "f-baraat", "decor", true);
     const restored = decodePlan(encodePlan(next));
     expect(restored.ok).toBe(true);
     if (!restored.ok) throw new Error("Expected valid plan");
-    expect(hiddenServices(restored.plan, "f-baraat")).toEqual(["sound"]);
+    expect(hiddenServices(restored.plan, "f-baraat")).toEqual(["decor"]);
     expect(hiddenServices(restored.plan, "f-nikah")).toEqual([]);
-    expect(hiddenServices(setServiceHidden(next, "f-baraat", "sound", false), "f-baraat")).toEqual([]);
+    expect(hiddenServices(setServiceHidden(next, "f-baraat", "decor", false), "f-baraat")).toEqual([]);
+  });
+  it("default quote preselects the lowest-cost fitting space, décor and catering", () => {
+    const plan = withDefaultQuote(blankPlan("Sialkot", "nikah"), cat, "f-nikah");
+    const fn = plan.functions[0];
+    const hires = citySpaces(cat, "Sialkot", fn.guests).map((x) => offeringCost(venueHireFor(cat, x.venue.id, x.space.id), fn.guests));
+    const pick = (c: string) => cat.offerings.find((o) => o.id === fn.selections.find((s) => s.categoryId === c)?.offeringId);
+    expect(offeringCost(pick("venue"), fn.guests)).toBe(Math.min(...hires));
+    for (const c of ["decor", "catering"]) {
+      const costs = offeringsAt(cat, fn.venueId, fn.spaceId, c).map((o) => offeringCost(o, fn.guests));
+      if (costs.length) expect(offeringCost(pick(c), fn.guests)).toBe(Math.min(...costs));
+    }
+  });
+  it("default quote keeps a removed service removed", () => {
+    const hidden = setServiceHidden(blankPlan("Sialkot", "nikah"), "f-nikah", "decor", true);
+    expect(withDefaultQuote(hidden, cat, "f-nikah").functions[0].selections.some((s) => s.categoryId === "decor")).toBe(false);
   });
   it("starts city-first without a date, venue or automatic services", () => {
     const plan = blankPlan("Sialkot", "mehndi");
