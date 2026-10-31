@@ -19,14 +19,32 @@ export function FunctionChoices({ onChoose }: { onChoose: (kind: FunctionKind) =
   return <div className="flex flex-wrap gap-2">{OCCASIONS.map(([kind, en, ur]) => <Button key={kind} variant="outline" size="sm" onClick={() => onChoose(kind)}>{t(en, ur)}<Plus className="h-3 w-3" /></Button>)}</div>;
 }
 
+/** Core steps settled for a function: chosen, shared-covered or deliberately removed. */
+export function coreProgress(plan: EventPlan, fnId: string) {
+  const fn = plan.functions.find((f) => f.id === fnId);
+  const hidden = hiddenServices(plan, fnId);
+  const done = CORE_STRIPS.filter((c) => hidden.includes(c) || (c === "venue" ? fn?.venueId !== "unselected" && !!fn?.venueId : c === "photography" ? plan.shared.some((s) => s.photography && s.covers.includes(fnId)) || fn?.selections.some((s) => s.categoryId === c) : fn?.selections.some((s) => s.categoryId === c))).length;
+  return { done, total: CORE_STRIPS.length };
+}
+
 export function VisualPlanner({ data, plan, activeId, write, setActive }: { data: PracticeBundle; plan: EventPlan; activeId: string; write: (p: EventPlan, f?: string) => void; setActive: (f: string) => void }) {
   const { t } = useMarketLanguage();
   const [adding, setAdding] = useState(false);
-  return <><div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Functions">{plan.functions.map((f, i) => {
+  const barRef = useRef<HTMLDivElement>(null);
+  const switchTo = (id: string) => {
+    setAdding(false); setActive(id);
+    // Land on the new function's heading just below the sticky bar, not the page top.
+    requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>(`[data-function="${id}"]`); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+  };
+  const index = plan.functions.findIndex((f) => f.id === activeId);
+  const nextFn = plan.functions[index + 1];
+  return <><div ref={barRef} className="planner-daybar" role="tablist" aria-label="Functions">{plan.functions.map((f, i) => {
     const p = data.pages.find((p) => p.kind === "venue" && p.venueId === f.venueId);
     const v = data.catalogue.venues.find((v) => v.id === f.venueId);
-    return <Button key={f.id} role="tab" aria-selected={f.id === activeId} variant="outline" className={`h-auto min-w-[142px] max-w-[240px] shrink-0 justify-start gap-3 rounded-sm p-2 ${f.id === activeId ? "border-primary bg-secondary" : ""}`} onClick={() => { setAdding(false); setActive(f.id); }}>{p ? <CatalogueImage src={p.kind === "venue" ? p.spaces[f.spaceId ?? ""]?.img ?? p.hero : p.hero} sizes="48px" width={64} height={64} loading="lazy" alt="" className="h-12 w-12 shrink-0 object-cover" /> : <span className="flex h-12 w-10 shrink-0 items-center justify-center bg-muted font-serif text-xl">{String(i + 1).padStart(2, "0")}</span>}<span className="min-w-0 text-start"><span className="block text-sm font-medium">{f.label}</span><span className="block text-[11px] text-muted-foreground">{v?.city ?? t("Location open", "مقام منتخب کریں")}</span></span></Button>;
-  })}<Button variant="outline" aria-label="Add function" className="h-auto min-h-16 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>{adding && <div className="border-y border-border py-4"><FunctionChoices onChoose={(kind) => { const out = addFunction(plan, data.catalogue, kind); write(out.plan, out.functionId); setAdding(false); }} /></div>}<FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} /></>;
+    const prog = coreProgress(plan, f.id);
+    return <Button key={f.id} role="tab" aria-selected={f.id === activeId} variant="outline" className={`h-auto min-w-[150px] max-w-[240px] shrink-0 justify-start gap-3 rounded-sm p-2 ${f.id === activeId ? "border-primary bg-secondary" : ""}`} onClick={() => switchTo(f.id)}>{p ? <CatalogueImage src={p.kind === "venue" ? p.spaces[f.spaceId ?? ""]?.img ?? p.hero : p.hero} sizes="40px" width={64} height={64} loading="lazy" alt="" className="h-10 w-10 shrink-0 object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-muted font-serif text-lg">{String(i + 1).padStart(2, "0")}</span>}<span className="min-w-0 text-start"><span className="block text-sm font-medium">{f.label}</span><span className="block text-[11px] text-muted-foreground">{v?.city ?? t("Location open", "مقام منتخب کریں")} · {prog.done}/{prog.total}</span><span className="planner-progress" aria-hidden><span style={{ width: `${(prog.done / prog.total) * 100}%` }} /></span></span></Button>;
+  })}<Button variant="outline" aria-label="Add function" className="h-auto min-h-14 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>{adding && <div className="border-y border-border py-4"><FunctionChoices onChoose={(kind) => { const out = addFunction(plan, data.catalogue, kind); write(out.plan, out.functionId); switchTo(out.functionId); }} /></div>}<FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} />
+  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-border bg-card p-4"><p className="text-sm text-muted-foreground">{nextFn ? t(`Next: ${nextFn.label}`, `اگلی تقریب: ${nextFn.label}`) : t("All functions are on the board.", "تمام تقریبات شامل ہیں۔")}</p>{nextFn ? <Button variant="editorial" onClick={() => switchTo(nextFn.id)}>{t(`Continue to ${nextFn.label}`, `${nextFn.label} پر جائیں`)}<ChevronRight /></Button> : <Button variant="outline" onClick={() => { setAdding(true); barRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }}><Plus />{t("Add another function", "ایک اور تقریب")}</Button>}</div></>;
 }
 
 function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle; plan: EventPlan; activeId: string; write: (p: EventPlan, f?: string) => void }) {
