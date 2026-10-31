@@ -53,7 +53,7 @@ export function chooseReviewPhotography(plan: EventPlan, studioId: string, packa
       { lineId: "review-delivery", kind: "included", refId: `${pkg.id}-delivery`, fnInstanceIds: unique, status: "included" },
     ], requirements: [], conditionIds: ["review-only"], ext: {}, simulatedSync: true });
   const verdict = verifySelection(plan, ph, REVIEW_PHOTOGRAPHY_CONFIG);
-  if (!verdict.ok) throw new Error(verdict.reason);
+  if (verdict.ok === false) throw new Error(verdict.reason);
   return mergePhotography(plan, ph);
 }
 
