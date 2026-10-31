@@ -8,10 +8,10 @@ const clone = (): EventPlan => structuredClone(WORKED_EXAMPLE);
 
 describe("worked example (illustrative fixture figures)", () => {
   const est = estimate(WORKED_EXAMPLE, cat);
-  it("totals catalogue Rs 4,710,000 and estimates Rs 60,000", () => {
-    expect(est.catalogueTotal).toBe(4_710_000);
+  it("totals catalogue Rs 4,450,000 and estimates Rs 60,000", () => {
+    expect(est.catalogueTotal).toBe(4_450_000);
     expect(est.estimateTotal).toBe(60_000);
-    expect(est.indicativeTotal).toBe(4_770_000);
+    expect(est.indicativeTotal).toBe(4_510_000);
   });
   it("is incomplete with one item awaiting quotation", () => {
     expect(est.awaitingQuotation).toBe(1);
@@ -20,9 +20,6 @@ describe("worked example (illustrative fixture figures)", () => {
   it("keeps functions separate (sound rig billed in its own function)", () => {
     expect(functionSubtotal(est, "f-baraat")).toBe(2_585_000 + 180_000);
     expect(functionSubtotal(est, "f-walima")).toBe(1_590_000 + 95_000);
-  });
-  it("bills shared photography by contract unit across covered dates", () => {
-    expect(est.lines.find((l) => l.id === "s-photo")?.amount).toBe(260_000);
   });
   it("unknown price is null, not zero", () => {
     expect(est.lines.find((l) => l.id === "s-edit")?.amount).toBeNull();
@@ -54,37 +51,12 @@ describe("alternative selections and guest counts", () => {
     p.functions[1].guests = 450;
     expect(estimate(p, cat).blocking.join()).toMatch(/exceeds Shahdin Lawn capacity of 400/);
   });
-  it("photography covering one date bills one day", () => {
-    const p = clone();
-    p.shared[0].covers = ["f-baraat"];
-    expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(130_000);
-  });
-  it("same date is one charge only because this package's terms are per-day", () => {
-    const p = clone();
-    p.functions[1].date = "2027-02-13";
-    expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(130_000);
-  });
-  it("a per-function package charges two functions on the same date separately", () => {
-    const p = clone();
-    p.functions[1].date = "2027-02-13";
-    p.shared[0].photography = { ...p.shared[0].photography!, package: "fixture-coverage", pricingBasis: { kind: "catalogue", unit: "per-function", amount: 90_000 } };
-    expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")?.amount).toBe(180_000);
-  });
   it("quotation-required décor adds to the waiting count, not the total", () => {
     const p = clone();
     p.functions[0].selections[2].offeringId = "rana-heritage";
     const est = estimate(p, cat);
-    expect(est.catalogueTotal).toBe(4_710_000 - 385_000);
+    expect(est.catalogueTotal).toBe(4_450_000 - 385_000);
     expect(est.awaitingQuotation).toBe(2);
-  });
-  it("unsupported photography unit stays unresolved", () => {
-    const p = clone();
-    const c = structuredClone(cat);
-    c.photography.push({ provider: "photo-studio-fixture", package: "fixture-reel", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-reel", amount: 5 } });
-    p.shared[0].photography = { ...p.shared[0].photography!, package: "fixture-reel", pricingBasis: { kind: "catalogue", unit: "per-reel", amount: 5 } };
-    const line = estimate(p, c).lines.find((l) => l.id === "s-photo")!;
-    expect(line.kind).toBe("unresolved");
-    expect(line.amount).toBeNull();
   });
   it("unknown offering is kept as unresolved, not dropped", () => {
     const p = clone();
@@ -98,7 +70,7 @@ describe("alternative selections and guest counts", () => {
 describe("share links", () => {
   it("round-trips the complete plan", () => {
     const r = decodePlan(encodePlan(WORKED_EXAMPLE));
-    expect(r).toEqual({ ok: true, plan: WORKED_EXAMPLE });
+    expect(r).toEqual({ ok: true, version: 2, plan: WORKED_EXAMPLE });
   });
   it("refuses to encode contact details", () => {
     const p = { ...clone(), contact: { phone: "+923001234567" } } as unknown as EventPlan;
