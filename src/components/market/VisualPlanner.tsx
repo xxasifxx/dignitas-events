@@ -109,7 +109,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const fnTotal = est.lines.filter((l) => l.id.startsWith(`${fn.id}:`)).reduce((sum, l) => sum + (l.amount ?? 0), 0);
   const fnQuoted = est.lines.some((l) => l.id.startsWith(`${fn.id}:`) && l.amount == null);
   const available = (c: string) => !extras.includes(c) && !fn.selections.some((s) => s.categoryId === c);
-  const addExtra = (c: string) => { if (CORE_STRIPS.some((core) => core === c)) { write(withDefaultQuote(setServiceHidden(plan, fn.id, c, false), cat, fn.id), fn.id); snapTo.current = c; } else { setExtras([...extras, c]); open(c); } };
+  const addExtra = (c: string) => { if (CORE_STRIPS.some((core) => core === c)) { write(withDefaultQuote(setServiceHidden(plan, fn.id, c, false), cat, fn.id), fn.id); snapTo.current = c; } else { if (removed.includes(c)) write(setServiceHidden(plan, fn.id, c, false), fn.id); setExtras([...extras, c]); open(c); } };
   const restorable = removed.filter((c) => CORE_STRIPS.some((core) => core === c));
   return <div ref={rootRef} className="mt-4 min-w-0" data-function={fn.id}>
     <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h2 className="font-serif text-3xl">{fn.label}</h2><p className="mt-1 text-sm text-muted-foreground">{city} · {fn.guests} {t("guests", "مہمان")}</p></div><div className="text-end"><p className="text-[10px] uppercase text-muted-foreground">{t("This function", "یہ تقریب")}</p><p className="font-medium tabular-nums">{money(fnTotal)}{fnQuoted && <span className="text-xs font-normal text-muted-foreground"> + {t("quotes", "قیمتیں")}</span>}</p></div></div>
