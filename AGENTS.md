@@ -26,4 +26,4 @@
 - Review inventory and photography load only through the release-gated practice bundle. Its explicit photography config verifies simulated shared slots through the existing contract and estimate engine, keeps choices shareable, and never populates production PHOTOGRAPHY_CONFIG or enables partner returns; generated examples remain labelled fictional.
 
 - Shared button variants wrap labels and use minimum heights; marketplace grids and long enquiry text must shrink and wrap at their source rather than hiding page overflow, so encoded plan links cannot push actions offscreen.
-- Catalogue photos use CatalogueImage and vite-imagetools-generated responsive WebP sources; data-saving/slow connections get only a small variant, preserving lazy loading and eager first-photo priority without double downloads.
+- Catalogue photos use CatalogueImage and pre-generated responsive WebP files from scripts/generate-catalogue-images.mjs so preview and deployment match; slow/data-saving connections get one small variant with lazy loading and eager first-photo priority.
