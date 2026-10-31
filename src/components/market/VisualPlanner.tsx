@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronRight, MapPin, Pencil, Plus, Search, Trash2, CalendarDays, Users, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,13 +43,29 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [pending, setPending] = useState<EventPlan | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const snapTo = useRef<string | null>(null);
+  useEffect(() => {
+    const id = snapTo.current;
+    if (!id) return;
+    snapTo.current = null;
+    const frame = requestAnimationFrame(() => {
+      const el = rootRef.current?.querySelector<HTMLElement>(`[data-strip="${id}"]`);
+      if (!el) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const rect = el.getBoundingClientRect();
+      // Open strips align to the top; collapsed final strips only nudge into view.
+      if (expanded === id || rect.top < 0 || rect.bottom > window.innerHeight) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: expanded === id ? "start" : "nearest" });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
   const cat = data.catalogue;
   const cities = Array.from(new Set(cat.venues.map((v) => v.city)));
   const label = (category: string) => t(...(SERVICE_LABELS[category] ?? [category, category]));
   const est = estimate(plan, cat);
   const patchFunction = (change: (f: EventPlan["functions"][number]) => void) => { const next = structuredClone(plan); const f = next.functions.find((f) => f.id === fn.id); if (f) { change(f); write(next, fn.id); } };
-  const open = (category: string) => { setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
-  const advance = (category: string, nextPlan = plan) => { setExpanded(nextCoreStrip(nextPlan, fn.id, category)); setQuery(""); setShowAll(false); };
+  const open = (category: string) => { snapTo.current = category; setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
+  const advance = (category: string, nextPlan = plan) => { const next = nextCoreStrip(nextPlan, fn.id, category); snapTo.current = next ?? category; setExpanded(next); setQuery(""); setShowAll(false); };
   const remove = (category: string) => { const source = category === "photography" && plan.shared.some((s) => s.photography?.simulatedSync && s.covers.includes(fn.id)) ? data.photography.removeCoverage(plan, fn.id) : plan; const next = setServiceHidden(source, fn.id, category, true); const f = next.functions.find((f) => f.id === fn.id); if (f) f.selections = f.selections.filter((s) => s.categoryId !== category); write(next, fn.id); setExtras(extras.filter((c) => c !== category)); advance(category, next); };
   const imageFor = (offer: Offering) => data.stories[offer.id]?.image ?? data.pages.find((p) => p.providerId === offer.providerId)?.hero;
   const venueImage = data.pages.find((p) => p.kind === "venue" && p.venueId === fn.venueId);
