@@ -71,9 +71,9 @@ describe("hosts", () => {
 });
 
 describe("release readiness", () => {
-  it("public hosts get no practice listings, even after launch", () => {
+  it("public hosts get no practice listings when the temporary demo is disabled", () => {
     for (const hostname of ["dignitas-events.com", "www.dignitas-events.com", "shahdin.dignitas-events.com", "dignitas-events.lovable.app"]) {
-      expect(catalogueSource({ dev: false, reviewBuild: false, hostname })).toBe("none");
+      expect(catalogueSource({ dev: false, reviewBuild: false, hostname }, false)).toBe("none");
     }
   });
   it("review preview and review builds get practice listings", () => {
