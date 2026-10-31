@@ -126,7 +126,7 @@ export function estimate(plan: EventPlan, cat: Catalogue, photo: PhotographyConf
   for (const fn of plan.functions) {
     const venue = cat.venues.find((v) => v.id === fn.venueId);
     const space = venue?.spaces.find((s) => s.id === fn.spaceId);
-    if (!venue) blocking.push(`${fn.label}: venue "${fn.venueId}" not found`);
+    if (!venue) blocking.push(fn.venueId === "unselected" ? `${fn.label}: choose a venue` : `${fn.label}: venue "${fn.venueId}" not found`);
     if (space && fn.guests > space.capacity) blocking.push(`${fn.label}: ${fn.guests} guests exceeds ${space.name} capacity of ${space.capacity}`);
 
     fn.selections.forEach((sel, i) => {

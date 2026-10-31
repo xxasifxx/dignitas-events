@@ -65,7 +65,7 @@ export function setSpace(plan: EventPlan, cat: Catalogue, functionId: string, ve
   if (!fn) return next;
   fn.venueId = venueId;
   fn.spaceId = spaceId;
-  fn.selections = fn.selections.map((sel) => {
+  fn.selections = fn.selections.filter((sel) => sel.categoryId !== "venue").map((sel) => {
     const current = cat.offerings.find((o) => o.id === sel.offeringId);
     if (!current?.spaceIds || current.spaceIds.includes(spaceId)) return sel;
     const swap = cat.offerings.find((o) => o.providerId === current.providerId && o.categoryId === current.categoryId && o.spaceIds?.includes(spaceId));
@@ -87,9 +87,7 @@ export function planAtSpace(plan: EventPlan | null, activeId: string | null, cat
 
 export function addFunction(plan: EventPlan, cat: Catalogue, kind: FunctionKind): { plan: EventPlan; functionId: string } {
   const last = plan.functions[plan.functions.length - 1];
-  const venue = cat.venues.find((v) => v.id === last.venueId);
-  const spaceId = last.spaceId ?? venue?.spaces[0]?.id ?? "";
-  const fn = newFunction(cat, plan, last.venueId, spaceId, { occasion: plan.context.occasion, kind, guests: last.guests });
+  const fn: PlanFunction = { id: uniqueId(plan, kind), kind, typeCode: kind, label: defaultLabel(kind), dateTentative: false, venueId: "unselected", guests: last?.guests ?? 150, portions: [], selections: [] };
   return { plan: { ...structuredClone(plan), functions: [...structuredClone(plan.functions), fn] }, functionId: fn.id };
 }
 
