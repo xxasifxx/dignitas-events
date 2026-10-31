@@ -40,7 +40,8 @@ Deno.serve(async (request) => {
     if (status === 402 || status === 403) await db.from("ai_checklist_state").upsert({ id: "event-checklist", status, message });
   };
   try {
-    const first = await iterator.next();
+    let first = await iterator.next();
+    while (!first.done && !["text-delta", "reasoning-delta", "error"].includes(first.value.type)) first = await iterator.next();
     if (!first.done && first.value.type === "error") {
       const failure = errorInfo(first.value.error);
       await pause(failure.status, failure.message);
@@ -77,7 +78,10 @@ Deno.serve(async (request) => {
       },
       cancel() { void iterator.return?.(); },
     });
-    return new Response(stream, { headers: getLovableAiGatewayResponseHeaders(undefined, { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-store" }) });
+    const headers = getLovableAiGatewayResponseHeaders(undefined, { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-store" });
+    const runId = call.gateway.getRunId();
+    if (runId) headers.set("X-Lovable-AIG-Run-ID", runId);
+    return new Response(stream, { headers: getLovableAiGatewayResponseHeaders(undefined, headers) });
   } catch (error) {
     if (request.signal.aborted) return json("Generation stopped.", 499);
     const failure = errorInfo(error);

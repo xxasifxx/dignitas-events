@@ -1,6 +1,6 @@
 # Current tasks
 
-- [ ] Add AI-powered event-day checklist: secure streamed generation, check-off and export controls, English/Urdu, and real end-to-end verification.
+- [x] Add AI-powered event-day checklist: secure streamed generation, check-off and export controls, English/Urdu presentation, and real end-to-end verification (27 tailored tasks, check-off, copy and download; phone fits).
 
 - [x] Audit and improve website visual usability and responsive layouts, including long WhatsApp plan links; align accents with logo gold. Verified 18 page states at four viewport sizes; enquiry copy and WhatsApp handoff checked.
 
