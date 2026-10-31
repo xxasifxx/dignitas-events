@@ -1,5 +1,5 @@
 import type { Catalogue, EventPlan, FunctionKind, Offering } from "./types";
-import { offeringsAt, placeOffering, setSpace, venueHireFor } from "./ops";
+import { addFunction, offeringsAt, placeOffering, setSpace, venueHireFor } from "./ops";
 import { defaultLabel } from "./photography";
 
 /** An undecided venue is a valid draft, not an inherited booking. */
@@ -77,3 +77,35 @@ export const SERVICE_LABELS: Record<string, [string, string]> = {
   valet: ["Valet parking", "ویلٹ پارکنگ"], guestcare: ["Ushers & guest care", "مہمانوں کی رہنمائی"], security: ["Security", "سیکیورٹی"], power: ["Backup power", "متبادل بجلی"], weather: ["Weather cover", "موسم کا انتظام"], desserts: ["Dessert stations", "میٹھے کے اسٹال"], kidsactivities: ["Kids’ activities", "بچوں کی سرگرمیاں"], effects: ["Special effects", "خصوصی اثرات"], coordination: ["Event coordination", "تقریب کی نگرانی"], bridal: ["Bridal room & care", "دلہن کا کمرہ"], stage: ["Screen & projection", "اسکرین اور پروجیکشن"],
 };
 export const EXTRA_STRIPS = ["sound", "dholki", "children", "music", "lighting", "transport", "valet", "guestcare", "security", "power", "weather", "desserts", "kidsactivities", "effects", "coordination", "bridal", "stage"];
+
+/** Add-ons grouped the way families think about them. Every EXTRA_STRIPS entry appears exactly once. */
+export const EXTRA_GROUPS: { id: string; label: [string, string]; items: string[] }[] = [
+  { id: "entertainment", label: ["Music & entertainment", "موسیقی اور تفریح"], items: ["sound", "dholki", "music", "effects"] },
+  { id: "production", label: ["Production & staging", "اسٹیج اور تیاری"], items: ["lighting", "stage", "power", "weather"] },
+  { id: "logistics", label: ["Guests & logistics", "مہمان اور انتظامات"], items: ["transport", "valet", "guestcare", "security", "coordination"] },
+  { id: "hospitality", label: ["Family & hospitality", "خاندان اور مہمان نوازی"], items: ["desserts", "bridal", "children", "kidsactivities"] },
+];
+
+/** Quick name suggestions; any free-text name is also accepted. */
+export const FUNCTION_SUGGESTIONS: [string, string][] = [["Mehndi", "مہندی"], ["Mayun", "مایوں"], ["Dholki", "ڈھولکی"], ["Nikah", "نکاح"], ["Baraat", "بارات"], ["Walima", "ولیمہ"], ["Sangeet", "سنگیت"], ["Qawwali night", "قوالی"], ["Reception", "استقبالیہ"], ["Dinner", "عشائیہ"]];
+
+/** A free-text name maps to a known kind when it names one; otherwise "other". */
+export function kindForName(name: string): FunctionKind {
+  const n = name.toLowerCase();
+  for (const k of ["mehndi", "nikah", "baraat", "walima"] as const) if (n.includes(k)) return k;
+  if (/corporate|conference|office|launch/.test(n)) return "corporate";
+  return "other";
+}
+
+export type NewFunction = { name: string; city: string; guests: number };
+
+/** Add a named function in its own city with its own guest count, filled with the default quote. */
+export function addNamedFunction(plan: EventPlan | null, cat: Catalogue, input: NewFunction): { plan: EventPlan; functionId: string } {
+  const name = input.name.trim().slice(0, 80);
+  const kind = kindForName(name);
+  const out = plan ? addFunction(plan, cat, kind) : (() => { const p = blankPlan(input.city, kind); return { plan: p, functionId: p.functions[0].id }; })();
+  const f = out.plan.functions.find((x) => x.id === out.functionId)!;
+  f.label = name || f.label;
+  f.guests = input.guests;
+  return { plan: withDefaultQuote(out.plan, cat, out.functionId, input.city), functionId: out.functionId };
+}
