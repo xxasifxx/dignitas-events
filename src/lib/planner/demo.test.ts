@@ -70,4 +70,8 @@ describe("contextual navigation", () => {
     expect(journeyHref("/plan", "?p=p2.x&f=f-nikah", {}, "darbar.dignitas-events.com")).toBe("https://dignitas-events.com/plan?p=p2.x&f=f-nikah");
     expect(journeyHref("/decor/aster", "?p=p2.x&f=f-nikah", {}, "www.dignitas-events.com")).toBe("https://aster.dignitas-events.com/?p=p2.x&f=f-nikah");
   });
+  it("does not propagate arbitrary text as a pending offering identifier", () => {
+    expect(journeyHref("/explore", "?interest=hello%40example.com")).toBe("/explore");
+    expect(journeyHref("/explore", "", { interest: "a".repeat(65) })).toBe("/explore");
+  });
 });

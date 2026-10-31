@@ -8,7 +8,7 @@
 - Marketplace surfaces share MarketShell for contextual navigation and English/Urdu continuity; provider identity leads on provider homes, while legacy surfaces retain SiteShell.
 - Planner pricing and plan links live in src/lib/planner as pure, tested functions; the share link (?p=) is the only place plan state is stored, and its strict schema keeps contact details out.
 - Release readiness, not the countdown, decides what listings are public: src/lib/release.ts allows practice data only in dev, review builds (VITE_REVIEW_BUILD=1) or the review preview, and practice data loads on demand so public hosts never download it.
-- Provider subdomains resolve through src/lib/planner/hosts.ts; every cross-surface link is built with surfaceHref so ?p= (plan) and ?f= (active function) travel with it.
+- Provider subdomains resolve through src/lib/planner/hosts.ts; cross-surface links use surfaceHref or the bounded marketplace journeyHref wrapper so plan and active function travel across provider origins.
 - Provider pages render from per-business manifests (src/lib/planner/pages.ts): templates supply sections, each business chooses which appear and their order.
 - Photography integration follows docs/integration/photography-events-contract.md and its single generated fixture file, which Events tests run unmodified; trusted catalogues come only from PHOTOGRAPHY_CONFIG by version (never a payload URL), fixtures stay out of it, and stored photography slots are re-verified on every estimate.
 - Plan tokens are written as p2 and p1 stays readable; schema shape order is the token key order, so changes must keep the fixture tokens byte-identical.
