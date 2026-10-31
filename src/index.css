@@ -11,45 +11,45 @@
 
 @layer base {
   :root {
-    /* Core palette - Cream & Charcoal */
-    --background: 60 8% 98%;
-    --foreground: 160 15% 14%;
-    --editorial: 156 23% 21%;
-    --editorial-foreground: 60 15% 97%;
-    --image-scrim: 160 18% 8%;
-    --image-ink: 60 10% 98%;
+    /* Brand gold, neutral porcelain and charcoal */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 14%;
+    --editorial: 0 0% 16%;
+    --editorial-foreground: 0 0% 98%;
+    --image-scrim: 0 0% 8%;
+    --image-ink: 0 0% 98%;
 
     /* Cards with warm undertones */
-    --card: 40 25% 99%;
-    --card-foreground: 30 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 14%;
 
     /* Popovers */
-    --popover: 40 25% 99%;
-    --popover-foreground: 30 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 14%;
 
     /* Primary - Rich Gold */
-    --primary: 156 23% 25%;
-    --primary-foreground: 40 30% 98%;
+    --primary: 38 65% 30%;
+    --primary-foreground: 0 0% 100%;
 
     /* Secondary - Warm Stone */
-    --secondary: 35 15% 90%;
-    --secondary-foreground: 30 10% 20%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 20%;
 
     /* Muted - Soft Taupe */
-    --muted: 35 12% 92%;
-    --muted-foreground: 150 5% 38%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
 
     /* Accent - Burnished Bronze */
-    --accent: 32 45% 55%;
-    --accent-foreground: 40 30% 98%;
+    --accent: 38 30% 92%;
+    --accent-foreground: 0 0% 16%;
 
     /* Destructive */
     --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders & Inputs - Warm grays */
-    --border: 35 15% 88%;
-    --input: 35 15% 88%;
+    --border: 0 0% 86%;
+    --input: 0 0% 80%;
     --ring: 38 70% 45%;
 
     --radius: 0.5rem;
@@ -92,34 +92,34 @@
   }
 
   .dark {
-    --editorial: 156 23% 25%;
-    --editorial-foreground: 60 15% 97%;
-    --background: 30 15% 8%;
-    --foreground: 40 20% 92%;
+    --editorial: 38 55% 62%;
+    --editorial-foreground: 0 0% 9%;
+    --background: 0 0% 9%;
+    --foreground: 0 0% 94%;
 
-    --card: 30 12% 12%;
-    --card-foreground: 40 20% 92%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 94%;
 
-    --popover: 30 12% 12%;
-    --popover-foreground: 40 20% 92%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 94%;
 
-    --primary: 145 25% 65%;
-    --primary-foreground: 30 15% 8%;
+    --primary: 38 55% 62%;
+    --primary-foreground: 0 0% 9%;
 
-    --secondary: 30 10% 18%;
-    --secondary-foreground: 40 20% 90%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 94%;
 
-    --muted: 30 10% 18%;
-    --muted-foreground: 35 10% 55%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 68%;
 
-    --accent: 35 50% 50%;
-    --accent-foreground: 40 30% 98%;
+    --accent: 38 20% 22%;
+    --accent-foreground: 0 0% 16%;
 
     --destructive: 0 60% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 10% 20%;
-    --input: 30 10% 20%;
+    --border: 0 0% 26%;
+    --input: 0 0% 36%;
     --ring: 38 65% 55%;
 
     --sidebar-background: 30 15% 6%;
@@ -183,7 +183,17 @@
   .visual-choice:hover { border-color: hsl(var(--primary)); background: hsl(var(--secondary)); }
   .visual-choice-check { position: absolute; top: 8px; right: 8px; padding: 5px; border-radius: 50%; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
   @media (max-width: 640px) { .visual-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .market-wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .market-wrap { @apply mx-auto w-full min-w-0 max-w-6xl px-5 md:px-8; }
+  .market main, .market section, .market aside, .market article, .market fieldset { min-width: 0; }
+  .market h1, .market h2, .market h3, .market p, .market a, .market dd, .market li { overflow-wrap: anywhere; }
+  .market fieldset { border: 0; }
+  .market legend { max-width: 100%; }
+  .market .enquiry-brief { overflow-wrap: anywhere; word-break: normal; scrollbar-gutter: stable; }
+  .market button, .market a:focus-visible, summary:focus-visible { outline-offset: 4px; }
+  .market summary { min-height: 44px; }
+  .market-discovery-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 16px; }
+  @media (min-width: 640px) { .market-discovery-filters { display: flex; flex-wrap: wrap; } }
+  @media (max-width: 639px) { .market-discovery-filters > button { grid-column: 1 / -1; } }
   .market-hero { height: min(560px, 62svh); min-height: 380px; }
   .market-eyebrow { @apply text-xs font-medium uppercase text-muted-foreground; }
   .market-select { @apply block h-11 w-full rounded-sm border border-input bg-background px-3 text-sm normal-case text-foreground; }
@@ -191,6 +201,7 @@
   .market[lang="ur"] { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
   .market[lang="ur"] h1, .market[lang="ur"] h2, .market[lang="ur"] h3 { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
   .market button { white-space: normal; }
+  .market-header a { overflow-wrap: normal; }
   @media (max-width: 640px) { .market-hero { height: 420px; min-height: 0; } }
   @media (max-width: 640px) and (max-height: 700px) {
     .market-hero { height: 330px; }
