@@ -22,14 +22,10 @@ describe("December 1 launch", () => {
     });
   });
 
-  it("bypasses the countdown only in development or review", () => {
+  it("opens every host while the countdown switch is off", () => {
     expect(COUNTDOWN_ENABLED).toBe(false);
-    expect(isSiteOpen(LAUNCH_AT - 1000, { dev: true, reviewBuild: false, hostname: "localhost" })).toBe(true);
-    expect(isSiteOpen(LAUNCH_AT - 1000, { dev: false, reviewBuild: true, hostname: "dignitas-events.com" })).toBe(true);
-  });
-  it("preserves launch controls on every public host", () => {
-    for (const hostname of ["dignitas-events.com", "www.dignitas-events.com", "darbar.dignitas-events.com", "aster.dignitas-events.com", "dignitas-events.lovable.app"]) {
-      expect(isSiteOpen(LAUNCH_AT - 1000, { dev: false, reviewBuild: false, hostname })).toBe(false);
+    for (const hostname of ["localhost", "dignitas-events.com", "www.dignitas-events.com", "darbar.dignitas-events.com", "aster.dignitas-events.com", "dignitas-events.lovable.app"]) {
+      expect(isSiteOpen(LAUNCH_AT - 1000, { dev: false, reviewBuild: false, hostname })).toBe(true);
       expect(isSiteOpen(LAUNCH_AT, { dev: false, reviewBuild: false, hostname })).toBe(true);
     }
   });
