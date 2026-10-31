@@ -10,7 +10,7 @@ export function useMarketLanguage() {
   const location = useLocation();
   const ur = new URLSearchParams(location.search).get("lang") === "ur";
   const t = (en: string, translated: string) => ur ? translated : en;
-  const href = (path: string, extra?: Record<string, string | undefined>) => journeyHref(path, location.search, extra);
+  const href = (path: string, extra?: Record<string, string | undefined>) => journeyHref(path, location.search, extra, window.location.hostname);
   return { ur, t, href, location };
 }
 

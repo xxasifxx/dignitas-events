@@ -12,7 +12,6 @@ import NotFound from "./pages/NotFound";
 import { resolveHost } from "@/lib/planner/hosts";
 
 // Lazy load consultation pages for code splitting
-const Index = lazy(() => import("./pages/Index"));
 const MarketHome = lazy(() => import("./pages/MarketHome"));
 const Explore = lazy(() => import("./pages/Explore"));
 const MarketPlan = lazy(() => import("./pages/MarketPlan"));
@@ -21,7 +20,6 @@ const HeritageConsultation = lazy(() => import("./pages/consultation/HeritageCon
 const ProfessionalConsultation = lazy(() => import("./pages/consultation/ProfessionalConsultation"));
 const CreativeConsultation = lazy(() => import("./pages/consultation/CreativeConsultation"));
 const ExperientialConsultation = lazy(() => import("./pages/consultation/ExperientialConsultation"));
-const Plan = lazy(() => import("./pages/Plan"));
 const ProviderRoute = lazy(() => import("./pages/ProviderRoute"));
 const ThankYou = lazy(() => import("./pages/consultation/ThankYou"));
 

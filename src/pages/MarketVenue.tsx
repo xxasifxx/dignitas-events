@@ -18,8 +18,10 @@ export default function MarketVenue({ page, data }: { page: VenuePage; data: Pra
   const { plan, activeId } = usePlanParams();
   const venue = data.catalogue.venues.find((v) => v.id === page.venueId);
   const active = plan?.functions.find((f) => f.id === activeId);
-  const [guests, setGuests] = useState(active?.guests ?? 100);
-  const [kind, setKind] = useState<FunctionKind>(active?.kind ?? "baraat");
+  const discovery = new URLSearchParams(location.search);
+  const discoveredGuests = Number(discovery.get("guests"));
+  const [guests, setGuests] = useState(active?.guests ?? (discoveredGuests > 0 && discoveredGuests <= 500 ? discoveredGuests : 100));
+  const [kind, setKind] = useState<FunctionKind>(active?.kind ?? (discovery.get("occasion") === "corporate" ? "corporate" : discovery.get("occasion") === "intimate" ? "nikah" : "baraat"));
   const [visitDate, setVisitDate] = useState("");
   const [visitParty, setVisitParty] = useState(2);
   const [visitPrepared, setVisitPrepared] = useState(false);
