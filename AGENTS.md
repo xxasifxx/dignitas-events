@@ -19,3 +19,4 @@
 - Shared services are represented once and priced through the existing scope/coverage engine; editorial totals must not introduce an alternative calculation path.
 - Visual proposal strips operate on the existing canonical plan; a new function uses the valid `unselected` venue ID until explicitly placed, so neither dates nor another function's providers are inherited. Venue replacement changes hire identity and retains other choices for compatibility review.
 - Removed core strips persist as bounded function-index bitmasks in Events-owned ext keys; this keeps optional-service intent shareable without changing the photography wire schema.
+- Sitemap generation uses explicit public-approved entries in scripts/sitemap-entries.mjs before dev/build; gated review listings and personal plan URLs are excluded, and lastmod is omitted without authoritative page-specific dates.
