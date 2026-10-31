@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Rebuild the quote page: free-text function names, add-function form with city and guests, venue card carries the city, grouped add-ons, whole-event photography section, per-function and event totals, disclaimers removed.
+
 - [x] Temporarily enable the complete mock catalogue on all domains with a reversible switch; tests confirm restored restrictions when disabled.
 - [x] Supply responsive WebP variants for all 54 catalogue photos; data-saving mode uses 320px images (88% smaller in aggregate), planner selections and phone fit verified; 41 tests pass.
 
