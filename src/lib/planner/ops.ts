@@ -1,4 +1,5 @@
 import type { Catalogue, EventPlan, FunctionKind, Offering, PlanFunction } from "./types";
+import { defaultLabel } from "./photography";
 
 /** Venue hire offering that belongs to one space. */
 export function venueHireFor(cat: Catalogue, venueId: string, spaceId: string): Offering | undefined {
@@ -47,14 +48,14 @@ function newFunction(cat: Catalogue, plan: EventPlan | null, venueId: string, sp
   if (hire) selections.push({ categoryId: "venue", offeringId: hire.id });
   const menu = offeringsAt(cat, venueId, spaceId, "catering")[0];
   if (menu) selections.push({ categoryId: "catering", offeringId: menu.id });
-  return { id: uniqueId(plan, ctx.kind), kind: ctx.kind, date: ctx.date, venueId, spaceId, guests: ctx.guests, selections };
+  return { id: uniqueId(plan, ctx.kind), kind: ctx.kind, typeCode: ctx.kind, label: defaultLabel(ctx.kind), date: ctx.date, dateTentative: false, venueId, spaceId, guests: ctx.guests, portions: [], selections };
 }
 
 /** Starting plan for a space: one function with the space's hire and the venue's first menu. */
 export function startPlan(cat: Catalogue, venueId: string, spaceId: string, ctx: StartContext): { plan: EventPlan; functionId: string } {
   const venue = cat.venues.find((v) => v.id === venueId);
   const fn = newFunction(cat, null, venueId, spaceId, ctx);
-  return { plan: { context: { occasion: ctx.occasion, city: venue?.city ?? "Lahore" }, functions: [fn], shared: [] }, functionId: fn.id };
+  return { plan: { context: { occasion: ctx.occasion, city: venue?.city ?? "Lahore" }, functions: [fn], shared: [], ext: {} }, functionId: fn.id };
 }
 
 /** Move one function to a space. Space-tied choices switch to the same provider's offering for the new space. */

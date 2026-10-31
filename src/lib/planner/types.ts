@@ -1,4 +1,4 @@
-import type { PhotographyCatalogueEntry, PhotographySelection } from "./photography";
+import type { PhotographySlot } from "./photography";
 
 export type Scope = "per-function" | "per-event" | "per-day" | "per-hour" | "per-guest" | "per-item";
 export const SCOPES: Scope[] = ["per-function", "per-event", "per-day", "per-hour", "per-guest", "per-item"];
@@ -44,8 +44,6 @@ export interface Catalogue {
   venues: Venue[];
   rules: VenueCategoryRule[];
   offerings: Offering[];
-  /** Photography packages the plan may reference, used to verify quoted amounts. */
-  photography: PhotographyCatalogueEntry[];
 }
 
 /** One choice inside a function or shared line. */
@@ -60,13 +58,25 @@ export interface Selection {
 
 export type FunctionKind = "baraat" | "walima" | "mehndi" | "nikah" | "corporate" | "other";
 
+export const FUNCTION_KINDS: FunctionKind[] = ["baraat", "walima", "mehndi", "nikah", "corporate", "other"];
+
+/** Part of a function with its own requirements, e.g. a women-only family block. IDs are Events-owned and stable. */
+export interface Portion { id: string; label: string; womenOnly: boolean }
+
 export interface PlanFunction {
   id: string;
+  /** Derived from typeCode for our own pricing and wording. Never sent on the wire. */
   kind: FunctionKind;
+  /** The customer's own type code, kept verbatim (e.g. "SAGGHI"). */
+  typeCode: string;
+  /** The customer's own name for the function. Wins for display. */
+  label: string;
   date?: string; // YYYY-MM-DD
+  dateTentative: boolean;
   venueId: string;
   spaceId?: string;
   guests: number;
+  portions: Portion[];
   selections: Selection[];
 }
 
@@ -76,11 +86,13 @@ export interface SharedLine {
   covers: string[]; // function IDs
   selection?: Selection;
   /** Photography arrives through the shared contract instead of our catalogue. */
-  photography?: PhotographySelection;
+  photography?: PhotographySlot;
 }
 
 export interface EventPlan {
   context: { occasion: string; city: string };
   functions: PlanFunction[];
   shared: SharedLine[];
+  /** Plan-level extension data owned by Events. Bounded; no contact data. */
+  ext: Record<string, string | number | boolean>;
 }
