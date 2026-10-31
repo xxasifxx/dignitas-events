@@ -11,6 +11,21 @@ export function citySpaces(cat: Catalogue, city: string, guests?: number) {
 }
 
 export const CORE_STRIPS = ["venue", "decor", "catering", "photography", "sound"] as const;
+const omissionKey = (category: string) => `hide${category[0].toUpperCase()}${category.slice(1)}`;
+export function hiddenServices(plan: EventPlan, functionId: string) {
+  const index = plan.functions.findIndex((f) => f.id === functionId);
+  return CORE_STRIPS.filter((c) => c !== "venue" && index >= 0 && ((Number(plan.ext[omissionKey(c)]) || 0) & (1 << index)) !== 0);
+}
+export function setServiceHidden(plan: EventPlan, functionId: string, category: string, hidden: boolean) {
+  const next = structuredClone(plan);
+  const index = next.functions.findIndex((f) => f.id === functionId);
+  if (index < 0 || category === "venue" || !CORE_STRIPS.some((c) => c === category)) return next;
+  const key = omissionKey(category);
+  const current = Number(next.ext[key]) || 0;
+  const value = hidden ? current | (1 << index) : current & ~(1 << index);
+  if (value) next.ext[key] = value; else delete next.ext[key];
+  return next;
+}
 export const SERVICE_LABELS: Record<string, [string, string]> = {
   venue: ["Venue", "مقام"], decor: ["Décor", "سجاوٹ"], catering: ["Catering", "کھانا"], photography: ["Photography", "فوٹوگرافی"], sound: ["Sound", "ساؤنڈ"],
   dholki: ["Dhol & dholki", "ڈھول اور ڈھولکی"], children: ["Bounce house", "باؤنس ہاؤس"], music: ["Live music", "لائیو موسیقی"], lighting: ["Lighting", "لائٹنگ"], transport: ["Guest transport", "مہمانوں کی ٹرانسپورٹ"],

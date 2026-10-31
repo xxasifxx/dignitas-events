@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useMarketLanguage } from "./MarketShell";
 import { addFunction, offeringsAt, placeOffering, setSpace } from "@/lib/planner/ops";
-import { citySpaces, CORE_STRIPS, EXTRA_STRIPS, SERVICE_LABELS } from "@/lib/planner/visual";
+import { citySpaces, CORE_STRIPS, EXTRA_STRIPS, SERVICE_LABELS, hiddenServices, setServiceHidden } from "@/lib/planner/visual";
 import { estimate } from "@/lib/planner/engine";
 import { money } from "@/lib/planner/navigation";
 import type { PracticeBundle } from "@/lib/planner/practice";
@@ -34,9 +34,9 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const venue = data.catalogue.venues.find((v) => v.id === fn.venueId);
   const [city, setCity] = useState(venue?.city ?? plan.context.city);
   const [locationOpen, setLocationOpen] = useState(!venue);
-  const [expanded, setExpanded] = useState<string | null>(!venue ? null : CORE_STRIPS.find((c) => c !== "venue" && !fn.selections.some((s) => s.categoryId === c)) ?? null);
+  const [expanded, setExpanded] = useState<string | null>(!venue ? null : CORE_STRIPS.find((c) => c !== "venue" && !hiddenServices(plan, fn.id).includes(c) && !fn.selections.some((s) => s.categoryId === c)) ?? null);
   const [extras, setExtras] = useState<string[]>(fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c)));
-  const [removed, setRemoved] = useState<string[]>([]);
+  const removed: string[] = hiddenServices(plan, fn.id);
   const [query, setQuery] = useState("");
   const [fit, setFit] = useState(false);
   const [setting, setSetting] = useState("all");
@@ -50,7 +50,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const patchFunction = (change: (f: EventPlan["functions"][number]) => void) => { const next = structuredClone(plan); const f = next.functions.find((f) => f.id === fn.id); if (f) { change(f); write(next, fn.id); } };
   const open = (category: string) => { setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
   const advance = (category: string) => { const index = CORE_STRIPS.findIndex((c) => c === category); const next = CORE_STRIPS.slice(index + 1).find((c) => !removed.includes(c) && !fn.selections.some((s) => s.categoryId === c)); setExpanded(next ?? null); setQuery(""); setShowAll(false); };
-  const remove = (category: string) => { patchFunction((f) => { f.selections = f.selections.filter((s) => s.categoryId !== category); }); setRemoved([...removed, category]); setExtras(extras.filter((c) => c !== category)); advance(category); };
+  const remove = (category: string) => { const next = setServiceHidden(plan, fn.id, category, true); const f = next.functions.find((f) => f.id === fn.id); if (f) f.selections = f.selections.filter((s) => s.categoryId !== category); if (category === "photography") next.shared = next.shared.map((s) => s.categoryId === "photography" ? { ...s, covers: s.covers.filter((id) => id !== fn.id) } : s).filter((s) => s.covers.length > 0); write(next, fn.id); setExtras(extras.filter((c) => c !== category)); advance(category); };
   const imageFor = (offer: Offering) => data.stories[offer.id]?.image ?? data.pages.find((p) => p.providerId === offer.providerId)?.hero;
   const venueImage = data.pages.find((p) => p.kind === "venue" && p.venueId === fn.venueId);
   const locationImage = venueImage?.hero;
@@ -103,7 +103,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
       </section>;
     })}
     {pending && <div role="dialog" aria-label="Review venue change" className="my-4 border border-primary bg-secondary p-5"><h3 className="text-xl">{t("Change this function’s venue?", "اس تقریب کا مقام بدلیں؟")}</h3><p className="mt-2 text-sm text-muted-foreground">{t("Venue hire changes. Your other selections stay for review; nothing is removed automatically.", "مقام کا کرایہ بدلے گا۔ دیگر انتخاب جائزے کے لیے برقرار؛ خود بخود حذف نہیں ہوں گے۔")}</p><p className="mt-3 text-sm">{money(est.indicativeTotal)} → {money(estimate(pending, cat).indicativeTotal)}</p>{estimate(pending, cat).blocking.map((b) => <p key={b} className="mt-2 text-xs text-destructive">{b}</p>)}<div className="mt-4 flex flex-wrap gap-2"><Button variant="editorial" onClick={() => { write(pending, fn.id); setPending(null); setLocationOpen(false); advance("venue"); }}>{t("Apply venue change", "مقام بدلیں")}</Button><Button variant="outline" onClick={() => setPending(null)}>{t("Keep current venue", "موجودہ مقام رکھیں")}</Button></div></div>}
-    <div className="mt-6 border-t border-border pt-5"><p className="mb-3 text-xs uppercase text-muted-foreground">{t("ADD TO THIS FUNCTION", "اس تقریب میں شامل کریں")}</p><div className="flex flex-wrap gap-2">{[...EXTRA_STRIPS, ...removed.filter((c) => CORE_STRIPS.some((core) => core === c))].filter((c) => !extras.includes(c) && !fn.selections.some((s) => s.categoryId === c)).map((c) => <Button key={c} variant="outline" size="sm" className="rounded-full text-xs" disabled={!venue} onClick={() => { setRemoved(removed.filter((r) => r !== c)); if (!CORE_STRIPS.some((core) => core === c)) setExtras([...extras, c]); open(c); }}><Plus className="h-3 w-3" />{label(c)}</Button>)}</div></div>
+    <div className="mt-6 border-t border-border pt-5"><p className="mb-3 text-xs uppercase text-muted-foreground">{t("ADD TO THIS FUNCTION", "اس تقریب میں شامل کریں")}</p><div className="flex flex-wrap gap-2">{[...EXTRA_STRIPS, ...removed.filter((c) => CORE_STRIPS.some((core) => core === c))].filter((c) => !extras.includes(c) && !fn.selections.some((s) => s.categoryId === c)).map((c) => <Button key={c} variant="outline" size="sm" className="rounded-full text-xs" disabled={!venue} onClick={() => { if (CORE_STRIPS.some((core) => core === c)) write(setServiceHidden(plan, fn.id, c, false), fn.id); else setExtras([...extras, c]); open(c); }}><Plus className="h-3 w-3" />{label(c)}</Button>)}</div></div>
     <div className="mt-6 border-y border-border py-4"><details><summary className="flex cursor-pointer items-center gap-2 text-sm"><CalendarDays className="h-4 w-4" />{fn.date ? fn.date : t("Dates & availability · still open", "تاریخ اور دستیابی · ابھی باقی")}<ChevronDown className="ms-auto h-4 w-4" /></summary><p className="mt-3 text-xs text-muted-foreground">{t("Live provider calendars are not connected. A preferred date is tentative, not confirmed availability.", "فراہم کنندہ کا کیلنڈر ابھی منسلک نہیں۔ پسندیدہ تاریخ عارضی ہے، دستیابی کی تصدیق نہیں۔")}</p><Input type="date" aria-label={`${fn.kind} preferred date`} value={fn.date ?? ""} className="mt-3 max-w-xs" onChange={(e) => patchFunction((f) => { f.date = e.target.value || undefined; f.dateTentative = true; })} /></details></div>
   </div>;
 }

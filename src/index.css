@@ -174,8 +174,8 @@
   .visual-strip-selected { color: hsl(var(--image-ink)); min-height: 110px; }
   .visual-strip-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .visual-strip-selected::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--image-scrim) / .88), hsl(var(--image-scrim) / .35)); }
-  .visual-image-button { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .4); border-color: hsl(var(--image-ink) / .5); }
-  .visual-image-button:hover { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .75); }
+  .market .visual-image-button { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .4); border-color: hsl(var(--image-ink) / .5); }
+  .market .visual-image-button:hover { color: hsl(var(--image-ink)); background: hsl(var(--image-scrim) / .75); }
   .visual-strip-open { border-color: hsl(var(--primary)); }
   .visual-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .market .visual-choice { position: relative; display: block; padding: 0; height: auto; min-width: 0; width: 100%; overflow: hidden; white-space: normal; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--card)); color: hsl(var(--foreground)); }
