@@ -92,8 +92,8 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const locationImage = venueImage?.kind === "venue" ? venueImage.spaces[fn.spaceId ?? ""]?.img ?? venueImage.hero : undefined;
   const chooseVenue = (venueId: string, spaceId: string) => {
     const next = setSpace(plan, cat, fn.id, venueId, spaceId);
-    if (venue && (fn.venueId !== venueId || fn.spaceId !== spaceId)) { setPending(next); return; }
-    write(next, fn.id); setLocationOpen(false); advance("venue", next);
+    // Swaps apply immediately; the quote total updates live, so no confirmation step hides the result.
+    write(withDefaultQuote(next, cat, fn.id), fn.id); setLocationOpen(false); advance("venue", next);
   };
   const choose = (o: Offering) => { const next = placeOffering(plan, fn.id, o).plan; write(next, fn.id); advance(o.categoryId, next); };
   const selectedExtras = fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c));
