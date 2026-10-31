@@ -78,9 +78,12 @@ export const SERVICE_LABELS: Record<string, [string, string]> = {
 };
 export const EXTRA_STRIPS = ["sound", "dholki", "children", "music", "lighting", "transport", "valet", "guestcare", "security", "power", "weather", "desserts", "kidsactivities", "effects", "coordination", "bridal", "stage"];
 
-/** Add-ons grouped the way families think about them. Every EXTRA_STRIPS entry appears exactly once. */
+/** Large optional services shown as skippable cards with nothing preselected. Photography is shared across functions. */
+export const HERO_ADDONS = ["photography", "sound"] as const;
+
+/** Pill add-ons grouped the way families think about them. Every EXTRA_STRIPS entry is either a hero add-on or appears in exactly one group. */
 export const EXTRA_GROUPS: { id: string; label: [string, string]; items: string[] }[] = [
-  { id: "entertainment", label: ["Music & entertainment", "موسیقی اور تفریح"], items: ["sound", "dholki", "music", "effects"] },
+  { id: "entertainment", label: ["Music & entertainment", "موسیقی اور تفریح"], items: ["dholki", "music", "effects"] },
   { id: "production", label: ["Production & staging", "اسٹیج اور تیاری"], items: ["lighting", "stage", "power", "weather"] },
   { id: "logistics", label: ["Guests & logistics", "مہمان اور انتظامات"], items: ["transport", "valet", "guestcare", "security", "coordination"] },
   { id: "hospitality", label: ["Family & hospitality", "خاندان اور مہمان نوازی"], items: ["desserts", "bridal", "children", "kidsactivities"] },

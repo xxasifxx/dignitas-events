@@ -93,7 +93,7 @@ describe("visual function planning", () => {
     expect(out.indicativeTotal).toBe(1411000);
   });
 });
-import { addNamedFunction, EXTRA_GROUPS, kindForName } from "./visual";
+import { addNamedFunction, EXTRA_GROUPS, HERO_ADDONS, kindForName } from "./visual";
 describe("named functions", () => {
   it("accepts any name and keeps it through the share link", () => {
     const out = addNamedFunction(null, cat, { name: "Qawwali night", city: "Sialkot", guests: 220 });
@@ -117,6 +117,13 @@ describe("named functions", () => {
     expect(f.guests).toBe(400);
   });
   it("every add-on appears in exactly one group", () => {
-    expect(EXTRA_GROUPS.flatMap((g) => g.items).sort()).toEqual([...EXTRA_STRIPS].sort());
+    expect([...EXTRA_GROUPS.flatMap((g) => g.items), ...HERO_ADDONS.filter((h) => h !== "photography")].sort()).toEqual([...EXTRA_STRIPS].sort());
+  });
+});
+
+describe("hero add-ons", () => {
+  it("photography and sound are skippable hero cards, not pills or defaults", () => {
+    expect(HERO_ADDONS).toEqual(["photography", "sound"]);
+    expect(EXTRA_GROUPS.flatMap((g) => g.items)).not.toContain("sound");
   });
 });

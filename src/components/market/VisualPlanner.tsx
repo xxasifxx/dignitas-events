@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useMarketLanguage } from "./MarketShell";
 import { offeringsAt, placeOffering, setSpace } from "@/lib/planner/ops";
-import { addNamedFunction, citySpaces, CORE_STRIPS, EXTRA_GROUPS, FUNCTION_SUGGESTIONS, SERVICE_LABELS, hiddenServices, setServiceHidden, withDefaultQuote, byCost, offeringCost, type NewFunction } from "@/lib/planner/visual";
+import { addNamedFunction, citySpaces, CORE_STRIPS, EXTRA_GROUPS, HERO_ADDONS, FUNCTION_SUGGESTIONS, SERVICE_LABELS, hiddenServices, setServiceHidden, withDefaultQuote, byCost, offeringCost, type NewFunction } from "@/lib/planner/visual";
 import { estimate } from "@/lib/planner/engine";
 import { money } from "@/lib/planner/navigation";
 import type { PracticeBundle } from "@/lib/planner/practice";
@@ -56,7 +56,6 @@ export function VisualPlanner({ data, plan, activeId, write, setActive }: { data
     })}<Button variant="outline" aria-label="Add function" aria-expanded={adding} className="h-auto min-h-14 shrink-0 border-dashed" onClick={() => setAdding(!adding)}><Plus />{t("Add function", "تقریب شامل کریں")}</Button></div>
     {adding ? <div className="mt-4 border border-border bg-card p-5"><h2 className="mb-4 font-serif text-2xl">{t("New function", "نئی تقریب")}</h2><FunctionForm cities={cities} initial={{ city: cat.venues.find((v) => v.id === last?.venueId)?.city ?? plan.context.city, guests: last?.guests }} submitLabel={t("Add to event", "تقریب میں شامل کریں")} onCancel={() => setAdding(false)} onSubmit={(v) => { const out = addNamedFunction(plan, cat, v); write(out.plan, out.functionId); switchTo(out.functionId, true); }} /></div>
       : <FunctionCanvas key={activeId} data={data} plan={plan} activeId={activeId} write={write} />}
-    <section className="mt-10 border-t border-border pt-6"><h2 className="font-serif text-2xl">{t("Whole event", "پوری تقریب")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("Booked once and shared across your functions.", "ایک بار بک، تمام تقریبات میں مشترک۔")}</p><EventPhotography data={data} plan={plan} activeId={activeId} write={write} /></section>
   </>;
 }
 
@@ -110,7 +109,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const fnTotal = est.lines.filter((l) => l.id.startsWith(`${fn.id}:`)).reduce((sum, l) => sum + (l.amount ?? 0), 0);
   const fnQuoted = est.lines.some((l) => l.id.startsWith(`${fn.id}:`) && l.amount == null);
   const available = (c: string) => !extras.includes(c) && !fn.selections.some((s) => s.categoryId === c);
-  const addExtra = (c: string) => { if (CORE_STRIPS.some((core) => core === c)) { write(withDefaultQuote(setServiceHidden(plan, fn.id, c, false), cat, fn.id), fn.id); snapTo.current = c; } else { setExtras([...extras, c]); open(c); } };
+  const addExtra = (c: string) => { if (CORE_STRIPS.some((core) => core === c)) { write(withDefaultQuote(setServiceHidden(plan, fn.id, c, false), cat, fn.id), fn.id); snapTo.current = c; } else { if (removed.includes(c)) write(setServiceHidden(plan, fn.id, c, false), fn.id); setExtras([...extras, c]); open(c); } };
   const restorable = removed.filter((c) => CORE_STRIPS.some((core) => core === c));
   return <div ref={rootRef} className="mt-4 min-w-0" data-function={fn.id}>
     <div className="mb-4 flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h2 className="font-serif text-3xl">{fn.label}</h2><p className="mt-1 text-sm text-muted-foreground">{city} · {fn.guests} {t("guests", "مہمان")}</p></div><div className="text-end"><p className="text-[10px] uppercase text-muted-foreground">{t("This function", "یہ تقریب")}</p><p className="font-medium tabular-nums">{money(fnTotal)}{fnQuoted && <span className="text-xs font-normal text-muted-foreground"> + {t("quotes", "قیمتیں")}</span>}</p></div></div>
@@ -152,7 +151,11 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
         </div>}
       </section>;
     })}
-    <div data-strip="extras" className="mt-8 border-t border-border pt-5"><h3 className="text-lg">{t("Add to", "شامل کریں:")} {fn.label}</h3>
+    {venue && <div className="mt-8 border-t border-border pt-5"><h3 className="text-lg">{t("Optional", "اختیاری")}</h3><p className="mt-1 text-xs text-muted-foreground">{t("Skip these or add them now.", "انہیں چھوڑ دیں یا ابھی شامل کریں۔")}</p>
+      <EventPhotography data={data} plan={plan} activeId={fn.id} write={write} />
+      {HERO_ADDONS.filter((h) => h !== "photography" && !categories.includes(h)).map((h) => { const sample = byCost(cat.offerings.filter((o) => o.categoryId === h), fn.guests)[0]; const img = sample ? imageFor(sample) : undefined; return <section key={h} data-strip={`hero-${h}`} className={`visual-strip mt-4 cursor-pointer ${img ? "visual-strip-selected" : ""}`} onClick={() => addExtra(h)}>{img && <CatalogueImage src={img} alt="" width={1536} height={1024} loading="lazy" sizes="(max-width: 767px) 100vw, 800px" className="visual-strip-background opacity-60" />}<div className="relative z-10 flex min-h-20 items-center gap-3 p-4"><div className="min-w-0 flex-1"><p className="text-[10px] uppercase opacity-80">{label(h)}</p><h3 className="mt-1 text-lg leading-tight">{t(`Add ${label(h).toLowerCase()} to ${fn.label}`, `${fn.label} میں ${label(h)} شامل کریں`)}</h3></div><Button variant="outline" size="icon" className={img ? "visual-image-button shrink-0" : "shrink-0"} aria-label={`Add ${h}`}><Plus className="h-4 w-4" /></Button></div></section>; })}
+    </div>}
+    <div data-strip="extras" className="mt-8 border-t border-border pt-5"><h3 className="text-lg">{t("More for", "مزید:")} {fn.label}</h3>
       {restorable.length > 0 && <div className="mt-4"><p className="mb-2 text-xs text-muted-foreground">{t("Removed", "ہٹائی گئی")}</p><div className="flex flex-wrap gap-2">{restorable.map((c) => <Button key={c} variant="outline" size="sm" className="rounded-full text-xs" onClick={() => addExtra(c)}><Plus className="h-3 w-3" />{label(c)}</Button>)}</div></div>}
       {EXTRA_GROUPS.map((g) => { const items = g.items.filter(available); return items.length > 0 && <div key={g.id} className="mt-4"><p className="mb-2 text-xs text-muted-foreground">{t(...g.label)}</p><div className="flex flex-wrap gap-2">{items.map((c) => <Button key={c} variant="outline" size="sm" className="rounded-full text-xs" disabled={!venue} onClick={() => addExtra(c)}><Plus className="h-3 w-3" />{label(c)}</Button>)}</div></div>; })}
     </div>
