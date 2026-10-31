@@ -170,7 +170,11 @@
 }
 
 @layer components {
-  .visual-strip { position: relative; overflow: hidden; margin-top: 8px; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--background)); scroll-margin-top: 16px; scroll-margin-bottom: 16px; }
+  .visual-strip { position: relative; overflow: hidden; margin-top: 8px; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--background)); scroll-margin-top: 96px; scroll-margin-bottom: 16px; }
+  .visual-snap, [data-function] { scroll-margin-top: 96px; }
+  .planner-daybar { position: sticky; top: 0; z-index: 15; display: flex; gap: 8px; overflow-x: auto; margin: 16px -4px 0; padding: 8px 4px; background: hsl(var(--background) / .96); backdrop-filter: blur(6px); border-bottom: 1px solid hsl(var(--border)); }
+  .planner-progress { display: block; margin-top: 4px; height: 2px; width: 100%; background: hsl(var(--border)); }
+  .planner-progress > span { display: block; height: 100%; background: hsl(var(--primary)); transition: width .3s; }
   .visual-strip-selected { color: hsl(var(--image-ink)); min-height: 110px; }
   .visual-strip-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .visual-strip-selected::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--image-scrim) / .88), hsl(var(--image-scrim) / .35)); }

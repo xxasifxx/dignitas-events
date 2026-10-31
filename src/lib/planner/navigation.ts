@@ -14,10 +14,7 @@ export function journeyHref(path: string, search: string, extra: Record<string, 
   }
   const encoded = params.toString();
   const query = encoded ? `?${encoded}` : "";
-  if (hostname && (hostname === "dignitas-events.com" || hostname.endsWith(".dignitas-events.com"))) {
-    const provider = /^\/(venues|decor)\/([a-z0-9-]+)$/.exec(path);
-    return provider ? `https://${provider[2]}.dignitas-events.com/${query}` : `https://dignitas-events.com${path}${query}`;
-  }
+  if (hostname && (hostname === "dignitas-events.com" || hostname.endsWith(".dignitas-events.com"))) return `https://dignitas-events.com${path}${query}`;
   return path + query;
 }
 export const money = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;

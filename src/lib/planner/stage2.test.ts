@@ -65,7 +65,7 @@ describe("hosts", () => {
   });
   it("cross-host links carry the plan and active function", () => {
     expect(surfaceHref({ page: "decor", slug: "aster" }, { p: "p1.x", f: "f-walima" }, "shahdin.dignitas-events.com"))
-      .toBe("https://aster.dignitas-events.com/?p=p1.x&f=f-walima");
+      .toBe("https://dignitas-events.com/decor/aster?p=p1.x&f=f-walima");
     expect(surfaceHref({ page: "plan" }, { p: "p1.x" }, "aster.dignitas-events.com")).toBe("https://dignitas-events.com/plan?p=p1.x");
   });
 });

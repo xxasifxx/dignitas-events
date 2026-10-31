@@ -68,7 +68,7 @@ describe("contextual navigation", () => {
   });
   it("routes from provider host back to apex plan and across to décor", () => {
     expect(journeyHref("/plan", "?p=p2.x&f=f-nikah", {}, "darbar.dignitas-events.com")).toBe("https://dignitas-events.com/plan?p=p2.x&f=f-nikah");
-    expect(journeyHref("/decor/aster", "?p=p2.x&f=f-nikah", {}, "www.dignitas-events.com")).toBe("https://aster.dignitas-events.com/?p=p2.x&f=f-nikah");
+    expect(journeyHref("/decor/aster", "?p=p2.x&f=f-nikah", {}, "www.dignitas-events.com")).toBe("https://dignitas-events.com/decor/aster?p=p2.x&f=f-nikah");
   });
   it("does not propagate arbitrary text as a pending offering identifier", () => {
     expect(journeyHref("/explore", "?interest=hello%40example.com")).toBe("/explore");
