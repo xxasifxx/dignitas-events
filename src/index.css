@@ -170,7 +170,7 @@
 }
 
 @layer components {
-  .visual-strip { position: relative; overflow: hidden; margin-top: 8px; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--background)); }
+  .visual-strip { position: relative; overflow: hidden; margin-top: 8px; border: 1px solid hsl(var(--border)); border-radius: 4px; background: hsl(var(--background)); scroll-margin-top: 16px; scroll-margin-bottom: 16px; }
   .visual-strip-selected { color: hsl(var(--image-ink)); min-height: 110px; }
   .visual-strip-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .visual-strip-selected::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--image-scrim) / .88), hsl(var(--image-scrim) / .35)); }

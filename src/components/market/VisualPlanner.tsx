@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronRight, MapPin, Pencil, Plus, Search, Trash2, CalendarDays, Users, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,13 +43,29 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [pending, setPending] = useState<EventPlan | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const snapTo = useRef<string | null>(null);
+  useEffect(() => {
+    const id = snapTo.current;
+    if (!id) return;
+    snapTo.current = null;
+    const frame = requestAnimationFrame(() => {
+      const el = rootRef.current?.querySelector<HTMLElement>(`[data-strip="${id}"]`);
+      if (!el) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const rect = el.getBoundingClientRect();
+      // Open strips align to the top; collapsed final strips only nudge into view.
+      if (expanded === id || rect.top < 0 || rect.bottom > window.innerHeight) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: expanded === id ? "start" : "nearest" });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
   const cat = data.catalogue;
   const cities = Array.from(new Set(cat.venues.map((v) => v.city)));
   const label = (category: string) => t(...(SERVICE_LABELS[category] ?? [category, category]));
   const est = estimate(plan, cat);
   const patchFunction = (change: (f: EventPlan["functions"][number]) => void) => { const next = structuredClone(plan); const f = next.functions.find((f) => f.id === fn.id); if (f) { change(f); write(next, fn.id); } };
-  const open = (category: string) => { setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
-  const advance = (category: string, nextPlan = plan) => { setExpanded(nextCoreStrip(nextPlan, fn.id, category)); setQuery(""); setShowAll(false); };
+  const open = (category: string) => { snapTo.current = category; setExpanded(category); setQuery(""); setSetting("all"); setShowAll(false); };
+  const advance = (category: string, nextPlan = plan) => { const next = nextCoreStrip(nextPlan, fn.id, category); snapTo.current = next ?? category; setExpanded(next); setQuery(""); setShowAll(false); };
   const remove = (category: string) => { const source = category === "photography" && plan.shared.some((s) => s.photography?.simulatedSync && s.covers.includes(fn.id)) ? data.photography.removeCoverage(plan, fn.id) : plan; const next = setServiceHidden(source, fn.id, category, true); const f = next.functions.find((f) => f.id === fn.id); if (f) f.selections = f.selections.filter((s) => s.categoryId !== category); write(next, fn.id); setExtras(extras.filter((c) => c !== category)); advance(category, next); };
   const imageFor = (offer: Offering) => data.stories[offer.id]?.image ?? data.pages.find((p) => p.providerId === offer.providerId)?.hero;
   const venueImage = data.pages.find((p) => p.kind === "venue" && p.venueId === fn.venueId);
@@ -62,7 +78,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const choose = (o: Offering) => { const next = placeOffering(plan, fn.id, o).plan; write(next, fn.id); advance(o.categoryId, next); };
   const selectedExtras = fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c));
   const categories = [...CORE_STRIPS, ...new Set([...selectedExtras, ...extras])].filter((c) => !removed.includes(c));
-  return <div className="mt-4 min-w-0" data-function={fn.id}>
+  return <div ref={rootRef} className="mt-4 min-w-0" data-function={fn.id}>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-serif text-2xl">{fn.label}</h2><Button variant="ghost" size="sm" onClick={() => setDetailsOpen(!detailsOpen)} aria-expanded={detailsOpen}><Users className="h-4 w-4" />{fn.guests} {t("guests", "مہمان")}<ChevronDown className="h-3 w-3" /></Button></div>
     {detailsOpen && <div className="mb-4 flex flex-wrap items-end gap-4 border-y border-border py-4"><label className="text-xs text-muted-foreground">{t("Guest count", "مہمانوں کی تعداد")}<Input aria-label={`${fn.kind} guests`} type="number" min={1} max={20000} className="mt-1 w-32" value={fn.guests} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 20000) patchFunction((f) => { f.guests = n; }); }} /></label><p className="max-w-xs text-xs text-muted-foreground">{t("Capacity and per-guest menus use this count.", "گنجائش اور فی مہمان کھانے کی قیمت اسی تعداد سے ہیں۔")}</p></div>}
     <section className={`visual-strip ${!locationOpen && locationImage ? "visual-strip-selected" : ""}`}>
