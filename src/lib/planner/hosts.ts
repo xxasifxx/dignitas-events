@@ -28,10 +28,7 @@ export function surfaceHref(s: Surface, q: { p?: string | null; f?: string | nul
   if (q.p) qs.set("p", q.p);
   if (q.f) qs.set("f", q.f);
   const tail = (qs.toString() ? `?${qs}` : "") + (hash ? `#${hash}` : "");
-  if (isProductionFamily(hostname)) {
-    if (s.page === "plan") return `https://${APEX_DOMAIN}/plan${tail}`;
-    return `https://${s.slug}.${APEX_DOMAIN}/${tail}`;
-  }
-  if (s.page === "plan") return `/plan${tail}`;
-  return `/${s.page === "venue" ? "venues" : "decor"}/${s.slug}${tail}`;
+  // Provider pages use apex path routes: wildcard subdomains have no DNS yet.
+  const path = s.page === "plan" ? "/plan" : `/${s.page === "venue" ? "venues" : "decor"}/${s.slug}`;
+  return isProductionFamily(hostname) ? `https://${APEX_DOMAIN}${path}${tail}` : `${path}${tail}`;
 }
