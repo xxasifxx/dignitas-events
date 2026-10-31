@@ -12,12 +12,14 @@ import NotFound from "./pages/NotFound";
 import { resolveHost } from "@/lib/planner/hosts";
 
 // Lazy load consultation pages for code splitting
-const Index = lazy(() => import("./pages/Index"));
+const MarketHome = lazy(() => import("./pages/MarketHome"));
+const Explore = lazy(() => import("./pages/Explore"));
+const MarketPlan = lazy(() => import("./pages/MarketPlan"));
+const MarketAssist = lazy(() => import("./pages/MarketAssist"));
 const HeritageConsultation = lazy(() => import("./pages/consultation/HeritageConsultation"));
 const ProfessionalConsultation = lazy(() => import("./pages/consultation/ProfessionalConsultation"));
 const CreativeConsultation = lazy(() => import("./pages/consultation/CreativeConsultation"));
 const ExperientialConsultation = lazy(() => import("./pages/consultation/ExperientialConsultation"));
-const Plan = lazy(() => import("./pages/Plan"));
 const ProviderRoute = lazy(() => import("./pages/ProviderRoute"));
 const ThankYou = lazy(() => import("./pages/consultation/ThankYou"));
 
@@ -35,13 +37,16 @@ const App = () => (
           <BrowserRouter>
             <Suspense fallback={<PageLoader />}>
               <Routes>
-                <Route path="/" element={host.kind === "provider" ? <ProviderRoute slug={host.slug} /> : <Index />} />
+                <Route path="/" element={host.kind === "provider" ? <ProviderRoute slug={host.slug} /> : <MarketHome />} />
+                <Route path="/explore" element={<Explore />} />
+                <Route path="/assist" element={<MarketAssist />} />
+                <Route path="/participate" element={<MarketAssist participation />} />
                 <Route path="/consultation/heritage" element={<HeritageConsultation />} />
                 <Route path="/consultation/professional" element={<ProfessionalConsultation />} />
                 <Route path="/consultation/creative" element={<CreativeConsultation />} />
                 <Route path="/consultation/experiential" element={<ExperientialConsultation />} />
                 <Route path="/consultation/thank-you" element={<ThankYou />} />
-                <Route path="/plan" element={<Plan />} />
+                <Route path="/plan" element={<MarketPlan />} />
                 <Route path="/venues/:slug" element={<ProviderRoute kind="venue" />} />
                 <Route path="/decor/:slug" element={<ProviderRoute kind="decor" />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

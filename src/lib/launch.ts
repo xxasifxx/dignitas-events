@@ -1,3 +1,4 @@
+import { currentReleaseContext, isReviewHost, type ReleaseContext } from "./release";
 // December 1, 2026 at midnight in Pakistan (UTC+05:00).
 export const LAUNCH_AT = new Date("2026-12-01T00:00:00+05:00").getTime();
 
@@ -12,10 +13,10 @@ export function getLaunchState(now: number) {
   };
 }
 /**
- * Owner directive (2026-10-31): the countdown is off so every page opens as it
- * will after launch. LAUNCH_AT stays the launch date. Release readiness, not
- * this switch, still decides whether practice listings appear on public hosts.
+ * Approved amendment: bypass only in development/review. Public launch and
+ * catalogue release remain separate controls.
  */
 export const COUNTDOWN_ENABLED = false;
 
-export const isSiteOpen = (now: number) => !COUNTDOWN_ENABLED || getLaunchState(now).launched;
+export const isSiteOpen = (now: number, ctx: ReleaseContext = currentReleaseContext()) =>
+  getLaunchState(now).launched || (!COUNTDOWN_ENABLED && (ctx.dev || ctx.reviewBuild || isReviewHost(ctx.hostname)));

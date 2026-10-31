@@ -22,8 +22,15 @@ describe("December 1 launch", () => {
     });
   });
 
-  it("opens every page before the deadline while the countdown is switched off", () => {
+  it("bypasses the countdown only in development or review", () => {
     expect(COUNTDOWN_ENABLED).toBe(false);
-    expect(isSiteOpen(LAUNCH_AT - 30 * 86400000)).toBe(true);
+    expect(isSiteOpen(LAUNCH_AT - 1000, { dev: true, reviewBuild: false, hostname: "localhost" })).toBe(true);
+    expect(isSiteOpen(LAUNCH_AT - 1000, { dev: false, reviewBuild: true, hostname: "dignitas-events.com" })).toBe(true);
+  });
+  it("preserves launch controls on every public host", () => {
+    for (const hostname of ["dignitas-events.com", "www.dignitas-events.com", "darbar.dignitas-events.com", "aster.dignitas-events.com", "dignitas-events.lovable.app"]) {
+      expect(isSiteOpen(LAUNCH_AT - 1000, { dev: false, reviewBuild: false, hostname })).toBe(false);
+      expect(isSiteOpen(LAUNCH_AT, { dev: false, reviewBuild: false, hostname })).toBe(true);
+    }
   });
 });

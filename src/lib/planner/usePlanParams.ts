@@ -45,10 +45,11 @@ export function usePlanParams() {
 
   const write = (next: EventPlan, f?: string | null) => {
     const q: Record<string, string> = { p: encodePlan(next) };
+    if (params.get("lang") === "ur") q.lang = "ur";
     const fn = f ?? activeId;
     if (fn) q.f = fn;
     setParams(q, { replace: true });
   };
-  const setActive = (f: string) => { if (token) setParams({ p: token, f }, { replace: true }); };
+  const setActive = (f: string) => { if (token) setParams({ p: token, f, ...(params.get("lang") === "ur" ? { lang: "ur" } : {}) }, { replace: true }); };
   return { token, decoded, plan, activeId, write, setActive, notice, pendingReturn: !!ph, clear: () => setParams({}, { replace: true }) };
 }
