@@ -51,6 +51,7 @@ export function usePlanParams() {
     if (fn) q.f = fn;
     setParams(q, { replace: true });
   };
-  const setActive = (f: string) => { if (token) setParams({ p: token, f, ...(params.get("lang") === "ur" ? { lang: "ur" } : {}) }, { replace: true }); };
+  // Read the latest params so a write in the same tick (e.g. adding a function) is not overwritten.
+  const setActive = (f: string) => setParams((prev) => { const next = new URLSearchParams(prev); if (next.get("p")) next.set("f", f); return next; }, { replace: true });
   return { token, decoded, plan, activeId, write, setActive, notice, pendingReturn: !!ph, clear: () => setParams({}, { replace: true }) };
 }

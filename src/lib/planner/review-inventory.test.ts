@@ -10,7 +10,7 @@ import { catalogueSource } from "@/lib/release";
 
 describe("full vendor demonstration", () => {
   it("gives at least four distinct vendors in each non-photography category", () => {
-    for (const category of [...CORE_STRIPS.filter((c) => c !== "photography"), ...EXTRA_STRIPS]) {
+    for (const category of [...CORE_STRIPS, ...EXTRA_STRIPS]) {
       expect(new Set(practice.catalogue.offerings.filter((o) => o.categoryId === category).map((o) => o.providerId)).size).toBeGreaterThanOrEqual(4);
     }
     expect(REVIEW_STUDIOS).toHaveLength(6);
