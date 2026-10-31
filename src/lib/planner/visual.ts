@@ -11,6 +11,19 @@ export function citySpaces(cat: Catalogue, city: string, guests?: number) {
 }
 
 export const CORE_STRIPS = ["venue", "decor", "catering", "photography", "sound"] as const;
+/** Progression follows explicit choices, including contracted shared coverage. */
+export function nextCoreStrip(plan: EventPlan, functionId: string, after?: string) {
+  const fn = plan.functions.find((f) => f.id === functionId);
+  if (!fn) return null;
+  const index = after === undefined ? -1 : CORE_STRIPS.findIndex((c) => c === after);
+  if (after !== undefined && index < 0) return null;
+  const removed = hiddenServices(plan, functionId);
+  return CORE_STRIPS.slice(index + 1).find((category) =>
+    !removed.includes(category) &&
+    !fn.selections.some((s) => s.categoryId === category) &&
+    !(category === "photography" && plan.shared.some((s) => s.photography && s.covers.includes(functionId)))
+  ) ?? null;
+}
 const omissionKey = (category: string) => `hide${category[0].toUpperCase()}${category.slice(1)}`;
 export function hiddenServices(plan: EventPlan, functionId: string) {
   const index = plan.functions.findIndex((f) => f.id === functionId);

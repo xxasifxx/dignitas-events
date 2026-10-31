@@ -20,6 +20,7 @@
 - Marketplace navigation preserves bounded contact-free pending interest separately from the canonical plan token, so décor-first entry does not invent a venue or change the photography wire schema.
 - Shared services are represented once and priced through the existing scope/coverage engine; editorial totals must not introduce an alternative calculation path.
 - Visual proposal strips operate on the existing canonical plan; a new function uses the valid `unselected` venue ID until explicitly placed, so neither dates nor another function's providers are inherited. Venue replacement changes hire identity and retains other choices for compatibility review.
+- Visual progression uses the pure nextCoreStrip helper and recognises shared photography coverage; supplementary choices never restart the core sequence.
 - Removed core strips persist as bounded function-index bitmasks in Events-owned ext keys; this keeps optional-service intent shareable without changing the photography wire schema.
 - Sitemap generation uses explicit public-approved entries in scripts/sitemap-entries.mjs before dev/build; gated review listings and personal plan URLs are excluded, and lastmod is omitted without authoritative page-specific dates.
 - Photography's visual coverage previews are editorial only and never write plan state or prices; studio and package details read only the trusted Photography catalogue, with actual selection kept on the contracted partner flow.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { blankPlan, citySpaces, hiddenServices, setServiceHidden } from "./visual";
+import { blankPlan, citySpaces, hiddenServices, setServiceHidden, nextCoreStrip } from "./visual";
 import { addFunction, setSpace, placeOffering } from "./ops";
 import { DEMO_CATALOGUE, DEMO_WEDDING } from "./demo";
 import { FIXTURE_CATALOGUE } from "./fixtures";
@@ -7,6 +7,22 @@ import { decodePlan, encodePlan } from "./codec";
 import { estimate } from "./engine";
 const cat = { ...DEMO_CATALOGUE, venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues], providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers], offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings], rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules] };
 describe("visual function planning", () => {
+  it("advances venue, décor, catering, photography and sound in order", () => {
+    const plan = blankPlan("Sialkot", "nikah");
+    expect(nextCoreStrip(plan, "f-nikah")).toBe("venue");
+    expect(nextCoreStrip(plan, "f-nikah", "venue")).toBe("decor");
+    expect(nextCoreStrip(plan, "f-nikah", "decor")).toBe("catering");
+    expect(nextCoreStrip(plan, "f-nikah", "catering")).toBe("photography");
+    expect(nextCoreStrip(plan, "f-nikah", "photography")).toBe("sound");
+    expect(nextCoreStrip(plan, "f-nikah", "sound")).toBeNull();
+  });
+  it("adding a supplementary service does not reopen the essential sequence", () => {
+    expect(nextCoreStrip(DEMO_WEDDING, "f-nikah", "children")).toBeNull();
+  });
+  it("skips a removed sound step during progression", () => {
+    const plan = setServiceHidden(blankPlan("Sialkot", "nikah"), "f-nikah", "sound", true);
+    expect(nextCoreStrip(plan, "f-nikah", "photography")).toBeNull();
+  });
   it("removed essential strips stay removed in share links for only their function", () => {
     const next = setServiceHidden(DEMO_WEDDING, "f-baraat", "sound", true);
     const restored = decodePlan(encodePlan(next));
