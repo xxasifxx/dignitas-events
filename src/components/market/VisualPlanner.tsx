@@ -52,7 +52,7 @@ function FunctionCanvas({ data, plan, activeId, write }: { data: PracticeBundle;
   const fn = plan.functions.find((f) => f.id === activeId) ?? plan.functions[0];
   const venue = data.catalogue.venues.find((v) => v.id === fn.venueId);
   const [city, setCity] = useState(venue?.city ?? plan.context.city);
-  const [locationOpen, setLocationOpen] = useState(!venue);
+  const [locationOpen, setLocationOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   useEffect(() => { if (!venue) write(withDefaultQuote(plan, data.catalogue, fn.id, city), fn.id); }, [venue, fn.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [extras, setExtras] = useState<string[]>(fn.selections.map((s) => s.categoryId).filter((c) => !CORE_STRIPS.some((core) => core === c)));
