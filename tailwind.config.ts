@@ -14,10 +14,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Georgia', 'serif'],
+        sans: ['Arial', 'system-ui', 'sans-serif'],
       },
       colors: {
+        editorial: { DEFAULT: "hsl(var(--editorial))", foreground: "hsl(var(--editorial-foreground))" },
+        "image-scrim": "hsl(var(--image-scrim))",
+        "image-ink": "hsl(var(--image-ink))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

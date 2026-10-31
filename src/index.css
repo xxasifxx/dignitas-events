@@ -8,13 +8,16 @@
 */
 
 /* Google Fonts with display=swap for faster text rendering */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap');
 
 @layer base {
   :root {
     /* Core palette - Cream & Charcoal */
-    --background: 40 30% 97%;
-    --foreground: 30 10% 15%;
+    --background: 60 8% 98%;
+    --foreground: 160 15% 14%;
+    --editorial: 156 23% 21%;
+    --editorial-foreground: 60 15% 97%;
+    --image-scrim: 160 18% 8%;
+    --image-ink: 60 10% 98%;
 
     /* Cards with warm undertones */
     --card: 40 25% 99%;
@@ -25,7 +28,7 @@
     --popover-foreground: 30 10% 15%;
 
     /* Primary - Rich Gold */
-    --primary: 38 70% 45%;
+    --primary: 156 23% 25%;
     --primary-foreground: 40 30% 98%;
 
     /* Secondary - Warm Stone */
@@ -34,7 +37,7 @@
 
     /* Muted - Soft Taupe */
     --muted: 35 12% 92%;
-    --muted-foreground: 30 8% 45%;
+    --muted-foreground: 150 5% 38%;
 
     /* Accent - Burnished Bronze */
     --accent: 32 45% 55%;
@@ -79,8 +82,8 @@
     --simulated: 280 25% 45%;
 
     /* Typography */
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Arial', system-ui, sans-serif;
 
     /* Shadows */
     --shadow-soft: 0 4px 20px -4px hsl(30 15% 12% / 0.08);
@@ -89,6 +92,8 @@
   }
 
   .dark {
+    --editorial: 156 23% 25%;
+    --editorial-foreground: 60 15% 97%;
     --background: 30 15% 8%;
     --foreground: 40 20% 92%;
 
@@ -98,7 +103,7 @@
     --popover: 30 12% 12%;
     --popover-foreground: 40 20% 92%;
 
-    --primary: 38 65% 55%;
+    --primary: 145 25% 65%;
     --primary-foreground: 30 15% 8%;
 
     --secondary: 30 10% 18%;
@@ -159,7 +164,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
-    @apply font-medium tracking-tight;
+    @apply font-medium;
+    letter-spacing: 0;
   }
 }
 
