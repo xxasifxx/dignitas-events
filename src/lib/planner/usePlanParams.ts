@@ -25,15 +25,16 @@ export function usePlanParams() {
     if (!ph || !token || !decoded.ok) return; // a plan that cannot load gets the broken-link page; nothing is merged
     const out = processReturn(token, ph);
     const f = activeId ?? undefined;
+    const language = params.get("lang") === "ur" ? { lang: "ur" } : {};
     if (out.result === "merged") {
       setNotice(out.reconfirm
         ? { tone: "warn", text: "Photography was added, but some of its prices need reconfirming. They are not counted until you reopen photography." }
         : { tone: "ok", text: "Photography was added to your plan." });
-      setParams({ p: out.token, ...(f ? { f } : {}) }, { replace: true });
+      setParams({ p: out.token, ...(f ? { f } : {}), ...language }, { replace: true });
     } else if (out.result === "rejected") {
       // Plan and any earlier photography stay exactly as they were: p is kept byte for byte.
       setNotice({ tone: "error", text: `We didn't add the photography selection because ${REJECT_TEXT[out.reason]}. Your plan has not changed.` });
-      setParams({ p: token, ...(f ? { f } : {}) }, { replace: true });
+      setParams({ p: token, ...(f ? { f } : {}), ...language }, { replace: true });
     }
   }, [ph, token, decoded.ok, activeId, setParams]);
 

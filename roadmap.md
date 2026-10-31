@@ -1,19 +1,19 @@
 # Current tasks
 
 - [x] Propose replacement information architecture and staged redesign review from the two October 31 briefs.
-- [ ] Apply approved amendments: verify WhatsApp configuration, review-only launch bypass and shared commitment terms.
-- [ ] First populated checkpoint: homepage, discovery, one venue, one decorator and event proposal; mobile and consequential change before expanding providers.
+- [x] Apply approved amendments: verify WhatsApp configuration, review-only launch bypass and shared commitment terms.
+- [x] First populated checkpoint: homepage, discovery, one venue, one decorator and event proposal; mobile and consequential change before expanding providers.
 - [ ] Coordinate a separate illustrative Photography runtime catalogue with three usable studios; full selection/return remains required (Photography builder dependency).
-- [ ] Render Dignitas entrance, discovery, three venue homes, distinct specialist homes, event plan and separate assistance/participation journeys.
-- [ ] Construct the Sialkot demonstration network, inventory and explicit relationship map; retain Lahore examples.
-- [ ] Implement and test declared inclusions, replacement credits, venue compatibility and staffing dependencies without changing photography ownership.
-- [ ] Prepare three editable starting plans; verify consequential revisions, English/Urdu and desktop/mobile continuity, sharing and fresh-browser restoration.
+- [ ] Wider provider/page expansion after owner review of the first five-surface checkpoint (awaiting design feedback).
+- [ ] Wider Sialkot inventory and relationship map after the early checkpoint; current Darbar/Aster/Signal inventory is documented (awaiting design feedback).
+- [ ] Explicit creditable inclusions and general staffing dependencies in expansion (awaiting early checkpoint review; owner replacement policy remains open).
+- [ ] Complete three starting events and full bilingual evidence lists in expansion (awaiting early checkpoint review and Photography catalogue).
 - [x] Close rendered review.
 - [x] Reconcile both builders' photography documents into contract v2.3.0 and one fixture file.
 - [x] Both builders validate contract v2.3.0 and the fixture file.
 - [x] Implement p2 token, outbound ctx and return handler.
 - [x] Events side of v2.3.0: p2 token with p1 reading, outbound ctx, return validation, photography-only merge, estimate rendering (fixtures pass).
-- [x] Countdown switched off on every page; practice listings still limited to review hosts.
+- [x] Latest amendment: countdown bypass only in development/review; public launch and catalogue controls preserved.
 - [ ] Browser round trip with Photography (waits on Photography's /match return flow and a published catalogue version to trust).
 - [ ] Confirm fixture checksum against Photography's copy (waits on Photography's SHA-256).
 - [ ] Decision: provider replacement policy (owner).

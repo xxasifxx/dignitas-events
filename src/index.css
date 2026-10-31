@@ -179,6 +179,15 @@
   .market[lang="ur"] h1, .market[lang="ur"] h2, .market[lang="ur"] h3 { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
   .market button { white-space: normal; }
   @media (max-width: 640px) { .market-hero { height: 420px; min-height: 0; } }
+  @media (max-width: 640px) and (max-height: 700px) {
+    .market-hero { height: 330px; }
+    .market-hero h1 { font-size: 36px; }
+    .market-hero .market-wrap { padding-top: 16px; padding-bottom: 20px; }
+    .market-hero p { margin-top: 10px; font-size: 14px; }
+    .market-hero p:first-child { margin-bottom: 6px; font-size: 10px; }
+    .market-hero p:last-child { font-size: 10px; }
+    .market-hero .mt-7, .market-hero .mt-6 { margin-top: 16px; }
+  }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .market * { transition-duration: 0s !important; animation: none !important; } }
   /* Premium text styles */
   .text-display {
