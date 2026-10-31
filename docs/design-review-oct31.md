@@ -78,4 +78,16 @@ Platinum-specific condition remains separate: “Studio leadership attendance av
 
 ## Expansion after the early checkpoint
 
+## Verification evidence
+
+- All 64 tests passed across six files, including the unchanged photography fixture suite and new demo commercial/navigation rules. Latest automatic check reported build OK.
+- Desktop browser journey: entrance → discovery → Darbar → space → proposal → Aster → add décor → proposal. Changing guests to 300 and replacing Sculptural Stage with Table & Entrance Story changed known subtotal from PKR 1,005,000 to PKR 905,000. Bespoke selection excluded its unknown amount, left PKR 840,000 known and displayed one awaiting quotation.
+- Clipboard share URL matched the current plan URL. A new browser context restored 300 guests and Table & Entrance Story with no existing storage.
+- Decorator-first entry retained Table & Entrance Story through venue selection into a Courtyard plan.
+- Two-function example displayed PKR 1,411,000, with lighting counted once at PKR 56,000 for two attendance days. Revised Nikah guest count preserved the active function.
+- Visit date and party-size edits left plan/function parameters unchanged. A damaged photography return displayed rejection, preserved the original plan and retained active Nikah.
+- Screenshots inspected for all five surfaces, lower venue/décor sections, assistance, Urdu and light/dark presentation. No horizontal overflow at 390×844 and 507×609. Images loaded; no page exceptions in the central journey. Dark navigation foreground verified after the theme transition completed.
+- Browser screenshots and reproduction scripts are in `/tmp/browser/market-review/`; they are internal verification evidence, not user deliverables.
+- Public launch enforcement and release exclusion are covered by automated host-matrix tests; successful cross-domain Photography return remains unverified and blocked on its explicit handoff.
+
 The wider three-venue market, Rana's distinct redesign, third decorator, other category homes, explicit creditable inclusions/general staffing dependencies and three complete starting events are not represented as finished. They follow review of this first connected slice. No changes to pricing laws or new engine for visual demonstrations were made.
