@@ -38,7 +38,7 @@ function Home({ data }: { data: PracticeBundle }) {
         <h1 className="max-w-2xl font-serif text-5xl leading-[1.08] md:text-7xl">Dignitas Events</h1>
         <p className="mt-5 max-w-lg text-lg leading-relaxed">{t("Find a place for your occasion. Bring the right people and services together around it.", "اپنی تقریب کے لیے جگہ تلاش کریں۔ موزوں کاروبار اور خدمات کو ساتھ لائیں۔")}</p>
         <div className="mt-7 flex flex-wrap gap-3"><Button asChild size="lg" variant="editorial"><a href={href("/explore")}>{t("Explore places & possibilities", "مقامات اور امکانات دیکھیں")}<ArrowRight /></a></Button><Button asChild size="lg" variant="imageOutline"><a href={href("/assist")}>{t("Plan with the Dignitas desk", "Dignitas کے ساتھ منصوبہ بنائیں")}<ArrowUpRight /></a></Button></div>
-        <p className="mt-5 text-xs text-image-ink/80">{t("Pictured: fictional Darbar Marquee. Prices and imagery are illustrative.", "تصویر: فرضی دربار مارکی۔ قیمتیں اور تصاویر مثالی ہیں۔")}</p>
+        <p className="mt-5 text-xs text-image-ink/80">{t("Pictured: Darbar Marquee, Sialkot.", "تصویر: دربار مارکی، سیالکوٹ۔")}</p>
       </div>
     </section>
     <section className="border-b border-border bg-card"><form className="market-wrap grid gap-4 py-6 sm:grid-cols-[1fr_1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); window.location.assign(href("/explore", { city, occasion, guests })); }}>
