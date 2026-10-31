@@ -20,10 +20,10 @@ describe("full vendor demonstration", () => {
     expect(new Set(offeringsAt(practice.catalogue, "glasshouse", "glasshouse-space", "catering").map((o) => o.providerId)).size).toBeGreaterThanOrEqual(4);
     expect(new Set(offeringsAt(practice.catalogue, "darbar", "darbar-hall", "catering").map((o) => o.providerId))).toEqual(new Set(["darbar"]));
   });
-  it("keeps review photography out of production config and public listings", () => {
+  it("keeps review photography out of production config and restricts public listings when the demo is disabled", () => {
     expect(PHOTOGRAPHY_CONFIG.trusted.current).toBeNull();
     expect(PHOTOGRAPHY_CONFIG.catalogues["review-photo-2026-10"]).toBeUndefined();
-    expect(catalogueSource({ dev: false, reviewBuild: false, hostname: "dignitas-events.com" })).toBe("none");
+    expect(catalogueSource({ dev: false, reviewBuild: false, hostname: "dignitas-events.com" }, false)).toBe("none");
   });
   it("stores undated studio coverage without inventing a date or subtotal", () => {
     const plan = chooseReviewPhotography(blankPlan("Sialkot", "nikah"), "demo-noor", "demo-story", ["f-nikah"]);

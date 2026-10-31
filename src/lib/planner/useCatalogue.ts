@@ -7,7 +7,7 @@ export type CatalogueState =
   | { status: "unavailable" }
   | { status: "ready"; data: PracticeBundle };
 
-/** Loads listings only when release readiness allows. Public hosts never fetch practice data. */
+/** Loads listings on demand only when the release or temporary demo controls allow. */
 export function useCatalogue(): CatalogueState {
   const [state, setState] = useState<CatalogueState>(() =>
     catalogueSource(currentReleaseContext()) === "practice" ? { status: "loading" } : { status: "unavailable" });

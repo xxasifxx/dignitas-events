@@ -1,7 +1,7 @@
 /**
- * PRACTICE DATA BUNDLE — development and review only.
+ * LABELLED DEMONSTRATION DATA BUNDLE.
  * Loaded on demand by useCatalogue() when release readiness allows practice
- * data, so public hosts never download it.
+ * data, including the owner's temporary public demonstration switch.
  */
 import { FIXTURE_CATALOGUE, WORKED_EXAMPLE } from "./fixtures";
 import { DEMO_CATALOGUE, DEMO_PAGES, DEMO_WEDDING, DEMO_OFFERS } from "./demo";

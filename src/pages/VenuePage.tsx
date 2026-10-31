@@ -1,3 +1,4 @@
+import { CatalogueImage } from "@/components/CatalogueImage";
 import { useState, type CSSProperties } from "react";
 import { ArrowRight, Car, UtensilsCrossed, DoorOpen, Users, Gem, Sprout, Sparkles, CalendarDays, Star, type LucideIcon } from "lucide-react";
 import { SiteShell, SimulatedBadge } from "@/components/SiteShell";
@@ -53,7 +54,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
   const sections: Record<string, JSX.Element> = {
     hero: (
       <section key="hero" className="relative mt-4 min-h-[440px] md:min-h-[62svh] overflow-hidden">
-        <img src={page.hero} alt={`${page.displayName} at dusk`} width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />
+        <CatalogueImage src={page.hero} sizes="100vw" loading="eager" fetchPriority="high" alt={`${page.displayName} at dusk`} width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-image-scrim/80 via-image-scrim/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-image-scrim/60 to-transparent" />
         <div className="relative mx-auto flex min-h-[440px] md:min-h-[62svh] max-w-6xl flex-col items-start justify-end px-5 pb-8 pt-8 text-image-ink">
@@ -85,7 +86,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
     ),
     chapters: (
       <section key="chapters" className="grid md:grid-cols-[3fr_2fr]">
-        <img src={chapter.img} alt={chapter.title} loading="lazy" width={1200} height={912} className="aspect-[4/3] h-full w-full object-cover md:aspect-auto md:min-h-[440px]" />
+        <CatalogueImage src={chapter.img} alt={chapter.title} loading="lazy" width={1200} height={912} className="aspect-[4/3] h-full w-full object-cover md:aspect-auto md:min-h-[440px]" />
         <div className="flex flex-col justify-center bg-card px-6 py-10 md:px-10">
           <p className="text-xs uppercase tracking-[0.2em] text-[hsl(var(--biz))]">Experience the venue</p>
           <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">From the first welcome to the final celebration.</h2>
@@ -116,7 +117,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
             const current = activeFn?.venueId === venue.id && activeFn.spaceId === s.id;
             return (
               <article key={s.id} className="overflow-hidden rounded-sm border border-border bg-card" data-space={s.id}>
-                {info && <img src={info.img} alt={s.name} loading="lazy" width={1200} height={912} className="aspect-[16/10] w-full object-cover" />}
+                {info && <CatalogueImage src={info.img} alt={s.name} loading="lazy" width={1200} height={912} className="aspect-[16/10] w-full object-cover" />}
                 <div className="p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-serif text-2xl">{s.name}</h3>
@@ -179,7 +180,7 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
     network: (
       <section key="network" className="mx-auto max-w-6xl px-5 pb-16">
         <div className="grid overflow-hidden rounded-sm bg-card md:grid-cols-2">
-          <img src={networkImg} alt="Décor by partners in the Dignitas network" loading="lazy" width={1200} height={800} className="aspect-[16/9] h-full w-full object-cover" />
+          <CatalogueImage src={networkImg} alt="Décor by partners in the Dignitas network" loading="lazy" width={1200} height={800} className="aspect-[16/9] h-full w-full object-cover" />
           <div className="flex flex-col justify-center p-6 md:p-10">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">In collaboration with Dignitas</p>
             <h2 className="mt-2 font-serif text-3xl">The people behind the setting.</h2>

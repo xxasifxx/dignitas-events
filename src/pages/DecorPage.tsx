@@ -1,3 +1,4 @@
+import { CatalogueImage } from "@/components/CatalogueImage";
 import { useState, type CSSProperties } from "react";
 import { ArrowRight, Leaf, MapPin } from "lucide-react";
 import { SiteShell, SimulatedBadge } from "@/components/SiteShell";
@@ -46,7 +47,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
   const sections: Record<string, JSX.Element> = {
     hero: (
       <section key="hero" className="mt-4">
-        <img src={page.hero} alt={`${page.displayName} installation`} width={1600} height={912} className="aspect-[16/9] w-full object-cover md:aspect-[16/6]" />
+        <CatalogueImage src={page.hero} sizes="100vw" loading="eager" fetchPriority="high" alt={`${page.displayName} installation`} width={1600} height={912} className="aspect-[16/9] w-full object-cover md:aspect-[16/6]" />
         <div className="mx-auto max-w-6xl px-5">
           <div className="relative flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="bg-background pt-6 md:-mt-20 md:max-w-xl md:pr-10 md:pt-8 md:pl-6 md:-ml-6">
@@ -73,7 +74,7 @@ export default function DecorPage({ page, data }: { page: DecorPageData; data: P
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {page.galleries.map((g) => (
             <figure key={g.title}>
-              <img src={g.img} alt={g.title} loading="lazy" width={1200} height={912} className="aspect-[16/10] w-full object-cover" />
+              <CatalogueImage src={g.img} alt={g.title} loading="lazy" width={1200} height={912} className="aspect-[16/10] w-full object-cover" />
               <figcaption className="mt-3"><span className="block font-serif text-lg">{g.title}</span><span className="mt-2 block h-px w-10 bg-primary" /><span className="mt-2 block text-sm text-muted-foreground">{g.text}</span></figcaption>
             </figure>
           ))}
