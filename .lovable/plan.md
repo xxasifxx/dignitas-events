@@ -4,7 +4,7 @@
 
 Dignitas connects venues and specialist businesses into an event customers can understand, revise and take forward for confirmed quotations. The venue is the primary anchor, not a mandatory first questionnaire. Décor-first discovery, direct business entry and assistance all feed the same developing event.
 
-This replaces the old consultation-led architecture. The review will be a populated, usable experience, not a set of disconnected restyled pages. No publication or deployment. The countdown stays off; fictional inventory remains restricted to development and review.
+Approved as the demonstration basis on October 31, 2026, with the five targeted owner amendments incorporated below. This replaces the old consultation-led architecture. The review will be a populated, usable experience, not a set of disconnected restyled pages. No publication or deployment. Countdown bypass is limited to development/review; public hosts retain launch controls. Fictional inventory remains restricted to development and review regardless of countdown expiry or demonstration completion.
 
 ## 1. Information architecture
 
@@ -82,7 +82,9 @@ All new businesses are fictional and explicitly labelled. These are proposed sam
 | Transport | CityLink Events | Declared vehicle capacity, trip quantities and time/overtime terms |
 | Photography | Three Budget/Standard/Cinematic identities coordinated with Photography | Supplied through the shared authoritative model only; blocked pending their catalogue/configuration |
 
-Each non-photography provider receives a recognisable public home, distinct relevant imagery, service area, developed offerings and a route into the event. Generate clearly illustrative venue/work images as a cohesive set; do not attribute the same existing wedding photographs to unrelated fictional providers.
+Each non-photography provider receives a recognisable public home, distinct relevant imagery, service area, developed offerings and a route into the event. Generate clearly illustrative venue/work images as a cohesive set; do not attribute the same existing wedding photographs to unrelated fictional providers. Begin with developed Darbar and Aster content, not every provider page: the early rendered checkpoint includes homepage, discovery, one venue, one decorator and a populated proposal together, mobile included, plus a consequential selection change. Expand the remaining providers after this design checkpoint.
+
+Photography has an explicit outstanding deliverable: coordinate a separate, clearly illustrative runtime catalogue with its builder, containing three sample studios and usable offerings under the agreed schema. Do not repurpose integration fixtures or maintain an Events-owned photography catalogue. Continue the other demonstration work while it is prepared; the full completed demonstration still requires photography selection and a validated browser return.
 
 ### Relationships that make choices consequential
 
@@ -102,11 +104,11 @@ Each non-photography provider receives a recognisable public home, distinct rele
 
 **Corporate gathering:** a corporate room, appropriate catering format, sound/staging, staffing and hosting; objective and audience questions rather than recycled wedding copy.
 
-All three are editable plans, not fixed showcases. A fourth tested entry begins at a decorator's work, retains the offering of interest and finds a compatible venue.
+All three are editable plans, not fixed showcases. A fourth tested entry begins at a decorator's work, retains the offering of interest and finds a compatible venue. Represent each shared commitment once and derive charges from its declared coverage, quantities and terms; a commitment may cover multiple attendance days, shifts or units, not necessarily one flat charge.
 
 ## 5. Assistance, participation and language
 
-Assistance asks separately about occasion, desired outcome, aesthetic direction and support needed, branching from the customer's known venue/dates or objective/audience. Preserve the existing plan and avoid mandatory narrative typing. Hand over the selections and missing decisions through the existing Dignitas WhatsApp desk, +92 309 161 7191.
+Assistance asks separately about occasion, desired outcome, aesthetic direction and support needed, branching from the customer's known venue/dates or objective/audience. Preserve the existing plan and avoid mandatory narrative typing. Hand over the selections and missing decisions through the existing Dignitas WhatsApp desk. Authoritative runtime configuration: WHATSAPP_NUMBER in src/lib/whatsapp.ts is 923091617191, matching the settled R2 central-desk decision in docs/build-plan.md line 3 (+92 309 161 7191). Reuse that configuration; do not duplicate a destination in new flows.
 
 Participation collects business identity, service area, work, capabilities, offerings and relationships in its own flow. It prepares a review brief; submission does not establish membership or verification. No account system, automated onboarding or stored applications are implied.
 
@@ -130,8 +132,8 @@ English and Urdu cover the principal discovery → provider → selection → pl
 3. Render entrance and discovery, followed by the three venue homes and distinct specialist presentations.
 4. Rebuild the proposal around the validated calculations; add venue-change previews, contextual alternatives and missing-scope remedies.
 5. Complete assistance, separate participation and legacy-entry transitions.
-6. Exercise desktop and mobile journeys with screenshots of upper and lower sections, both themes and Urdu. Check text fit, framing, image loading and control continuity.
+6. First show the early populated five-surface checkpoint with desktop/mobile screenshots and a consequential décor or venue selection change before expanding every provider page. Then exercise the wider desktop and mobile journeys with screenshots of upper and lower sections, both themes and Urdu. Check text fit, framing, image loading and control continuity.
 7. Verify all exposed offerings have necessary data; test credits, included bundles, staffing, compatibility, guest-count changes, shared billing and incomplete totals. Run existing planner/integration tests unchanged alongside new rule tests.
-8. Share each representative plan into a fresh browser context; verify all functions, selections, context and active function restore. Test malformed/rejected returns, provider-first entry and visit separation. Check public-release boundaries and countdown absence.
+8. Share each representative plan into a fresh browser context; verify all functions, selections, context and active function restore. Test malformed/rejected returns, provider-first entry and visit separation. Check public-release boundaries, countdown bypass in review and countdown enforcement on public hosts before launch.
 
 The review will distinguish working behaviour from blocked integration. Photography catalogue, its three coordinated studios, successful cross-site return and checksum equality require Photography's configuration and SHA-256. Track the original four owner decisions unchanged: provider replacement, historical catalogue acceptance, the five draft booking-condition texts, and real studio/listing evidence. Nothing in this design approves them.
