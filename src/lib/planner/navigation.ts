@@ -12,7 +12,8 @@ export function journeyHref(path: string, search: string, extra: Record<string, 
     if (key === "interest" && value && !/^[a-z0-9-]{1,64}$/.test(value)) { params.delete(key); continue; }
     if (value) params.set(key, value); else params.delete(key);
   }
-  const query = params.size ? `?${params}` : "";
+  const encoded = params.toString();
+  const query = encoded ? `?${encoded}` : "";
   if (hostname && (hostname === "dignitas-events.com" || hostname.endsWith(".dignitas-events.com"))) {
     const provider = /^\/(venues|decor)\/([a-z0-9-]+)$/.exec(path);
     return provider ? `https://${provider[2]}.dignitas-events.com/${query}` : `https://dignitas-events.com${path}${query}`;
