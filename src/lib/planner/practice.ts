@@ -20,10 +20,13 @@ import sound from "@/assets/demo/planner-sound.webp";
 import dhol from "@/assets/demo/planner-dhol.webp";
 import kids from "@/assets/demo/planner-kids.webp";
 import { EXTRA_STRIPS, SERVICE_LABELS } from "./visual";
+import { expandedReview } from "./review-inventory";
+import { REVIEW_PHOTOGRAPHY_CONFIG, REVIEW_STUDIOS, REVIEW_PACKAGES, chooseReviewPhotography, removePhotographyCoverage } from "./review-photography";
 
 const supplements: Offering[] = EXTRA_STRIPS.filter((id) => id !== "lighting" && id !== "transport").map((categoryId) => ({ id: `review-${categoryId}`, providerId: "review-specialists", categoryId, label: SERVICE_LABELS[categoryId][0], scope: "per-function" as const, price: { kind: "quotation-required" as const } }));
 const stories: Record<string, { image: string; summary: string; ur: string; includes: readonly string[] }> = {
   ...DEMO_OFFERS,
+  ...expandedReview.stories,
   "darbar-family-menu": { ...DEMO_OFFERS["darbar-family-menu"], image: catering },
   "darbar-dinner-menu": { ...DEMO_OFFERS["darbar-dinner-menu"], image: catering },
   "signal-courtyard": { ...DEMO_OFFERS["signal-courtyard"], image: sound },
@@ -86,9 +89,10 @@ const PAGES: ProviderPage[] = [
 ];
 
 export const practice = { catalogue: { ...DEMO_CATALOGUE,
-  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster"), { id: "review-specialists", displayName: "Illustrative specialist brief · unassigned", route: "dignitas-managed" as const }],
-  venues: [...DEMO_CATALOGUE.venues, ...FIXTURE_CATALOGUE.venues],
+  photographyConfig: REVIEW_PHOTOGRAPHY_CONFIG,
+  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster"), ...expandedReview.providers, { id: "review-specialists", displayName: "Illustrative specialist brief · unassigned", route: "dignitas-managed" as const }],
+  venues: [...DEMO_CATALOGUE.venues, ...expandedReview.venues, ...FIXTURE_CATALOGUE.venues],
   rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules],
-  offerings: [...DEMO_CATALOGUE.offerings, ...FIXTURE_CATALOGUE.offerings, ...supplements],
-}, sample: DEMO_WEDDING, stories, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...PAGES.filter((p) => p.slug !== "aster")] };
+  offerings: [...DEMO_CATALOGUE.offerings, ...expandedReview.offerings, ...FIXTURE_CATALOGUE.offerings, ...supplements],
+}, photography: { studios: REVIEW_STUDIOS, packages: REVIEW_PACKAGES, choose: chooseReviewPhotography, removeCoverage: removePhotographyCoverage }, sample: DEMO_WEDDING, stories, legacySample: WORKED_EXAMPLE, pages: [...DEMO_PAGES, ...expandedReview.pages, ...PAGES.filter((p) => p.slug !== "aster")] };
 export type PracticeBundle = typeof practice;
