@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { entries, generateSitemap } from "./sitemap-entries.mjs";
+import { entries, generateSitemap } from "../../scripts/sitemap-entries.mjs";
 
 describe("public sitemap release boundaries", () => {
   it("lists only the public entrance while listings remain unapproved", () => {
@@ -15,6 +15,6 @@ describe("public sitemap release boundaries", () => {
     expect(generateSitemap()).not.toContain("<lastmod>");
   });
   it("keeps the served sitemap in sync with the approved entries", () => {
-    expect(readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8")).toBe(generateSitemap());
+    expect(readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8")).toBe(generateSitemap());
   });
 });
