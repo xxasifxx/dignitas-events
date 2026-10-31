@@ -21,9 +21,9 @@ export const DEMO_OFFERS = {
 export const DEMO_CATALOGUE: Catalogue = {
   version: "demo-sialkot-2026-10", simulated: true,
   providers: [
-    { id: "darbar", displayName: "Darbar Marquee (fictional)", route: "sovereign-direct" },
-    { id: "aster", displayName: "Aster Décor (illustrative)", route: "dignitas-managed" },
-    { id: "signal-works", displayName: "Signal Works (fictional)", route: "sovereign-direct" },
+    { id: "darbar", displayName: "Darbar Marquee", route: "sovereign-direct" },
+    { id: "aster", displayName: "Aster Décor", route: "dignitas-managed" },
+    { id: "signal-works", displayName: "Signal Works", route: "sovereign-direct" },
   ],
   venues: [{ id: "darbar", providerId: "darbar", name: "Darbar Marquee", city: "Sialkot", spaces: [
     { id: "darbar-hall", name: "The Main Hall", capacity: 500 }, { id: "darbar-courtyard", name: "The Courtyard", capacity: 150 },
@@ -47,12 +47,12 @@ export const DEMO_CATALOGUE: Catalogue = {
 };
 
 export const DEMO_PAGES: ProviderPage[] = [
-  { kind: "venue", slug: "darbar", providerId: "darbar", venueId: "darbar", displayName: "Darbar Marquee", tagline: "A hall for the family. A courtyard for the close circle.", location: "Sialkot · fictional review venue", hero: hall, accent: "156 23% 25%", sections: ["hero", "chapters", "spaces", "hosting", "network", "visit"],
+  { kind: "venue", slug: "darbar", providerId: "darbar", venueId: "darbar", displayName: "Darbar Marquee", tagline: "A hall for the family. A courtyard for the close circle.", location: "Sialkot", hero: hall, accent: "156 23% 25%", sections: ["hero", "chapters", "spaces", "hosting", "network", "visit"],
     chapters: [{ title: "Gather in the Main Hall", text: "A single-level hall, shared dining space and a clear view of the stage.", img: hall }, { title: "A smaller gathering outside", text: "An enclosed courtyard for up to 150; a weather decision is required.", img: courtyard }],
     spaces: { "darbar-hall": { img: hall, summary: "Indoor dining and celebration for 100–500 guests.", features: ["House sound with operator", "Five-hour access", "In-house catering only"] }, "darbar-courtyard": { img: courtyard, summary: "An outdoor setting for 50–150 guests.", features: ["Four-hour access", "Weather cover quoted separately", "Sound available separately"] } },
-    hosting: [{ title: "Catering", text: "In-house menus only; service crew and crockery included." }, { title: "Décor", text: "Aster is accepted in this fictional network. Stage scale must fit the space." }, { title: "House services", text: "Hall sound includes its operator. Standard dressing has no replacement credit." }, { title: "Outdoor decisions", text: "Courtyard cover is quotation-required; weather arrangements need confirmation." }],
+    hosting: [{ title: "Catering", text: "In-house menus only; service crew and crockery included." }, { title: "Décor", text: "Aster is accepted here. Stage scale must fit the space." }, { title: "House services", text: "Hall sound includes its operator. Standard dressing has no replacement credit." }, { title: "Outdoor decisions", text: "Courtyard cover is quotation-required; weather arrangements need confirmation." }],
   },
-  { kind: "decor", slug: "aster", providerId: "aster", displayName: "Aster Décor", tagline: "Flowers with structure. Settings with room to gather.", location: "Sialkot · illustrative provider", hero: stage, accent: "156 23% 25%", sections: ["hero", "galleries", "offerings", "enquire"], galleries: [{ title: "The Sculptural Stage", text: "A 24-foot installation with white florals, foliage and pale stone forms.", img: stage }, { title: "Table & Entrance Story", text: "Low arrangements preserve conversation and sightlines.", img: tables }], offeringDetails: {
+  { kind: "decor", slug: "aster", providerId: "aster", displayName: "Aster Décor", tagline: "Flowers with structure. Settings with room to gather.", location: "Sialkot", hero: stage, accent: "156 23% 25%", sections: ["hero", "galleries", "offerings", "enquire"], galleries: [{ title: "The Sculptural Stage", text: "A 24-foot installation with white florals, foliage and pale stone forms.", img: stage }, { title: "Table & Entrance Story", text: "Low arrangements preserve conversation and sightlines.", img: tables }], offeringDetails: {
     "aster-sculptural": { summary: DEMO_OFFERS["aster-sculptural"].summary, includes: [...DEMO_OFFERS["aster-sculptural"].includes], replaces: "The venue's standard stage dressing. No deductible credit.", leavesInPlace: "House sound, tables, linen and menu.", scale: "24 ft; Main Hall only" },
     "aster-table-story": { summary: DEMO_OFFERS["aster-table-story"].summary, includes: [...DEMO_OFFERS["aster-table-story"].includes], replaces: "Table centrepieces and entrance treatment.", leavesInPlace: "The standard stage, house sound and catering.", scale: "15 tables; hall or courtyard" },
     "aster-bespoke": { summary: DEMO_OFFERS["aster-bespoke"].summary, includes: [...DEMO_OFFERS["aster-bespoke"].includes], replaces: "Determined in the agreed design.", leavesInPlace: "Confirmed after design review.", scale: "Quotation required" },

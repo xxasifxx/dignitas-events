@@ -93,3 +93,30 @@ describe("visual function planning", () => {
     expect(out.indicativeTotal).toBe(1411000);
   });
 });
+import { addNamedFunction, EXTRA_GROUPS, kindForName } from "./visual";
+describe("named functions", () => {
+  it("accepts any name and keeps it through the share link", () => {
+    const out = addNamedFunction(null, cat, { name: "Qawwali night", city: "Sialkot", guests: 220 });
+    const f = out.plan.functions[0];
+    expect(f.label).toBe("Qawwali night");
+    expect(f.kind).toBe("other");
+    expect(f.guests).toBe(220);
+    const back = decodePlan(encodePlan(out.plan));
+    expect(back.ok && back.plan.functions[0].label).toBe("Qawwali night");
+  });
+  it("a known name maps to its kind", () => {
+    expect(kindForName("Bari Mehndi")).toBe("mehndi");
+  });
+  it("a new function gets its own city and guests, not the previous one's", () => {
+    const first = addNamedFunction(null, cat, { name: "Nikah", city: "Sialkot", guests: 150 });
+    const otherCity = cat.venues.find((v) => v.city !== "Sialkot")?.city;
+    if (!otherCity) return;
+    const out = addNamedFunction(first.plan, cat, { name: "Walima", city: otherCity, guests: 400 });
+    const f = out.plan.functions.find((x) => x.id === out.functionId)!;
+    expect(cat.venues.find((v) => v.id === f.venueId)?.city).toBe(otherCity);
+    expect(f.guests).toBe(400);
+  });
+  it("every add-on appears in exactly one group", () => {
+    expect(EXTRA_GROUPS.flatMap((g) => g.items).sort()).toEqual([...EXTRA_STRIPS].sort());
+  });
+});

@@ -30,8 +30,8 @@ const stories: Record<string, { image: string; summary: string; ur: string; incl
   "darbar-family-menu": { ...DEMO_OFFERS["darbar-family-menu"], image: catering },
   "darbar-dinner-menu": { ...DEMO_OFFERS["darbar-dinner-menu"], image: catering },
   "signal-courtyard": { ...DEMO_OFFERS["signal-courtyard"], image: sound },
-  "review-dholki": { image: dhol, summary: "Illustrative dhol team. Performers, duration and venue permission need a quotation.", ur: "مثالی ڈھول ٹیم۔ فنکار، وقت اور مقام کی اجازت کی تصدیق درکار۔", includes: ["Performers and duration to be agreed"] },
-  "review-children": { image: kids, summary: "Illustrative inflatable hire. Size, supervision, power and safety arrangements require confirmation.", ur: "مثالی باؤنس ہاؤس۔ سائز، نگرانی، بجلی اور حفاظت کی تصدیق درکار۔", includes: ["Size, supervision and safety to be agreed"] },
+  "review-dholki": { image: dhol, summary: "Dhol team. Performers, duration and venue permission need a quotation.", ur: "مثالی ڈھول ٹیم۔ فنکار، وقت اور مقام کی اجازت کی تصدیق درکار۔", includes: ["Performers and duration to be agreed"] },
+  "review-children": { image: kids, summary: "Inflatable hire. Size, supervision, power and safety arrangements require confirmation.", ur: "مثالی باؤنس ہاؤس۔ سائز، نگرانی، بجلی اور حفاظت کی تصدیق درکار۔", includes: ["Size, supervision and safety to be agreed"] },
 };
 
 const PAGES: ProviderPage[] = [
@@ -90,7 +90,7 @@ const PAGES: ProviderPage[] = [
 
 export const practice = { catalogue: { ...DEMO_CATALOGUE,
   photographyConfig: REVIEW_PHOTOGRAPHY_CONFIG,
-  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster"), ...expandedReview.providers, { id: "review-specialists", displayName: "Illustrative specialist brief · unassigned", route: "dignitas-managed" as const }],
+  providers: [...DEMO_CATALOGUE.providers, ...FIXTURE_CATALOGUE.providers.filter((p) => p.id !== "aster"), ...expandedReview.providers, { id: "review-specialists", displayName: "Specialist brief", route: "dignitas-managed" as const }],
   venues: [...DEMO_CATALOGUE.venues, ...expandedReview.venues, ...FIXTURE_CATALOGUE.venues],
   rules: [...DEMO_CATALOGUE.rules, ...FIXTURE_CATALOGUE.rules],
   offerings: [...DEMO_CATALOGUE.offerings, ...expandedReview.offerings, ...FIXTURE_CATALOGUE.offerings, ...supplements],

@@ -18,7 +18,7 @@ export function MarketShell({ children, business, category }: { children: ReactN
   const { ur, t, href, location } = useMarketLanguage();
   const hasPlan = new URLSearchParams(location.search).has("p");
   return <div dir={ur ? "rtl" : "ltr"} lang={ur ? "ur" : "en"} className="market min-h-screen bg-background text-foreground">
-    <div className="border-b border-border bg-secondary/50 px-5 py-2 text-center text-xs text-muted-foreground">{t("DESIGN REVIEW · Fictional businesses, illustrative prices. Nothing is booked.", "ڈیزائن جائزہ · فرضی کاروبار اور مثالی قیمتیں۔ کوئی بکنگ نہیں ہوئی۔")}</div>
+    <div className="border-b border-border bg-secondary/50 px-5 py-2 text-center text-xs text-muted-foreground">{t("Demo marketplace · sample businesses and prices", "نمونہ مارکیٹ · مثالی کاروبار اور قیمتیں")}</div>
     <header className="market-header market-wrap flex flex-wrap items-center justify-between gap-2 py-3">
       <a href={href("/")} className="flex min-w-0 items-center gap-2" aria-label="Dignitas home">
         <img src={logo} alt="" width={80} height={80} className={business ? "h-10 w-10 object-contain" : "h-11 w-11 object-contain"} />
