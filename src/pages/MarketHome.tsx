@@ -1,3 +1,4 @@
+import { CatalogueImage } from "@/components/CatalogueImage";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ function Home({ data }: { data: PracticeBundle }) {
   ].map(([name, category]) => [name, exampleEstimate.lines.filter((l) => category === "production" ? ["sound", "lighting"].includes(l.categoryId) : l.categoryId === category).reduce((sum, l) => sum + (l.amount ?? 0), 0)] as const);
   return <MarketShell><main>
     <section className="market-hero relative overflow-hidden">
-      <img src={venue.hero} alt="Darbar's hall, dining layout and stage" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <CatalogueImage src={venue.hero} sizes="100vw" loading="eager" fetchPriority="high" alt="Darbar's hall, dining layout and stage" width={1536} height={1024} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-image-scrim/85 via-image-scrim/40 to-image-scrim/10" />
       <div className="market-wrap relative flex h-full flex-col justify-end pb-12 pt-12 text-image-ink">
         <p className="mb-4 flex items-center gap-2 text-xs uppercase"><MapPin className="h-4 w-4" />{t("Sialkot, Pakistan · an illustrative local market", "سیالکوٹ، پاکستان · مثالی مقامی مارکیٹ")}</p>
