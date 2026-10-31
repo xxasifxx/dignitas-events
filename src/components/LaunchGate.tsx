@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { getLaunchState } from "@/lib/launch";
+import { getLaunchState, isSiteOpen } from "@/lib/launch";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import logo from "@/assets/logo-mark.png";
 
@@ -8,7 +8,7 @@ export function LaunchGate({ children }: { children: ReactNode }) {
   const countdown = getLaunchState(now);
 
   useEffect(() => {
-    if (countdown.launched) return;
+    if (isSiteOpen(now)) return;
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     const refresh = () => setNow(Date.now());
     document.addEventListener("visibilitychange", refresh);
@@ -16,9 +16,9 @@ export function LaunchGate({ children }: { children: ReactNode }) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [countdown.launched]);
+  }, [countdown.launched, now]);
 
-  if (countdown.launched) return <>{children}</>;
+  if (isSiteOpen(now)) return <>{children}</>;
 
   const units = [
     { label: "Days", value: countdown.days },

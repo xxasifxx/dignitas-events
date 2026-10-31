@@ -18,7 +18,7 @@ export function PlanChip({ plan, activeId, token, cat }: { plan: EventPlan | nul
       data-testid="plan-chip"
       className="rounded-full border border-primary/40 bg-card px-3 py-1 text-xs hover:border-primary"
     >
-      <span className="capitalize font-medium">{fn.kind}</span> · {space?.name ?? venue?.name} · {rs(functionSubtotal(est, fn.id))} indicative · Open plan →
+      <span className="font-medium">{fn.label}</span> · {space?.name ?? venue?.name} · {rs(functionSubtotal(est, fn.id))} indicative · Open plan →
     </a>
   );
 }

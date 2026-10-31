@@ -11,3 +11,11 @@ export function getLaunchState(now: number) {
     seconds: remaining % 60,
   };
 }
+/**
+ * Owner directive (2026-10-31): the countdown is off so every page opens as it
+ * will after launch. LAUNCH_AT stays the launch date. Release readiness, not
+ * this switch, still decides whether practice listings appear on public hosts.
+ */
+export const COUNTDOWN_ENABLED = false;
+
+export const isSiteOpen = (now: number) => !COUNTDOWN_ENABLED || getLaunchState(now).launched;

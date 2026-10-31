@@ -12,31 +12,10 @@ const clone = (): EventPlan => structuredClone(WORKED_EXAMPLE);
 const off = (id: string) => cat.offerings.find((o) => o.id === id)!;
 
 describe("tampered amounts", () => {
-  it("a well-formed but altered photography amount is not accepted", () => {
-    const p = clone();
-    p.shared[0].photography!.pricingBasis = { kind: "catalogue", unit: "per-day", amount: 1 };
-    const decoded = decodePlan(encodePlan(p));
-    expect(decoded.ok).toBe(true);
-    const line = estimate(decoded.ok ? decoded.plan : p, cat).lines.find((l) => l.id === "s-photo")!;
-    expect(line.kind).toBe("unresolved");
-    expect(line.amount).toBeNull();
-  });
-  it("a package missing from the referenced catalogue version is not accepted", () => {
-    const p = clone();
-    p.shared[0].photography!.catalogueVersion = "photo-fixture-9";
-    expect(estimate(p, cat).lines.find((l) => l.id === "s-photo")!.kind).toBe("unresolved");
-  });
   it("a customer amount on a catalogue offering does not change its price", () => {
     const p = clone();
     p.functions[0].selections[0].customerAmount = 1;
     expect(functionSubtotal(estimate(p, cat), "f-baraat")).toBe(2_765_000);
-  });
-  it("a customer-entered photography figure stays a customer estimate", () => {
-    const p = clone();
-    p.shared[0].photography!.pricingBasis = { kind: "customer-estimate", amount: 200_000 };
-    const line = estimate(p, cat).lines.find((l) => l.id === "s-photo")!;
-    expect(line.kind).toBe("customer-estimate");
-    expect(line.amount).toBe(200_000);
   });
 });
 

@@ -122,9 +122,9 @@ export default function VenuePage({ page, data }: { page: VenuePageData; data: P
                   </div>
                   {info && <p className="mt-1 text-sm text-muted-foreground">{info.summary}</p>}
                   {info && <ul className="mt-3 space-y-1 text-sm">{info.features.map((f) => <li key={f}>· {f}</li>)}</ul>}
-                  {current && <p className="mt-3 text-sm text-[hsl(var(--biz))]">Your <span className="capitalize">{activeFn!.kind}</span> is planned here.</p>}
+                  {current && <p className="mt-3 text-sm text-[hsl(var(--biz))]">Your {activeFn!.label} is planned here.</p>}
                   <Button className={cn("mt-4 w-full rounded-sm", accent)} onClick={() => planHere(s.id)}>
-                    {plan ? `Plan your ${activeFn?.kind ?? "event"} here` : "Plan your event here"}
+                    {plan ? `Plan your ${activeFn?.label ?? "event"} here` : "Plan your event here"}
                   </Button>
                   <p className="mt-2 text-xs text-muted-foreground">Opens your event plan with {s.name} selected. Nothing is booked.</p>
                 </div>

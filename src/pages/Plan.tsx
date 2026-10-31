@@ -11,7 +11,8 @@ import type { PracticeBundle } from "@/lib/planner/practice";
 import type { EventPlan, FunctionKind } from "@/lib/planner/types";
 import { useCatalogue } from "@/lib/planner/useCatalogue";
 import { usePlanParams } from "@/lib/planner/usePlanParams";
-import { PHOTOGRAPHY_CONTRACT_STATUS } from "@/lib/planner/photography";
+import { PHOTOGRAPHY_CONFIG, PHOTOGRAPHY_CONTRACT_STATUS, PHOTOGRAPHY_CONTRACT_VERSION } from "@/lib/planner/photography";
+import { outboundUrl, planRefFor, returnHostFor } from "@/lib/planner/photo-transport";
 import { cn } from "@/lib/utils";
 
 const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
@@ -21,12 +22,18 @@ const KIND_LABEL: Record<LineKind, string> = {
   "customer-estimate": "Your estimate",
   "quotation-required": "Awaiting quotation",
   unresolved: "Needs attention",
+  reference: "Benchmark only",
+  included: "Included",
+  reconfirm: "Reconfirm required",
 };
 const KIND_STYLE: Record<LineKind, string> = {
   catalogue: "border-price-catalogue/40 text-price-catalogue",
   "customer-estimate": "border-price-estimate/40 text-price-estimate",
   "quotation-required": "border-price-quotation/40 text-price-quotation",
   unresolved: "border-destructive/40 text-destructive",
+  reference: "border-border text-muted-foreground",
+  included: "border-price-catalogue/40 text-price-catalogue",
+  reconfirm: "border-price-quotation/40 text-price-quotation",
 };
 const ERROR_TEXT = {
   "unsupported-version": "This plan link was made by a newer or older version of the planner.",
@@ -42,7 +49,7 @@ function Line({ line }: { line: EstimateLine }) {
         <p className="font-medium">{line.label}</p>
         <p className="text-sm text-muted-foreground">{line.calculation}</p>
         <p className="text-xs text-muted-foreground">
-          Source: {line.provenance.source === "photography-contract" ? `photography partner (contract ${PHOTOGRAPHY_CONTRACT_STATUS})` : "catalogue"} · version {line.provenance.catalogueVersion}
+          Source: {line.provenance.source === "photography-contract" ? `photography partner (contract ${PHOTOGRAPHY_CONTRACT_VERSION}, ${PHOTOGRAPHY_CONTRACT_STATUS})` : "catalogue"} · version {line.provenance.catalogueVersion}
           {line.provenance.simulated && " · simulated"}
         </p>
         {line.issues.map((i) => <p key={i} className="text-sm text-destructive">{i}</p>)}
@@ -63,7 +70,7 @@ export default function Plan() {
 
 function Planner({ data }: { data: PracticeBundle }) {
   const cat = data.catalogue;
-  const { decoded, plan, activeId, token, write, setActive, clear } = usePlanParams();
+  const { decoded, plan, activeId, token, write, setActive, clear, notice } = usePlanParams();
   const [copied, setCopied] = useState(false);
   const host = window.location.hostname;
 
@@ -123,11 +130,18 @@ function Planner({ data }: { data: PracticeBundle }) {
         </div>
         <p className="mt-2 text-sm text-muted-foreground">Prices shown are illustrative test figures, not approved provider prices.</p>
 
+        {notice && (
+          <p role="status" data-testid="plan-notice" className={cn("mt-4 rounded-md border p-3 text-sm",
+            notice.tone === "ok" ? "border-price-catalogue/40" : notice.tone === "warn" ? "border-price-quotation/40 text-price-quotation" : "border-destructive/40 text-destructive")}>
+            {notice.text}
+          </p>
+        )}
+
         <div className="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Functions">
           {plan.functions.map((f) => (
             <button key={f.id} role="tab" aria-selected={f.id === fn.id} onClick={() => setActive(f.id)}
-              className={cn("rounded-full border px-4 py-1.5 text-sm capitalize", f.id === fn.id ? "border-foreground bg-foreground text-background" : "border-border")}>
-              {f.kind} · {rs(functionSubtotal(est, f.id))}
+              className={cn("rounded-full border px-4 py-1.5 text-sm", f.id === fn.id ? "border-foreground bg-foreground text-background" : "border-border")}>
+              {f.label} · {rs(functionSubtotal(est, f.id))}
             </button>
           ))}
           <select aria-label="Add a function" className="rounded-full border border-dashed border-border bg-background px-3 py-1.5 text-sm" value=""
@@ -138,7 +152,7 @@ function Planner({ data }: { data: PracticeBundle }) {
         </div>
 
         <section className="mt-6 rounded-lg border border-border bg-card p-5" data-function={fn.id}>
-          <h2 className="font-serif text-3xl capitalize">{fn.kind}</h2>
+          <h2 className="font-serif text-3xl">{fn.label}</h2>
           <p className="text-sm text-muted-foreground">
             {venuePage ? <a className="underline underline-offset-4" href={surfaceHref({ page: "venue", slug: venuePage.slug }, { p: token, f: fn.id }, host, "spaces")}>{venuePage.displayName}</a> : venue?.name}
             {space && ` · ${space.name} (up to ${space.capacity})`}
@@ -196,11 +210,13 @@ function Planner({ data }: { data: PracticeBundle }) {
             <ul className="mt-2">
               {est.lines.filter((l) => l.owner === "shared").map((l) => {
                 const covers = plan.shared.find((s) => s.id === l.id)?.covers ?? [];
-                return <div key={l.id}><Line line={l} /><p className="-mt-2 pb-2 text-xs text-muted-foreground">Covers: {covers.map((c) => plan.functions.find((f) => f.id === c)?.kind ?? c).join(", ")}</p></div>;
+                return <div key={l.id}><Line line={l} /><p className="-mt-2 pb-2 text-xs text-muted-foreground">Covers: {covers.map((c) => plan.functions.find((f) => f.id === c)?.label ?? c).join(", ")}</p></div>;
               })}
             </ul>
           </section>
         )}
+
+        <PhotographyPanel plan={plan} fnId={fn.id} venueName={(id) => cat.venues.find((v) => v.id === id)?.name ?? id} />
 
         {est.blocking.length > 0 && (
           <section className="mt-6 rounded-lg border border-destructive/40 p-4 text-sm text-destructive" role="alert">
@@ -215,7 +231,7 @@ function Planner({ data }: { data: PracticeBundle }) {
             <p className="text-xs sm:text-sm"><span className="text-price-catalogue">Catalogue</span> {rs(est.catalogueTotal)} · <span className="text-price-estimate">Your estimates</span> {rs(est.estimateTotal)}</p>
             <p className="font-medium">
               {est.complete ? "Total" : "Indicative so far"} {rs(est.indicativeTotal)}
-              {!est.complete && <span className="text-price-quotation"> · incomplete{est.awaitingQuotation > 0 && ` (${est.awaitingQuotation} awaiting quotation)`}{est.unresolved > 0 && `, ${est.unresolved} need attention`}</span>}
+              {!est.complete && <span className="text-price-quotation"> · incomplete{est.awaitingQuotation > 0 && ` (${est.awaitingQuotation} awaiting quotation)`}{est.unresolved > 0 && `, ${est.unresolved} need attention`}{est.unpriced > 0 && `, ${est.unpriced} not priced`}</span>}
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={async () => { await navigator.clipboard?.writeText(absoluteShare).catch(() => {}); setCopied(true); }}>
@@ -224,5 +240,30 @@ function Planner({ data }: { data: PracticeBundle }) {
         </div>
       </div>
     </SiteShell>
+  );
+}
+
+/** Opens Photography's matching page with this plan; conditions are shown as the price list words them. */
+function PhotographyPanel({ plan, fnId, venueName }: { plan: EventPlan; fnId: string; venueName: (id: string) => string }) {
+  const slot = plan.shared.find((s) => s.categoryId === "photography")?.photography;
+  const conditions = slot ? PHOTOGRAPHY_CONFIG.catalogues[slot.catalogueVersion]?.conditions.filter((c) => slot.conditionIds.includes(c.conditionId)) : undefined;
+  const link = outboundUrl(plan, {
+    token: encodePlan(plan), activeFunction: fnId, planRef: planRefFor(plan), venueName,
+    returnHost: returnHostFor(window.location.hostname, window.location.host),
+  });
+  return (
+    <section className="mt-8 rounded-lg border border-border bg-card p-5" data-testid="photography-panel">
+      <h2 className="font-serif text-2xl">Photography</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {slot ? `${slot.channel === "desk" ? "Through the Dignitas desk" : "Arranged directly with the studio"} · studio not yet confirmed.` : "Choose a studio and package on our photography partner's site. You'll come back to this plan."}
+      </p>
+      {slot && (conditions?.length
+        ? <ul className="mt-3 list-disc pl-5 text-sm">{conditions.map((c) => <li key={c.conditionId}>{c.text}</li>)}</ul>
+        : <p className="mt-3 text-sm text-price-quotation">Booking conditions will show once the photography price list is available.</p>)}
+      {link.ok === true
+        ? <Button asChild variant="outline" className="mt-4"><a href={link.url}>{slot ? "Change photography" : "Choose photography"}</a></Button>
+        
+        : <p className="mt-4 text-sm text-destructive">{(link as { reason: string }).reason === "contact-data" ? "Remove phone numbers or emails from your function names before choosing photography." : "This plan is too large to send to photography."}</p>}
+    </section>
   );
 }

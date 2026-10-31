@@ -1,7 +1,8 @@
 import type { Catalogue, EventPlan, Offering, PlanFunction, Scope, Selection, SharedLine } from "./types";
-import { SCOPES } from "./types";
+import { PHOTOGRAPHY_CONFIG, REJECT_TEXT, verifySlot, type PhLine, type PhotographyConfig } from "./photography";
 
-export type LineKind = "catalogue" | "customer-estimate" | "quotation-required" | "unresolved";
+/** reference: shown, never summed. included: part of a package. reconfirm: excluded until reconfirmed. */
+export type LineKind = "catalogue" | "customer-estimate" | "quotation-required" | "unresolved" | "reference" | "included" | "reconfirm";
 
 export interface EstimateLine {
   id: string;
@@ -23,6 +24,8 @@ export interface Estimate {
   estimateTotal: number;
   awaitingQuotation: number;
   unresolved: number;
+  /** Reference (benchmark) and reconfirm lines: shown, never summed, keep the estimate incomplete. */
+  unpriced: number;
   /** catalogue + customer estimates. Never presented as a final total while incomplete. */
   indicativeTotal: number;
   complete: boolean;
@@ -81,48 +84,61 @@ function priceSelection(
   return { ...line, kind: "catalogue", amount: p.amount * q.qty, calculation: `${q.qty} ${q.unitText} × ${rs(p.amount)}` };
 }
 
-function pricePhotography(cat: Catalogue, line: SharedLine, cov: Coverage): EstimateLine {
-  const ph = line.photography!;
-  const provenance = { providerId: ph.provider, catalogueVersion: ph.catalogueVersion, simulated: !!ph.simulatedSync, source: "photography-contract" as const };
-  const base = { id: line.id, owner: "shared", categoryId: line.categoryId, label: `Photography · ${ph.package}`, provenance, issues: [] as string[] };
-  const b = ph.pricingBasis;
-  if (b.kind === "quotation-required") return { ...base, kind: "quotation-required", amount: null, calculation: "Awaiting quotation" };
-  // A customer's own figure is a separate price basis. It is kept as entered and never treated as a catalogue price.
-  if (b.kind === "customer-estimate") return { ...base, kind: "customer-estimate", amount: b.amount, calculation: `${rs(b.amount)} (your estimate)` };
+const PH_LINE_TEXT: Record<string, string> = {
+  reference: "Benchmark only — not a price, never added",
+  "quotation-required": "Awaiting quotation from the studio",
+  included: "Included in the package",
+};
 
-  // A link can carry any well-formed number. A catalogue amount only counts if the referenced catalogue publishes it.
-  const entry = cat.photography.find((e) => e.provider === ph.provider && e.package === ph.package && e.catalogueVersion === ph.catalogueVersion);
-  if (!entry) return { ...base, kind: "unresolved", amount: null, calculation: "Package not found in the referenced photography catalogue", issues: ["Price could not be verified"] };
-  if (entry.pricingBasis.kind !== "catalogue" || entry.pricingBasis.unit !== b.unit || entry.pricingBasis.amount !== b.amount) {
-    return { ...base, kind: "unresolved", amount: null, calculation: "Quoted amount does not match the referenced catalogue", issues: ["Price could not be verified"] };
+/** Photography lines from the stored slot. The slot is re-verified first: amounts in a link are never trusted. */
+function photographyLines(plan: EventPlan, sh: SharedLine, cfg: PhotographyConfig): EstimateLine[] {
+  const slot = sh.photography!;
+  const cat = cfg.catalogues[slot.catalogueVersion];
+  const provenance = { providerId: slot.providerId, catalogueVersion: slot.catalogueVersion, simulated: slot.simulatedSync, source: "photography-contract" as const };
+  const verdict = verifySlot(plan, slot, cfg);
+  if (verdict.ok === false) {
+    return [{ id: sh.id, owner: "shared", categoryId: "photography", label: "Photography", kind: "unresolved", amount: null,
+      calculation: `Could not be verified: ${REJECT_TEXT[verdict.reason]}. Reopen photography to confirm it.`, provenance, issues: [] }];
   }
-  // The package declares its own unit. Only units we can bill from plan data are priced; anything else stays unresolved.
-  if (!(SCOPES as string[]).includes(b.unit)) return { ...base, kind: "unresolved", amount: null, calculation: `Unsupported pricing unit "${b.unit}"` };
-  const q = billedQuantity(b.unit as Scope, cov, undefined);
-  if (!q) return { ...base, kind: "unresolved", amount: null, calculation: `Cannot bill ${b.unit} from plan data` };
-  return { ...base, kind: "catalogue", amount: b.amount * q.qty, calculation: `${q.qty} ${q.unitText} × ${rs(b.amount)} (package terms: ${b.unit})` };
+  const rc = new Set(verdict.reconfirm?.lineIds ?? []);
+  const tomb = new Map((cfg.catalogues[cfg.trusted.current!]?.withdrawn ?? []).map((w) => [w.refId, w.reconfirmNote]));
+  const name = (l: PhLine) =>
+    cat?.options.find((o) => o.optionId === l.refId)?.label ??
+    cat?.packageSpecs.flatMap((p) => p.inclusions).find((i) => i.refId === l.refId)?.label ??
+    (l.kind === "package" ? `Package ${l.refId}` : l.refId);
+  return slot.lines.map((l): EstimateLine => {
+    const base = { id: `${sh.id}:${l.lineId}`, owner: "shared", categoryId: "photography", label: `Photography · ${name(l)}`, provenance, issues: [] as string[] };
+    if (rc.has(l.lineId)) {
+      const note = tomb.get(l.refId);
+      return { ...base, kind: "reconfirm", amount: null, calculation: note ?? `Price list ${slot.catalogueVersion} has been replaced. Reopen photography to reconfirm${l.amount != null ? ` (was ${rs(l.amount)}, not counted)` : ""}.` };
+    }
+    if (l.status === "priced") return { ...base, kind: "catalogue", amount: l.amount!, calculation: `${l.quantity} ${l.quantity === 1 ? "day" : "days"} × ${rs(l.perUnit!)} (studio's terms: ${l.billingUnit})` };
+    if (l.status === "reference") return { ...base, kind: "reference", amount: null, calculation: PH_LINE_TEXT.reference };
+    if (l.status === "included") return { ...base, kind: "included", amount: null, calculation: PH_LINE_TEXT.included };
+    return { ...base, kind: "quotation-required", amount: null, calculation: PH_LINE_TEXT["quotation-required"] };
+  });
 }
 
-export function estimate(plan: EventPlan, cat: Catalogue): Estimate {
+export function estimate(plan: EventPlan, cat: Catalogue, photo: PhotographyConfig = PHOTOGRAPHY_CONFIG): Estimate {
   const lines: EstimateLine[] = [];
   const blocking: string[] = [];
 
   for (const fn of plan.functions) {
     const venue = cat.venues.find((v) => v.id === fn.venueId);
     const space = venue?.spaces.find((s) => s.id === fn.spaceId);
-    if (!venue) blocking.push(`${fn.kind}: venue "${fn.venueId}" not found`);
-    if (space && fn.guests > space.capacity) blocking.push(`${fn.kind}: ${fn.guests} guests exceeds ${space.name} capacity of ${space.capacity}`);
+    if (!venue) blocking.push(`${fn.label}: venue "${fn.venueId}" not found`);
+    if (space && fn.guests > space.capacity) blocking.push(`${fn.label}: ${fn.guests} guests exceeds ${space.name} capacity of ${space.capacity}`);
 
     fn.selections.forEach((sel, i) => {
       const issues: string[] = [];
       const offering = cat.offerings.find((o) => o.id === sel.offeringId);
       const rule = cat.rules.find((r) => r.venueId === fn.venueId && r.categoryId === sel.categoryId);
       if (offering && rule?.outsidePolicy === "prohibited" && !rule.roster.some((r) => r.providerId === offering.providerId)) {
-        const msg = `${fn.kind}: ${venue?.name ?? fn.venueId} does not permit outside ${sel.categoryId}`;
+        const msg = `${fn.label}: ${venue?.name ?? fn.venueId} does not permit outside ${sel.categoryId}`;
         issues.push(msg); blocking.push(msg);
       }
       if (offering?.spaceIds && fn.spaceId && !offering.spaceIds.includes(fn.spaceId)) {
-        const msg = `${fn.kind}: ${offering.label} is not offered in ${space?.name ?? fn.spaceId}`;
+        const msg = `${fn.label}: ${offering.label} is not offered in ${space?.name ?? fn.spaceId}`;
         issues.push(msg); blocking.push(msg);
       }
       lines.push(priceSelection(cat, `${fn.id}:${i}`, fn.id, sel, { functions: [fn] }, issues));
@@ -134,7 +150,7 @@ export function estimate(plan: EventPlan, cat: Catalogue): Estimate {
     const missing = sh.covers.filter((id) => !plan.functions.some((f) => f.id === id));
     if (missing.length) blocking.push(`${sh.categoryId}: covers unknown function ${missing.join(", ")}`);
     const cov = { functions: covered };
-    if (sh.photography) lines.push(pricePhotography(cat, sh, cov));
+    if (sh.photography) lines.push(...photographyLines(plan, sh, photo));
     else if (sh.selection) lines.push(priceSelection(cat, sh.id, "shared", sh.selection, cov, []));
   }
 
@@ -143,10 +159,12 @@ export function estimate(plan: EventPlan, cat: Catalogue): Estimate {
   const estimateTotal = sum("customer-estimate");
   const awaitingQuotation = lines.filter((l) => l.kind === "quotation-required").length;
   const unresolved = lines.filter((l) => l.kind === "unresolved").length;
+  const unpriced = lines.filter((l) => l.kind === "reference" || l.kind === "reconfirm").length;
   return {
     lines, catalogueTotal, estimateTotal, awaitingQuotation, unresolved,
     indicativeTotal: catalogueTotal + estimateTotal,
-    complete: awaitingQuotation === 0 && unresolved === 0 && blocking.length === 0,
+    complete: awaitingQuotation === 0 && unresolved === 0 && unpriced === 0 && blocking.length === 0,
+    unpriced,
     blocking,
   };
 }

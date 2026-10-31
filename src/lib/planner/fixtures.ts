@@ -42,19 +42,13 @@ export const FIXTURE_CATALOGUE: Catalogue = {
     { id: "same-day-edit", providerId: "edit-studio", categoryId: "film", label: "Same-day edit", scope: "per-event", price: { kind: "quotation-required" } },
     { id: "aster-entrance", providerId: "aster", categoryId: "decor", label: "Aster entrance & stage", scope: "per-function", price: { kind: "catalogue", amount: 520_000 } },
   ],
-  photography: [
-    // This package's own terms are per covered date: two functions on one date are one charge.
-    { provider: "photo-studio-fixture", package: "fixture-signature", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-day", amount: 130_000 } },
-    // This package's own terms are per function: two functions on one date are two charges.
-    { provider: "photo-studio-fixture", package: "fixture-coverage", catalogueVersion: "photo-fixture-1", pricingBasis: { kind: "catalogue", unit: "per-function", amount: 90_000 } },
-  ],
 };
 
 export const WORKED_EXAMPLE: EventPlan = {
   context: { occasion: "wedding", city: "Lahore" },
   functions: [
     {
-      id: "f-baraat", kind: "baraat", date: "2027-02-13", venueId: "shahdin", spaceId: "hall", guests: 500,
+      id: "f-baraat", kind: "baraat", typeCode: "baraat", label: "Baraat", date: "2027-02-13", dateTentative: false, portions: [], venueId: "shahdin", spaceId: "hall", guests: 500,
       selections: [
         { categoryId: "venue", offeringId: "shahdin-hall" },
         { categoryId: "catering", offeringId: "shahi-menu" },
@@ -63,7 +57,7 @@ export const WORKED_EXAMPLE: EventPlan = {
       ],
     },
     {
-      id: "f-walima", kind: "walima", date: "2027-02-14", venueId: "shahdin", spaceId: "lawn", guests: 350,
+      id: "f-walima", kind: "walima", typeCode: "walima", label: "Walima", date: "2027-02-14", dateTentative: false, portions: [], venueId: "shahdin", spaceId: "lawn", guests: 350,
       selections: [
         { categoryId: "venue", offeringId: "shahdin-lawn" },
         { categoryId: "catering", offeringId: "shahi-menu" },
@@ -73,16 +67,8 @@ export const WORKED_EXAMPLE: EventPlan = {
     },
   ],
   shared: [
-    {
-      id: "s-photo", categoryId: "photography", covers: ["f-baraat", "f-walima"],
-      photography: {
-        provider: "photo-studio-fixture", package: "fixture-signature", coveredFunctions: ["f-baraat", "f-walima"],
-        options: { secondShooter: true }, channel: "desk",
-        pricingBasis: { kind: "catalogue", unit: "per-day", amount: 130_000 },
-        catalogueVersion: "photo-fixture-1", simulatedSync: true,
-      },
-    },
     { id: "s-transport", categoryId: "transport", covers: ["f-baraat", "f-walima"], selection: { categoryId: "transport", offeringId: "transport-coaster", quantity: 4, customerAmount: 15_000 } },
     { id: "s-edit", categoryId: "film", covers: ["f-baraat"], selection: { categoryId: "film", offeringId: "same-day-edit" } },
   ],
+  ext: {},
 };
