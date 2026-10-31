@@ -1,5 +1,10 @@
 # Current tasks
 
+- [ ] Propose replacement information architecture and staged redesign review from the two October 31 briefs.
+- [ ] Render Dignitas entrance, discovery, three venue homes, distinct specialist homes, event plan and separate assistance/participation journeys.
+- [ ] Construct the Sialkot demonstration network, inventory and explicit relationship map; retain Lahore examples.
+- [ ] Implement and test declared inclusions, replacement credits, venue compatibility and staffing dependencies without changing photography ownership.
+- [ ] Prepare three editable starting plans; verify consequential revisions, English/Urdu and desktop/mobile continuity, sharing and fresh-browser restoration.
 - [x] Close rendered review.
 - [x] Reconcile both builders' photography documents into contract v2.3.0 and one fixture file.
 - [x] Both builders validate contract v2.3.0 and the fixture file.
