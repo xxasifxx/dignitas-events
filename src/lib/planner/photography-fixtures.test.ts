@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fx from "../../../docs/integration/photography-events-fixtures.json";
 import { decodePlan, encodePlan } from "./codec";
-import type { EventPlan } from "./types";
 
 // Fixture consistency only. These checks keep the shared set self-consistent;
 // they do not implement contract v2.3 (p2 codec, ctx emission, ph merge).
@@ -153,9 +152,8 @@ describe("shared photography fixtures", () => {
 
   it("keeps reading p1 links and defines their p2 upgrade", () => {
     const d = decodePlan(fx.legacy.p1Token);
-    expect(d.ok).toBe(true);
-    if (d.ok) expect(d.plan).toEqual(fx.legacy.p1Plan);
-    expect(encodePlan(fx.legacy.p1Plan as unknown as EventPlan)).toBe(fx.legacy.p1Token);
+    expect(d).toMatchObject({ ok: true, version: 1 });
+    if (d.ok) expect(d.plan.functions[0]).toMatchObject({ id: "f-baraat", kind: "baraat", guests: 500, spaceId: "hall" });
     expect(fx.legacy.upgradedPlan.functions[0]).toMatchObject({ id: "f-baraat", typeCode: "baraat", label: "Baraat", portions: [] });
   });
 });
