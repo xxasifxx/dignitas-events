@@ -1,310 +1,137 @@
+# Dignitas: venue-led marketplace and working event proposal
 
-# Comprehensive Site Overhaul: Smooth Scroll, Lazy Loading, and Consultation Path Transformation
+## The product
 
-## Executive Summary
+Dignitas connects venues and specialist businesses into an event customers can understand, revise and take forward for confirmed quotations. The venue is the primary anchor, not a mandatory first questionnaire. Décor-first discovery, direct business entry and assistance all feed the same developing event.
 
-This overhaul transforms the Dignitas website from a simple consultation intake form into a **narrative-driven experience** that embodies the core philosophy: **"Dreams don't need to be depreciated to become reality."**
+This replaces the old consultation-led architecture. The review will be a populated, usable experience, not a set of disconnected restyled pages. No publication or deployment. The countdown stays off; fictional inventory remains restricted to development and review.
 
-The changes span three categories:
-1. **Technical Performance** - Smooth scroll, lazy loading, progressive image enhancement
-2. **Narrative Transformation** - Reframing consultation paths as vision capture journeys
-3. **Philosophy Integration** - Embedding the "Calibrated Recognition" and "Heritage Continuity" concepts
+## 1. Information architecture
 
----
+| Surface | Responsibility | Existing material |
+|---|---|---|
+| Dignitas entrance `/` | Introduce places, event possibilities, connected scope and assistance | Replace the four gates, promise-led sections and old entrance composition |
+| Discovery `/explore` | Browse venues, décor and services with category-specific results, filters and comparisons | New surface; reuse catalogue and commercial labels |
+| Venue home `/venues/:slug` and provider subdomain | Establish the business, reveal spaces and hosting conditions, start or revise a plan | Retain routing and visit separation; substantially reshape venue presentation |
+| Décor home `/decor/:slug` and provider subdomain | Connect pictured work to selectable scope and explain replacements | Retain offering lookup and continuity; rebuild around projects |
+| Other specialist home `/providers/:slug` | Present category-specific work, quantities, terms and requirements | New category-aware surface, not a universal directory card page |
+| Event proposal `/plan` | Make the occasion and functions central; assemble scope, revise decisions and explain estimates | Retain validated pricing, links and photography return handling; replace presentation |
+| Assisted planning `/assist` | Gather missing context around what is already known and hand over a useful brief | Replace customer-facing gate flows with one branching assistance experience |
+| Participation `/participate` | Introduce business representation and prepare an application brief | Separate from customer occasions and assistance |
+| Review inventory `/review/network` | Inspect fictional providers, offering coverage and venue relationships | New review-only surface plus a compact written inventory |
 
-## Part 1: Technical Enhancements
+Old customer consultation URLs will lead into the relevant assistance context rather than dead ends. The former Creative partner entrance will lead to participation. Retire the four-gate taxonomy from navigation and public entrance; remove unused presentation only after replacement paths work.
 
-### 1.1 Smooth Scroll Implementation
+Every business page works independently. Every navigation link carrying an event preserves its plan and active function. A provider-first visitor can keep a décor interest before choosing a venue, without manufacturing a priced event with an unknown setting.
 
-Add native smooth scrolling with JavaScript scroll-into-view for the "Choose Your Path" arrow.
+## 2. Page composition and identity
 
-**Files to modify:**
-- `src/index.css` - Already has `scroll-behavior: smooth` on `html`
-- `src/components/consultation/WelcomeHero.tsx` - Make arrow clickable, scroll to gate section
+### Dignitas entrance
 
-**Implementation:**
-```tsx
-// WelcomeHero.tsx - Make arrow scroll to gates
-<button 
-  onClick={() => document.getElementById('gate-selection')?.scrollIntoView({ behavior: 'smooth' })}
-  className="scroll-arrow cursor-pointer"
->
-  ...
-</button>
-```
+1. Full-width, clear venue photography; Dignitas visibly named, a concrete event-planning proposition, exploration and assistance actions.
+2. Lightweight location, occasion and approximate guest controls. These shape discovery, not an intake form.
+3. Three contrasting Sialkot venues shown through their suitable occasions, spaces, capacities and scoped illustrative prices.
+4. Work-led décor directions and selected services, each retaining the supplying business's identity.
+5. An assembled event example showing venue, menu, décor and known subtotal with explicit unresolved scope.
+6. Assistance and a separate provider-participation invitation.
 
-```tsx
-// GateSelection.tsx - Add id for scroll target
-<section id="gate-selection" className="px-6 py-16 md:py-24">
-```
+The opening leaves the beginning of the next section visible. No washed-out carousel, oversized empty areas, fabricated endorsements or permanent-vault promises.
 
-### 1.2 Enhanced Lazy Loading
+### Discovery
 
-Currently the app uses:
-- Route-based code splitting (consultation pages)
-- ProgressiveImage component for gate backgrounds
+- Venue results: place, atmosphere, capacity, available spaces, inclusions and supplier conditions. Compare the facts that affect a decision.
+- Décor results: pictured installation, contribution, scale and price basis. Link the image directly to its offering.
+- Other services: category-specific evidence—menu/service format, equipment and operator, performance duration, guest activity or vehicle/trip capacity.
+- Filters: city, occasion and scale for venues; compatible venue and work direction for décor; service category for other supply. Keep filter and comparison state in the link for return visits.
+- Photography discovery remains an entry to Photography's authoritative configuration, not a locally invented price list.
 
-**Enhancements needed:**
+### Venue homes
 
-| Component | Current State | Enhancement |
-|-----------|---------------|-------------|
-| Gate card icons | Loaded immediately | Use native `loading="lazy"` |
-| Value proposition section | Rendered immediately | Intersection Observer for section visibility |
-| FAQ section | Rendered immediately | Intersection Observer lazy render |
-| Consultation icons | All load at once | Progressive loading with priority for visible options |
+The venue's name and imagery lead; a quieter Dignitas connection and persistent route to the event provide orientation. Reveal arrival, gathering, celebration and dining through a coherent spatial sequence. Present at least two viable settings with capacities, facilities, limitations, included services and editable starting assumptions.
 
-**New: IntersectionObserver-based lazy component:**
-```tsx
-// src/components/LazySection.tsx
-function LazySection({ children }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-  
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-      { rootMargin: '100px' }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-  
-  return <div ref={ref}>{isVisible ? children : <Skeleton />}</div>;
-}
-```
+Supplier relationships explain what is in-house, accepted, conditional or prohibited. Visit enquiries remain separate from plan creation and never imply availability or booking.
 
----
+### Specialist homes
 
-## Part 2: Consultation Path Philosophy Overhaul
+Aster: contemporary floral installations, portfolio-led composition, projects connected to stage/entrance/table offerings.
 
-### The Core Insight from the Canon
+Rana: crafted heritage settings, detail-led composition, installation scale and contextual work stories. Not Aster's page with another colour.
 
-From the Master Canon:
-- **"Calibrated Recognition"** - Clients feel seen, understood from the first interaction
-- **"Interpretive Precision"** - We don't just ask what you want; we help you discover what you truly envision
-- **"Dreams don't need to be depreciated"** - Your vision isn't constrained by "practicality" first
+A third decorator demonstrates restrained smaller-scale installations. Other categories get evidence and controls suited to their work, including duration, quantity, staffing and technical requirements.
 
-### Current Problem
+### Event proposal
 
-The consultation flows ask transactional questions:
-- "How many guests?"
-- "What's your budget?"
-- "What date?"
+Start with the customer's occasion, then functions. Each function shows its setting and identifiable contributors with images, purchased scope and editable assumptions. Shared commitments sit outside function subtotals and are charged once under their declared coverage.
 
-This treats clients like they're filling out a vendor form, not beginning a creative journey.
+Use a readable estimate panel on desktop and a compact non-obstructing summary on mobile. Text labels distinguish illustrative catalogue prices, customer estimates, inclusions, quotations and reconfirm-required items. Incomplete amounts never look like a final total.
 
-### The Transformation
+Design empty, developing, ready-to-enquire and needs-attention states. Show venue-change consequences before applying them, what a décor replacement changes, capacity/minimum-guest warnings, dependencies and outstanding quotations. Sharing and assistance remain available; final enquiries request availability checks and confirmed quotations, not an accepted booking.
 
-Reframe each gate as a **Vision Capture Journey** rather than a booking form.
+## 3. Demonstration marketplace
 
----
+All new businesses are fictional and explicitly labelled. These are proposed sample identities, not claims about actual businesses. Retain the existing Lahore examples as labelled secondary review content.
 
-## Part 3: Heritage Gate Transformation (The Sanctuary)
+| Category | Proposed Sialkot demonstration businesses | Commercial distinction |
+|---|---|---|
+| Venues | Darbar Marquee; Bagh House Gardens; Civic House Banquet | Large/small indoor halls and in-house menus; garden/courtyard with weather and lighting requirements; family/corporate rooms with hospitality bundles and restricted supply |
+| Décor | Aster, Rana and Form & Field, explicitly illustrative | Contemporary floral installation; crafted heritage work; compact architectural settings |
+| Catering | Daawat Kitchen; Table & Co. | Family buffet versus plated/corporate service, alongside venue-owned menus |
+| Technical | Signal Works; Lantern Production | Equipment plus operator versus equipment requiring separately identified crew |
+| Entertainment/hosting | Mehfil Ensemble; Hostroom | Live acoustic performance versus corporate hosting, with duration and technical needs |
+| Guest experience | Paper & Portrait; Little Guests | Portrait/guestbook installation versus staffed children's activities |
+| Transport | CityLink Events | Declared vehicle capacity, trip quantities and time/overtime terms |
+| Photography | Three Budget/Standard/Cinematic identities coordinated with Photography | Supplied through the shared authoritative model only; blocked pending their catalogue/configuration |
 
-### Current Flow (4 steps)
-1. Your Story (event type + significance)
-2. Event Details (date, guests, venue)
-3. Your Vision (tone, traditions, budget)
-4. Send (WhatsApp)
+Each non-photography provider receives a recognisable public home, distinct relevant imagery, service area, developed offerings and a route into the event. Generate clearly illustrative venue/work images as a cohesive set; do not attribute the same existing wedding photographs to unrelated fictional providers.
 
-### New Flow: "The Vision Capture" (4 steps - refined)
+### Relationships that make choices consequential
 
-**Step 1: "The Moment" (Emotional Entry)**
-- Primary question: *"What chapter of your family's story is about to be written?"*
-- Event type selection with richer descriptions emphasizing legacy and continuity
-- Follow-up: *"What would make this moment feel complete for you?"* (open text, optional)
-- Remove: The "significance" chips - they're reductive
+- Darbar and Bagh accept Aster, so compatible Aster work can survive a venue change. A large hall installation cannot silently transfer into a smaller courtyard.
+- Darbar uses in-house catering only. Bagh accepts the two external caterers subject to declared kitchen/service conditions. Civic includes its hospitality and limits outside supply.
+- Darbar's included standard dressing has no deductible credit. A separate explicitly creditable included arrangement demonstrates the contrasting replacement rule.
+- A bundled technical service is not charged again merely because a separate provider is considered; the customer sees what is included and what would replace it.
+- Signal includes an operator. Lantern requires a named staffing offering, visibly added or resolved as a dependency.
+- Venue acceptance and independent/introduced/Dignitas-managed delivery are distinct facts. Independent supply still contributes to the estimate.
+- Quotation-required scope is deliberate and limited, such as bespoke décor and unusual performance requests. Most core scope has complete illustrative prices.
 
-**Step 2: "The Gathering" (Logistical Foundation)**
-- Keep: Date selection, guest count, venue status
-- Add: *"Who absolutely must be there for this to feel right?"* (emotional framing)
-- Reframe guest count: "Intimate Circle" / "Extended Family" / "Community Celebration" / "Grand Assembly"
+## 4. Editable starting events
 
-**Step 3: "The Essence" (Creative Vision)**
-- Replace tone chips with: *"Close your eyes for a moment. What do you see when you imagine walking into your celebration?"* (guided visualization prompt)
-- Traditions section: *"What family traditions or cultural elements would feel incomplete without?"*
-- Budget reframe: "Investment in Memory" with descriptions that emphasize what's possible, not limits
+**Family wedding:** several functions with different guest counts and spaces; separately selected décor; shared commitments visibly cover named functions. Photography coverage stays pending until the authoritative return can be configured and validated.
 
-**Step 4: "Continue the Conversation"**
-- Summary presented as a "Vision Sketch" not a "Request Summary"
-- WhatsApp framing: "Let's refine this together"
+**Smaller celebration:** a modest setting, menu and restrained décor; no forced selection of every category. Optional services do not become artificial requirements.
 
-### New Copy Examples
+**Corporate gathering:** a corporate room, appropriate catering format, sound/staging, staffing and hosting; objective and audience questions rather than recycled wedding copy.
 
-**Current:**
-> "What occasion are we celebrating?"
+All three are editable plans, not fixed showcases. A fourth tested entry begins at a decorator's work, retains the offering of interest and finds a compatible venue.
 
-**New:**
-> "What chapter of your family's story is about to be written?"
+## 5. Assistance, participation and language
 
-**Current:**
-> "What investment are you considering?"
+Assistance asks separately about occasion, desired outcome, aesthetic direction and support needed, branching from the customer's known venue/dates or objective/audience. Preserve the existing plan and avoid mandatory narrative typing. Hand over the selections and missing decisions through the existing Dignitas WhatsApp desk, +92 309 161 7191.
 
-**New:**
-> "Every legacy moment deserves the resources to be captured fully. Where does your vision sit?"
+Participation collects business identity, service area, work, capabilities, offerings and relationships in its own flow. It prepares a review brief; submission does not establish membership or verification. No account system, automated onboarding or stored applications are implied.
 
----
+English and Urdu cover the principal discovery → provider → selection → plan → assistance journey, including provider summaries and estimate explanations. Provide deliberate RTL reading order, aligned controls and readable Urdu typography. Both themes use strong contrast and the supplied logo without distortion.
 
-## Part 4: Professional Gate Transformation (The Arsenal)
+## 6. Technical implementation and safeguards
 
-### Current Flow (3 steps)
-1. Event type + industry
-2. Date, attendees, budget
-3. Send
+- Keep React/Vite, lazy page loading, semantic design tokens and existing design-system controls. Replace the remote CSS font import with a permitted font-loading approach. Compress generated imagery and defer non-critical images for weak connections.
+- Retain the pricing engine and canonical URL codec; extend catalogue terms for explicit inclusions, conditional credits, dependencies and compatibility rather than replacing proven calculations.
+- Keep selection amounts derived from the referenced catalogue. Customer estimates remain a distinct basis. Unknown and reconfirm-required values remain excluded and incomplete.
+- Preserve p1 reading, p2 writing and byte-identical shared fixture tokens. Pending décor interest must use bounded, contact-free URL state without changing the shared photography wire format.
+- Venue switching needs explicit preview and confirmation of retained, repriced, replaced and unresolved selections. Automatic provider replacement policy remains an owner decision; do not silently approve it through demo rules.
+- Keep plan and active-function links consistent across apex, www and provider hosts. No localStorage dependency for plan restoration.
+- Preserve photography-only merge, customer context and unchanged-token recovery on rejection. Do not fabricate a successful Photography round trip or load integration fixtures as a runtime catalogue.
+- Record the revised architecture and new structural rules in AGENTS.md. Maintain the task roadmap and write a compact demo inventory/relationship document.
 
-### New Flow: "The Strategic Canvas"
+## 7. Implementation order and review evidence
 
-**Step 1: "The Objective"**
-- Reframe from "What type of event?" to "What outcome would make this event a success?"
-- Add: Objective-first selection:
-  - "Unite our team around a shared vision"
-  - "Launch something the market won't forget"
-  - "Celebrate a milestone that defines our company"
-  - "Create an experience our clients will talk about"
-  - "Position our brand as an industry leader"
-- Then: Event format selection flows from objective
+1. Establish navigation, identity hierarchy, language foundation and the review-only catalogue model.
+2. Build and test declared commercial relationships, then populate compatible Sialkot supply and three starting plans.
+3. Render entrance and discovery, followed by the three venue homes and distinct specialist presentations.
+4. Rebuild the proposal around the validated calculations; add venue-change previews, contextual alternatives and missing-scope remedies.
+5. Complete assistance, separate participation and legacy-entry transitions.
+6. Exercise desktop and mobile journeys with screenshots of upper and lower sections, both themes and Urdu. Check text fit, framing, image loading and control continuity.
+7. Verify all exposed offerings have necessary data; test credits, included bundles, staffing, compatibility, guest-count changes, shared billing and incomplete totals. Run existing planner/integration tests unchanged alongside new rule tests.
+8. Share each representative plan into a fresh browser context; verify all functions, selections, context and active function restore. Test malformed/rejected returns, provider-first entry and visit separation. Check public-release boundaries and countdown absence.
 
-**Step 2: "The Parameters"**
-- Keep logistics but add: "What would be unacceptable? What must absolutely not happen?"
-- This captures the "Zero Friction" promise - we prevent what you fear
-
-**Step 3: "Strategic Brief"**
-- Summary as "Strategic Brief Preview"
-- Professional language: "Our corporate events team will prepare initial recommendations within 24 hours"
-
----
-
-## Part 5: Creative Gate Transformation (The Canvas)
-
-### Current Flow (3 steps)
-1. Expertise selection
-2. Collaboration type
-3. Send
-
-### New Flow: "The Craft Recognition"
-
-This gate is for potential creative partners. The philosophy here is **"Calibrated Recognition"** - we see your craft, not just your category.
-
-**Step 1: "Your Craft"**
-- Keep expertise grid but add: *"Beyond categories, what makes your work unmistakably yours?"* (text field)
-- Portfolio section: Keep, but add Instagram handle field specifically
-
-**Step 2: "The Partnership"**
-- Reframe options:
-  - "Project-Based" → "Let's start with a single collaboration"
-  - "Retainer" → "I want to be part of your creative ecosystem"
-  - "Exclusive" → "I'm looking for a creative home"
-  - "Explore" → "I'm curious about what partnership could look like"
-
-**Step 3: "Your Introduction"**
-- Summary as "Your Creative Profile"
-- Messaging: "Our Creative Director personally reviews every application"
-
----
-
-## Part 6: Experiential Gate Transformation (The Guided Moment)
-
-### Current Flow (3 steps)
-1. Experience type
-2. Group size, timeframe, budget
-3. Send
-
-### New Flow: "The Perfect Moment"
-
-This is for quick experiences. Keep it light but add emotional resonance.
-
-**Step 1: "The Experience"**
-- Keep icons but add: "What feeling are you chasing?"
-- Options become more evocative:
-  - "Culinary Journey" → "Feed the soul, not just the appetite"
-  - "Adventure" → "Remember what it feels like to be surprised"
-  - "Wellness" → "Pause. Breathe. Return to yourself."
-  - "Surprise Experience" → "Someone deserves to feel celebrated"
-
-**Step 2: "The Details"**
-- Keep group/timeframe/budget
-- Add: *"Anything that would make this feel truly personal?"* (optional text)
-
-**Step 3: "Quick Response"**
-- Emphasize speed: "We'll respond within 2 hours with curated options"
-
----
-
-## Part 7: FAQ Enhancement
-
-### Current FAQ
-Focuses on logistics: Production Brief, Zero Friction, planning timelines.
-
-### Enhanced FAQ - "The Dignitas Difference"
-
-Add new questions that capture the philosophy:
-
-1. **"What happens to my ideas in a consultation?"**
-   > "Nothing is lost. Every vision, every stray thought, every 'I once saw something like...' gets captured in your Production Brief. We believe dreams don't need to be depreciated to become reality."
-
-2. **"How do you handle impossible requests?"**
-   > "We don't start with 'no.' We start with 'let's understand what you're really asking for.' Often, the impossible is just the unexplored."
-
-3. **"What if my family has complicated dynamics?"**
-   > "Every family does. Part of our job is reading the room you haven't described yet—understanding who needs to feel honored, who needs space, and how to create a celebration where everyone feels seen."
-
-4. **"What's the Digital Vault?"**
-   > "Your memories shouldn't live in a WhatsApp group that gets archived. The Digital Vault is a permanent, secure archive of your event's visual legacy—organized, accessible, and designed to outlast your phone."
-
-5. **"Why WhatsApp for consultation?"**
-   > "Because important conversations shouldn't feel like form submissions. We use WhatsApp to have a real dialogue, not just collect requirements."
-
----
-
-## Part 8: Implementation Summary
-
-### Files to Create
-| File | Purpose |
-|------|---------|
-| `src/components/LazySection.tsx` | Intersection Observer lazy loading wrapper |
-
-### Files to Modify
-
-| File | Changes |
-|------|---------|
-| `src/components/consultation/WelcomeHero.tsx` | Make arrow clickable for smooth scroll |
-| `src/components/consultation/GateSelection.tsx` | Add id="gate-selection" for scroll target |
-| `src/pages/consultation/HeritageConsultation.tsx` | Philosophy-driven copy and flow refinements |
-| `src/pages/consultation/ProfessionalConsultation.tsx` | Objective-first framing |
-| `src/pages/consultation/CreativeConsultation.tsx` | Craft recognition language |
-| `src/pages/consultation/ExperientialConsultation.tsx` | Emotional evocation updates |
-| `src/components/consultation/FAQ.tsx` | Enhanced questions about philosophy |
-| `src/components/consultation/ValueProposition.tsx` | Add Digital Vault and Heritage Continuity concepts |
-| `src/pages/Index.tsx` | Wrap FAQ in LazySection |
-
-### Copy Updates Summary
-
-| Location | Before | After |
-|----------|--------|-------|
-| Heritage Step 1 Title | "What occasion are we celebrating?" | "What chapter of your family's story is about to be written?" |
-| Heritage Guest Ranges | "Under 50 guests" | "Intimate Circle (under 50)" |
-| Heritage Budget Label | "What investment are you considering?" | "What should this memory be worth?" |
-| Professional Step 1 | "What type of corporate event?" | "What outcome defines success for this event?" |
-| Creative Step 1 | "What's your expertise?" | "What craft do you bring to the world?" |
-| Experiential Step 1 | "What experience calls to you?" | "What feeling are you chasing?" |
-
----
-
-## Implementation Order
-
-1. **Technical first** - Smooth scroll + LazySection component
-2. **Heritage Gate** - Most complex, sets the pattern
-3. **FAQ Enhancement** - Quick win, high impact
-4. **Other Gates** - Apply patterns from Heritage
-5. **Testing** - Verify all flows on mobile + slow connections
-
----
-
-## Expected Outcomes
-
-1. **Faster perceived performance** - Lazy sections reduce initial paint
-2. **Better engagement** - Philosophy-driven questions invite deeper responses
-3. **Brand differentiation** - Every touchpoint reinforces "Dreams don't depreciate"
-4. **Emotional resonance** - Clients feel understood before the conversation starts
-5. **Narrative continuity** - The site experience mirrors the service experience
-
+The review will distinguish working behaviour from blocked integration. Photography catalogue, its three coordinated studios, successful cross-site return and checksum equality require Photography's configuration and SHA-256. Track the original four owner decisions unchanged: provider replacement, historical catalogue acceptance, the five draft booking-condition texts, and real studio/listing evidence. Nothing in this design approves them.
