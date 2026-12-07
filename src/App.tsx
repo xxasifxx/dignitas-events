@@ -1,3 +1,4 @@
+import PublicationPage from "./PublicationPage";
 import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -38,6 +39,7 @@ const App = () => (
           <BrowserRouter>
             <Suspense fallback={<PageLoader />}>
               <Routes>
+                {import.meta.env.VITE_PUBLICATION === "1" && <Route path="/generated/*" element={<PublicationPage />} />}
                 <Route path="/" element={host.kind === "provider" ? <ProviderRoute slug={host.slug} /> : <MarketHome />} />
                 <Route path="/explore" element={<Explore />} />
                 <Route path="/assist" element={<MarketAssist />} />
